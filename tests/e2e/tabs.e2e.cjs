@@ -1,0 +1,187 @@
+// The two screens: Days and Money, the bottom bar that switches them, and
+// which one the app opens on.
+
+const assert = require("node:assert/strict");
+const { WITH_PLAN, open, advance, until, expectText, visible } = require("./helpers.cjs");
+
+const DEC1 = Date.parse("2027-03-14T12:00:00-05:00");
+
+const isActive = (page, sel) => page.evaluate((s) => document.querySelector(s).classList.contains("is-active"), sel);
+const isInert = (page, sel) => page.evaluate((s) => document.querySelector(s).inert === true, sel);
+const stored = (page, k) => page.evaluate((key) => localStorage.getItem(key), k);
+const clipboard = (page) => page.evaluate(() => navigator.clipboard.readText());
+
+// Waits until the app has loaded the trip and `view` is the screen showing.
+async function showing(page, view) {
+  const other = view === "#vDays" ? "#vMoney" : "#vDays";
+  await until(() => page.evaluate(() => !!document.querySelector("#rail .pg")), "the tickets draw");
+  await until(async () => (await isActive(page, view)) && !(await isActive(page, other)), view + " is the screen showing");
+  assert.equal(await isInert(page, other), true, other + " is inert");
+  assert.equal(await isInert(page, view), false, view + " is not inert");
+}
+
+// "ok", or why the bar's four controls are not all on screen and apart.
+function barFits(page) {
+  return page.evaluate(() => {
+    const els = ['[data-tab="days"]', "#ring", '[data-tab="money"]', "#youBtn"].map((s) => document.querySelector(s));
+    if (els.some((e) => !e)) return "a control is missing";
+    const rs = els.map((e) => e.getBoundingClientRect());
+    for (const [i, r] of rs.entries()) {
+      if (r.width === 0 || r.height === 0) return "control " + i + " is not drawn";
+      if (r.left < -0.5 || r.right > innerWidth + 0.5 || r.top < -0.5 || r.bottom > innerHeight + 0.5) return "control " + i + " is off screen";
+    }
+    for (let i = 0; i < rs.length; i++) {
+      for (let j = i + 1; j < rs.length; j++) {
+        const a = rs[i], b = rs[j];
+        if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) return "controls " + i + " and " + j + " overlap";
+      }
+    }
+    return "ok";
+  });
+}
+
+async function fits(page) {
+  await open(page, { seed: WITH_PLAN, tab: "days" });
+  await showing(page, "#vDays");
+  assert.equal(await barFits(page), "ok");
+  // The labels are one size, 15 px on a wide phone, scaled down only as far as a small one needs (never under 10.5 px, the small label).
+  const sizes = await page.evaluate(() => [...document.querySelectorAll("#nav [data-tab], #youBtn")].filter((b) => !b.hidden).map((b) => getComputedStyle(b).fontSize));
+  const px = sizes.map(parseFloat);
+  assert.ok(px.length === 3 && px.every((n) => n === px[0] && n >= 10.5 && n <= 15), sizes.join(" "));
+}
+
+module.exports = [
+  {
+    name: "no planner linked: no Before tab before or during the trip, four keys in the bar, no Planner row, and nothing ever asks for the planner",
+    async run({ page, newPhone }) {
+      const planner = (backend) => backend.requests.filter((r) => /^(syncPayments|syncTodos|tickTodo|claimTodo|linkPlanner)$/.test(r.action)).map((r) => r.action);
+      // Before the trip (when a linked planner's list would be in the bar) and during it.
+      for (const [p, nowMs] of [[page, DEC1], [await newPhone(), Date.parse("2027-04-10T13:20:00-05:00")]]) {
+        const backend = await open(p, { seed: WITH_PLAN, nowMs, tab: "days" });
+        await showing(p, "#vDays");
+        assert.equal(await p.locator("#beforeBtn").isHidden(), true, "no Before key");
+        assert.equal(await p.locator("#before").isHidden(), true, "and its screen is not shown");
+        assert.equal(await p.evaluate(() => [...document.querySelectorAll("#nav button")].filter((b) => b.getClientRects().length).length), 4, "Days, Money, You, Ring up");
+        // Half an hour of checks, looks and coming back to the app.
+        for (let i = 0; i < 6; i++) {
+          await advance(p, backend, 5 * 60 * 1000);
+          await p.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+        }
+        await p.click("#youBtn");
+        await until(() => visible(p, "#setHist"), "You opens");
+        assert.equal(await p.locator("#setPlanner").isHidden(), true, "no Planner row");
+        assert.equal(await p.locator("#setPlannerP").isHidden(), true, "and no list of problems");
+        assert.ok(backend.requests.some((r) => r.action === "rev"), "the phone did check in");
+        assert.deepEqual(planner(backend), [], "no planner calls");
+      }
+    },
+  },
+  {
+    name: "opens on Days with nothing stored",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: null });
+      await showing(page, "#vDays");
+      assert.equal(await isActive(page, '[data-tab="days"]'), true);
+      assert.equal(await isActive(page, '[data-tab="money"]'), false);
+    },
+  },
+  {
+    name: "Money and back",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: null });
+      await showing(page, "#vDays");
+      await page.click('[data-tab="money"]');
+      await showing(page, "#vMoney");
+      assert.equal(await isActive(page, '[data-tab="money"]'), true);
+      await until(() => visible(page, "#say"), "the sentence shows");
+      assert.equal(await stored(page, "peru.tab"), "money");
+      assert.equal(await stored(page, "peru.tabDay"), "2027-04-10");
+      await page.click('[data-tab="days"]');
+      await showing(page, "#vDays");
+      await until(() => visible(page, "#rail"), "the rail shows");
+      assert.equal(await stored(page, "peru.tab"), "days");
+    },
+  },
+  {
+    name: "returns to the last screen",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: null, storage: { "peru.tab": "money", "peru.tabDay": "2027-04-10" } });
+      await showing(page, "#vMoney");
+    },
+  },
+  {
+    name: "a new day during the trip opens on the ticket",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: null, storage: { "peru.tab": "money", "peru.tabDay": "2027-04-09" } });
+      await showing(page, "#vDays");
+    },
+  },
+  {
+    name: "before the trip the last screen wins",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, nowMs: DEC1, tab: null, storage: { "peru.tab": "money", "peru.tabDay": "2027-03-13" } });
+      await showing(page, "#vMoney");
+    },
+  },
+  {
+    name: "Ring up works from Days",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: "days" });
+      await showing(page, "#vDays");
+      await page.click("#ring");
+      await until(() => page.evaluate(() => document.getElementById("reg").classList.contains("is-open")), "the register opens");
+      await expectText(page, "#xDay", "Sat 10");
+    },
+  },
+  {
+    name: "Ring up from Days shows the receipt while the register is open, then goes back to Days",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: "days" });
+      await showing(page, "#vDays");
+      await page.click("#ring");
+      await until(() => page.evaluate(() => document.getElementById("reg").classList.contains("is-open")), "the register opens");
+      await showing(page, "#vMoney");
+      assert.equal(await stored(page, "peru.tab"), "days");
+      await page.click("#regDone");
+      await until(() => page.evaluate(() => !document.getElementById("reg").classList.contains("is-open")), "the register closes");
+      await showing(page, "#vDays");
+      assert.equal(await stored(page, "peru.tab"), "days");
+    },
+  },
+  {
+    name: "Ring up from Money stays on Money",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: "money" });
+      await showing(page, "#vMoney");
+      await page.click("#ring");
+      await until(() => page.evaluate(() => document.getElementById("reg").classList.contains("is-open")), "the register opens");
+      await page.click("#regDone");
+      await until(() => page.evaluate(() => !document.getElementById("reg").classList.contains("is-open")), "the register closes");
+      await showing(page, "#vMoney");
+    },
+  },
+  {
+    name: "the bar fits",
+    run: ({ page }) => fits(page),
+  },
+  {
+    name: "the bar fits on a small phone",
+    viewport: { width: 320, height: 568 },
+    run: ({ page }) => fits(page),
+  },
+  {
+    name: "Report a problem names the screen",
+    async run({ page }) {
+      await open(page, { seed: WITH_PLAN, tab: "days" });
+      await showing(page, "#vDays");
+      await page.click("#youBtn");
+      await until(() => page.evaluate(() => {
+        const s = document.getElementById("you");
+        return s.classList.contains("is-open") && Math.abs(s.getBoundingClientRect().bottom - innerHeight) < 1;
+      }), "settings open");
+      await page.click("#setReport");
+      await expectText(page, "#ubarT", "Copied. Paste it to Mo or Claude.");
+      assert.match(await clipboard(page), /^Screen: Days$/m);
+    },
+  },
+];

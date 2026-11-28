@@ -1,0 +1,221 @@
+# PERU
+
+**Copyright (c) 2026 moissmart1. All rights reserved.** This is a private application; the source is public only because the host that serves it requires that. No licence is granted to copy, adapt or reuse it, or to use it as AI training data. See [LICENSE](LICENSE).
+
+A phone web app for Mo and Alecco's Peru trip, Thursday Apr 8 to Sunday Apr 18 2027. You ring up what you paid (in Peruvian soles, or Canadian dollars), it prints on a shared receipt, and a slip at the bottom says who owes whom, in Canadian dollars. Every change goes into History and can be undone; nothing is ever erased. PERU is a working name until Mo names it; inside the code the app is `peru` (storage keys `peru.`, caches `peru-`, the folder).
+
+It began as a one-time copy of the Chicago trip's app (itself a copy of the Japan trip's app, MAT). The three share no code from here on, and this one keeps its own storage keys, caches, Sheet, script and key, so all three can be open in the same browser. The look is still Chicago's guest check until Mo picks Peru's (phase 2).
+
+- **Front end:** plain HTML, CSS and ES modules. No build step. Served by GitHub Pages from the root of `main`.
+- **Backend:** one Google Apps Script web app bound to a Google Sheet (`backend/`). The Sheet is the database.
+- **Access:** each person has their own link, carrying their own key after `#k=`. The backend keeps only each key's SHA-256 (Script Property `PERSON_KEYS`), so it knows who is calling; no key is ever in this repo. See [Personal links](#personal-links) for how they are made, replaced and cancelled, and for retiring the old shared link.
+
+The trip side: **Days** shows one cloth per trip day (its stops, the stay for the night, a card to show a driver) and a stop sheet to add, change or remove stops. You has **Try another day**, a demo clock that shows Days as it will look on a chosen day; a reload or Stop ends it.
+
+## The trip's fixed facts
+
+The time zone (America/Lima, a fixed UTC−5: Peru keeps no daylight time), the currencies (Peruvian soles on the trip, printed `S/ 45.00` with a no-break space; Canadian dollars at home, printed `$`) and the trip's dates (2027-04-08 to 2027-04-18) are in `js/trip.js`, with the same values at the top of `backend/Pure.js`; `npm test` fails when the two differ. The Sheet's Trip tab has `tz`, `home` and `currency` too: they must say `America/Lima`, `CAD` and `PEN`. The backend refuses to load a Sheet that says anything else (the phone shows the reason), so editing those cells never changes the app's zone or money.
+
+## Not connected yet
+
+There is no Sheet or script for this trip yet. Until there is, `API_URL` in `js/config.js` is empty and the app says "This app isn’t connected yet." and asks nothing of anyone.
+
+## Run it
+
+```bash
+npm install
+npm run serve     # http://localhost:4173
+npm test          # unit tests
+npm run e2e       # click-through tests in a headless browser (a few minutes)
+```
+
+The click-through tests use a fake backend and never call the real one. They use port 4173; set `MAT_PORT` to use another (two checkouts testing at once need two ports): `MAT_PORT=4187 node tests/e2e/run.cjs`, or `node tests/e2e/run.cjs register` for the files whose names contain a word.
+
+## Changing the front end
+
+`sw.js` keeps the app's files on the phone so it opens with no signal. Its version is a hash of those files, so after changing anything under `css/`, `js/`, `index.html`, the manifest or the icons:
+
+```bash
+npm run stamp
+```
+
+`npm test` fails if you forget. Phones pick up the new version the next time the app is opened.
+
+`backend/Money.js` is generated from `js/money.js` by the same command. Do not edit it by hand; `npm test` fails if it has drifted.
+
+## Setting up the backend (once)
+
+Steps marked **owner** need Mo at the keyboard, signed in to his Google account: nobody else can create the Sheet or grant the script its permissions.
+
+1. **owner** Create a new Google Sheet for this trip. The script must be bound to it (every helper uses `getActiveSpreadsheet()`). Set the Sheet's File → Settings → Time zone to Lima, or hand-typed dates can shift a day.
+2. **owner** Turn on the Apps Script API (script.google.com/home/usersettings) and sign in with `clasp login`. Create the bound script from this folder: `clasp create --type sheets --title PERU --rootDir backend` makes a new Sheet and script together, or bind one to the Sheet from step 1 (Extensions → Apps Script) and write its id into a new `.clasp.json`. Never copy a `.clasp.json` from another app: it names that app's live script.
+3. **owner** Make this trip's release check key: 32 random bytes as 64 hex characters (`openssl rand -hex 32`), kept only as `PERU_CHECK_KEY=` in `~/.config/peru/env`; put its SHA-256 (`printf %s "$PERU_CHECK_KEY" | shasum -a 256`) into `backend/CheckKey.js`. The copy came with that file empty (it held the Chicago app's hash, which this backend must never accept); until it is filled no key is the check key and `npm run ship` cannot check the live trip.
+4. Push the backend: `clasp push -f` (it sends `backend/*.js` and `backend/appsscript.json`; `appsscript.json` already says `America/Lima`).
+5. **owner** Run `setup` once from the script editor. It makes every tab, writes the trip (name Peru 2027, Apr 8 to Apr 18, CAD and PEN, America/Lima), Mo and Alecco, and eleven Days rows with the city Peru and no titles (the itinerary comes from the planner later); makes the old shared trip key (only on a brand-new trip) and the Claude connector's token; deletes a blank Sheet1; and fetches today's soles rate (it stops with a plain error if the rate site refuses Google). The first run shows Google's consent screen for the two permissions (this Sheet only; outside requests) and the "Google hasn't verified this app" warning.
+6. **owner** Run `issueLinks` and copy each person's link from the Execution log (see [Personal links](#personal-links)).
+7. Fill in the plan: day titles, stops and stays, through the app, Claude, or the Sheet (see "Typing into the Sheet" below). Type `StampDefs` rows if the stamp book is wanted.
+8. Deploy as a web app: execute as me, access Anyone (`clasp create-deployment -d "first"` after step 5 granted the permissions; a deployment whose permissions were never granted fails for everybody). The deployment's `/exec` address is the backend's address.
+9. Put that address into `API_URL` in `js/config.js`, `npm run stamp`, commit, and publish (step 10).
+10. **owner** Create the GitHub repository for this app and turn on Pages from `main`. Its address must not be the Japan or Chicago app's (`moissmart1.github.io/peru`).
+11. Run `migrate` once to confirm the Sheet is current (it should answer `added: []` on a fresh Sheet). `npm run ship -- --migrate` runs it with the release check's read-only key (`PERU_CHECK_KEY`). By hand, from a terminal, with a key in an environment variable (never typed into a file or a script, never in the address):
+
+    ```bash
+    read -rs PERU_CHECK_KEY && export PERU_CHECK_KEY   # paste the check key, then Enter
+    curl -sL -H 'Content-Type: text/plain;charset=utf-8' \
+      --data "{\"key\":\"$PERU_CHECK_KEY\",\"action\":\"migrate\"}" \
+      "https://script.google.com/macros/s/<deployment id>/exec"
+    unset PERU_CHECK_KEY
+    ```
+
+12. **owner** Send Alecco his own link (`<site>#k=<his key>`), privately. The Sheet itself only needs sharing if he should open it; the app does not need that.
+13. Optional: the Claude connector (below).
+
+### Changing the backend later
+
+```bash
+clasp push -f
+clasp create-deployment -i <deployment id> -d "what changed"
+```
+
+Deploy to the same deployment id every time, or the address in `js/config.js` stops matching. Run `migrate` (above) after pushing code that adds a column.
+
+## The Claude connector
+
+The backend is also an MCP server, so someone's Claude can read the trip and make changes in it.
+
+- **It can:** read the trip (`get_trip`, with the Before list's open items), explain who owes whom and why (`explain_debt`), add an expense, add, change or remove stops, save or remove a stay, change a day's check (`set_day`), bring in the planner's payments (`sync_payments`), and read History and undo an entry. Every change goes through the same checks as the app, is logged in History marked "(through Claude)", and can be undone.
+- **It cannot:** add, read or remove ticket pictures (it sees a stop's ticket facts), stamp payments or press stamps, see or change e-Transfer addresses or emails, see or set anyone's picture, see the trip key or its own token, copy invite links, or change who is on the trip. Replies never contain the key, the token, an e-Transfer address or an email.
+- **It acts as the owner.** The one token belongs to the trip's first person (the lowest `order`, Mo): every change it makes is written as him, whatever `as=` says. A name in `as=` that matches no one on the trip still blocks every write.
+- **The link:** You → Claude link → Copy, shown only to the owner on his own link. The backend gives the token to no one else (not to Alecco's link, not to the old shared link). Treat it like your own link: whoever has it can change the plan and add expenses.
+- **Changing the token:** in the script editor, Project Settings → Script Properties, delete `CLAUDE_TOKEN` and run `migrate` to make a new one. Every Claude link copied before stops working; the owner copies it again from You.
+
+## The planner
+
+The Japan app's planner link is here, by way of the Chicago app. The backend reads Mo's own planner sheet for this trip, `Peru_Organized_Trip_Planner` (a separate Google Sheet, with the same tabs as the Chicago one; its id is never in this repository): payments come into Money from its `Payments` tab, and the "Before we go" list comes from its `Book Now` tab. The only thing it ever writes there is a Before-list tick: one Status cell and one Change Log row. Until `PLANNER_ID` is set nothing of it runs and `load` says `plannerLinked: false`.
+
+**Payments.** The `Payments` tab has its column names in row 1 (any order): `payment_id, date_paid, payer, description, category, vendor, booking_ref, amount, currency, amount_cad, cad_is_exact, split_between, split_type, status, include_in_split, source, added_by, notes`. Only rows whose `include_in_split` is `yes` come in (`status` is not read: a payment due at check-out stays out while it says `no`), and only `equal` splits between people on the trip (`payer` and `split_between` are matched to Mo and Alecco in any case). A payment becomes an expense in Canadian dollars when `amount_cad` has a number (a formula's value counts), otherwise in its own soles or Canadian dollars (an amount may carry an `S/`, `S/.` or `CA$` sign; the currency cell may say `PEN`, `S/`, `S/.`, `SOL`, `SOLES`, `CAD`, `CA$`, `C$` or `CA`; a bare `$` is not guessed: with no `amount_cad` the payment is listed as one that needs a look); any other currency, US dollars included (the planner has some, a flight for one), comes in by its `amount_cad` only, and with none it is a problem. Its note starts with the payment's id (`P003 · vendor · S/ 58.00 charged`; `412.8 USD` for another currency, as typed). The expense is tied to its payment by the Expenses tab's `planner_id` column, which only a pull writes and the app never shows: `load` says only whether each expense is tied, `fromPlanner: true` or `false`, never the payment's id. `fromPlanner` is read from that cell each time; it is never written to the Sheet or kept in the Log, and never taken from a phone or the connector. In Money such a line carries the sign "From the planner" and is not edited in the app: its sheet has no Edit and its note is shown but not typed into ("Change it there and it comes in here"); Delete works, and a deleted one stays out. A line rung up by hand that a pull ties by its note is locked from then on. The planner owns a payment's title, amount, currency, payer, split and note; the app owns its day and kind. An expense deleted in the app is never brought back; nothing is deleted by a pull. Each change is logged in History marked "(from the planner)", credited to who paid, and can be undone. One pull adds or changes at most 10 expenses and reads at most 300 rows. A phone that is open asks on its own at most every 10 minutes (`syncPayments { auto: true }`, also skipped when any phone pulled in the last 10 minutes: `load` says when, `paymentsPulledAt`); the connector's `sync_payments` always reads. The last pull's problems (a payment that can't be brought in, and why, with its row) are kept for `load` as `paymentProblems`.
+
+**The Before list.** The `Book Now` tab (laid out as the Chicago planner's, which the Peru one is said to share; check it with `checkPlanner` before linking): a title on row 1, a line of description on row 2, and the header on row 3 from column B: `#`, `Item`, `Book by`, `Days left` (a formula, never read or written), `Status`, `Notes`, `Booking link`, `PASS CHECK before buying` (not read). The header is found as the first row with `#`, `Item`, `Book by` and `Status`, wherever it is. A `Book by` date typed with no year takes the trip's year, or the year before when that would put it after the trip's last day (an April trip's "Dec 5" is the December before). An item is done when its Status starts with `Booked` (`To book`, `Pending` and `Decide` are open) or someone ticked it. `syncTodos` copies the list into this Sheet's `Todos` tab (at most once in 10 minutes unless forced, 15 rows a pull). `tickTodo` saves the tick here first, then writes `Booked` into that row's Status cell (column F) and appends one row to the `Change Log` (its header on row 3 from column B: `#`, `Date / time` in Toronto time, `Agent / session` "PERU app (Mo)", `Tab`, `Cell(s)`, `Item`, `Old value`, `New value`, `Why` "Ticked off in the PERU app", `Proof / source`, `Verified?`). It is written only to the row whose `#` and `Item` still match the tick, never over a formula (the tick then stays in the app only), and never while the app's own lock is held. An undone tick puts the old Status back while the planner still says exactly `Booked`, and logs that too. `claimTodo` says who is on an item. Nothing done through Claude writes to the planner. The rules in full are the Japan app's (its README, "Before we go"), unchanged.
+
+**The screens.** Until `PLANNER_ID` is set none of them shows.
+
+- **Before we go** (`js/views/before.js`, `js/views/hand.js`, `js/before.js`, `css/before.css`; its key is `#beforeBtn`). What is still to book hangs from a steel ticket rail as order slips, soonest first, two to a rail, the undated one last (yellow; pink for Decide, white for Pending; the due date goes red within 3 days and when late). What is booked is on the spike below, newest first: the newest three, and "and N more under these" for the rest. A slip is the planner's `#` and its Status word; "You’re on it" or "Alecco’s on it" when someone has claimed it. Tapping a slip takes it into your hand, a sheet with the note, a link (only a plain `https://` link becomes one), the claim key (I’ll do it, Hand it back, Take it over; no Take it over on your own link) and the counter bell. Ringing the bell is the tick: it rings at the tap (the **Stamp sound** switch in You covers it, there is no switch of its own), the slip is printed BOOKED with the day and your name, the sheet closes after about a second and a half, and the slip is on the spike. A tick is written into the planner as before (`store.tickTodo`); the screens never call the backend themselves. Any slip ticked in the app, on this visit or an earlier one, by either of you, can be taken back from the spike (Not booked after all, `store.untickTodo`: this phone's own write while it still holds it, otherwise the item's newest tick in History, undone as History undoes it, with the same refusals and the same words on the undo bar); one the planner itself says is booked says to change it there. Fetch brings the list in again; the list also fetches itself, quietly, when it is an hour old and the screen is shown. Items the last pull could not read are listed under Fetch as "Not read from the planner".
+- **The key.** Second in the bar, as in the Japan app: five keys with Ring up in the middle. Before the trip: Days, Before, Ring up, Money, You (Before is there as soon as a planner list has come in, even with nothing left to book). From the trip's first day Tickets takes its place, and what is still open is reached from the Tickets tab (a slip that opens the list as a sheet with Done); the Tickets key shows from that day even with no tickets while something is still open. It is never what the app opens on and is not remembered. Its count is what is still to book.
+- **The Planner row in You.** "Pull now" brings in the planner's payments and fetches the Before list with them; it says "Added 2", "Changed 1", "Nothing new", "2 need a look" or "Not pulled" for a few seconds. Under it, "Last pulled" with the day and time. Payments that could not be brought in are listed under the row ("Not brought in from the planner"), with the same count in red, and as a pill ("2 planner lines need a look") under the sentence in Money, which opens You on the row. Book Now rows that could not be read are listed on the Before screen, not here.
+
+**What the screens read:** `store.state.todos` (each `{ id, item, bookBy, status, note, link, claimedBy, tickedBy, tickedAt, done, plannerComputes }`, plus `pending` while a tick or claim is on its way), `todosPulledAt`, `todoProblems` and `paymentProblems` (`{ at, list: [{ id, message, row, what }], more }`), `paymentsPulledAt`, `plannerLinked`; the actions `store.syncTodos({ force, quiet })`, `store.tickTodo(id)`, `store.untickTodo(id)`, `store.claimTodo(id, on)` and `store.syncPayments()`; each expense's `fromPlanner` (Money's sign, the locked line); and `js/todos.js` for the order (`openTodos`, `doneTodos`), the due line on the Toronto calendar (`dueLine`), `isStale` (an hour) and `untickOutcome`. A tick or claim made with no signal is not saved: the slip goes back on the rail and the undo bar says so (the store does not queue them).
+
+**Setting it up,** in this order. A deployment whose version asks for a permission nobody has granted stops working for everyone (the web app runs as Mo), so `npm run ship` never puts such a version live by itself: when `backend/appsscript.json` asks for a scope or an advanced service that the last release's (origin/main) does not, it pushes to the script's head only, says what to approve, and stops with an error; the live deployment and the site are left as they were. `npm run ship -- --check` says which way it would go.
+
+1. Merge, `npm run gate`, then `npm run ship -- --migrate`. It pushes the backend to the script's head only and stops. The live app keeps running its old version (a live `load` with the check key still answers ok).
+2. **owner** In the script editor, run `checkPlanner`. Google asks for "See, edit, create and delete all your Google Sheets spreadsheets" (`https://www.googleapis.com/auth/spreadsheets`, with the Sheets service). Approve it; if that run only asked, run it again. It logs "Planner: not linked yet". That permission reaches every spreadsheet the account can open; the code writes only the two things above, to the planner only.
+3. **owner** Project Settings → Script Properties → Add script property: `PLANNER_ID`, the planner's spreadsheet id (the part of its address between `/d/` and `/edit`). It is kept only there: never paste it into a chat, a commit or a log. The planner must be a Google Sheet, not an uploaded .xlsx (convert it first; "couldn't read" usually means this).
+4. **owner** Run `checkPlanner` again. It logs counts and positions only, never a value. **Pre-flight, all four before going on** (anything else: stop here; the live app is still untouched):
+   - "N payment rows, columns ok", N the number of filled rows in the Payments tab;
+   - "Book Now: N items, columns ok", N exactly the number of items you see in the tab (a fully blank row inside the list ends it: every item below a blank spacer row is left out, so remove such rows);
+   - "Book Now: 0 Status cells are formulas" (Days left is the formula column, Status must hold typed values; the app never writes over a formula, so such an item's tick stays in the app only; "couldn't check its Status cells" means every tick would stay pending);
+   - "Change Log: found", and the Change Log has no blank rows inside it (the row a tick adds goes in with Sheets' own append, which never overwrites a row, but a blank row inside the log can take it).
+5. `npm run ship -- --migrate --scopes-approved`: the new version goes on the same deployment, `migrate` adds `Expenses.planner_id` and the `Todos` tab (until then a pull or a tick is refused with "The trip sheet needs updating first."), the trip loads, and the front end is published. The phones then ask for payments by themselves; rows whose `include_in_split` is `no` bring nothing in.
+6. **Before the first real tick** (the release of the Before-list screen, or any tick by hand), check one real write on the planner's layout: add a test row to Book Now (`#` 99, Item "TEST delete me", Status "To book"), fetch the list, tick it in the app, then undo the tick. In the planner, that row's Status (column F) must read `Booked` after the tick and `To book` after the undo, and the Change Log must have exactly two new rows, directly under the last one and starting in column B. Then delete the test row (and those two log rows, if you like) by hand. If anything lands elsewhere, stop and say so: nobody ticks for real until it is understood.
+
+**Changing or unlinking it.** Change or delete `PLANNER_ID` in Script Properties. Expenses already brought in stay.
+
+## Money
+
+Money is kept in integer cents (céntimos for soles). A line is in soles (the trip's currency, `PEN`) or Canadian dollars (home), and every line carries the day's rate (soles per Canadian dollar, about 2.6, kept to four decimals, fetched from open.er-api.com at most once a Lima day and accepted only between 1.5 and 4.0). When no rate has ever been fetched the app uses a stand-in 2.6 and says so above the slip ("Soles are being converted at a stand-in rate of 2.6."). Debts are always in Canadian dollars. With two people there is at most one debt; the Simplify switch shows only with three or more people.
+
+## The look
+
+Look: Awayu, a woven cloth: plain fields for words, pattern bands between them. The bands are made by `node scripts/make-bands.mjs` into `css/bands.css`; the face is Rubik, kept in `fonts/`. The Home Screen icons are drawn by `node scripts/make-icons.cjs` (needs local Chrome); run `npm run stamp` afterwards.
+
+## The belt
+
+A belt of woven patterns that each person weaves in by hand: one row per trip day, and the belt's own pattern. Each day has its own pattern (`MOTIFS` in `js/stampbook.js`, eleven, a band from `css/bands.css`). It opens from the belt pill on the Days top line or from the line on today's cloth. Weaving one in is a History line ("Mo stamped Apr 10") and can be undone from History.
+
+**The definitions are data, not code.** The `StampDefs` tab (made by `setup` or `migrate`) has one row per stamp: `id`, `date` (`YYYY-MM-DD`, or empty for the belt's own pattern), `name_ja` (kept, not printed), `name_en` (printed round the stamp), `place` (the spot's label), `motif` (kept, not drawn: the date is the picture), `ink` (`shu` red, `matsu` green or `ai` blue) and `shape` (`round` or `square`).
+
+**When a stamp is open** is decided in Lima time (fixed UTC−5), by the backend's `stampWindow` and the app's copy of it (`js/stampbook.js`): a day stamp from 00:00 on its date until 03:00 the next day (27 hours); the issue stamp from the start until the last day stamp closes. A press made offline counts when the phone's own time for it falls inside the window and it arrives within 48 hours.
+
+**The `Stamps` tab** holds the presses; do not type into it.
+
+## The ticket on a stop
+
+The Japan app's tickets (its versions 29 to 31), with the Chicago app's screens (the Tickets tab, the stub on a stop, bulk add). A stop can carry its real ticket: pictures of the codes (a screenshot, a photo, or a PDF turned into pictures of its pages) and four facts staff ask for.
+
+**Limits** (checked on the phone and again by the backend): JPEG or PNG, at most 1,500 px on the longer side and 450,000 base64 characters a picture; 8 pictures a stop; 120 in the trip; each fact at most 60 letters.
+
+**The Sheet.** `Stops` gains `tk_ref`, `tk_name`, `tk_people`, `tk_seat` (booking ref, name on booking, people, seat or time), saved through `addStop` / `updateStop` with History and undo ("changed … : ticket"). The `Tickets` tab has one row per picture: `id`, `stop`, `who` (empty for both of you, or a person's name), `seat`, `page`, `mime`, `w`, `h`, `size` (base64 characters), `chunks`, `by`, `at`, `gone` (`yes` when removed). The `TicketData` tab holds each picture's base64 in pieces: `ticket` (the picture's id), `n` (0, 1, 2 …) and `data` (at most 45,000 characters a cell). No Drive and no new Google permission. Do not type into either tab. `migrate` adds the columns and both tabs; until it has run, `load` sends no `tickets`, and the ticket actions (and a stop edit with a ticket fact) answer "The trip sheet needs updating first."
+
+**The actions** (writes under the lock): `addTicket { ticket: { id, stop, who, seat, page, mime, w, h, data } }` checks everything (the stop is there and not removed, `who` is a person or empty, the first bytes are the type's, sizes and counts), writes the chunks, then the row (a failure in between leaves chunks no row names; the next add deletes them), and answers `{ ticket, logId }`; a resend with the same id answers the first, with or without its data. `ticket { id }` answers `{ id, mime, data }` (a read: no lock, no History). `removeTicket { id }` marks it gone (History, undoable; its data rows stay). `load` lists the pictures without their data and never reads `TicketData`. A picture on a removed stop is left out of `load` and does not count toward the limits. A release that brings these tabs needs `npm run ship -- --migrate`; then run `npm run private` once facts are entered, so the scan knows the booking refs and names.
+
+**Who may.** Under a person's own link a picture is that person's, whatever the phone says; the release check's read-only key may not add, remove, undo or read a picture, and its `load` leaves out booking refs and names on bookings. The Claude connector sees the four facts with each stop; it cannot add, read or remove pictures, or undo a change to one.
+
+**On the phone.** `js/where.js` asks the phone only after a tap, only while the app is on screen, at most every 2 minutes (`getCurrentPosition`, coarse; never `watchPosition`). `js/geo.js` (distances on foot: the straight line times 1.3, `WALK_FACTOR`, shown as `450 m` or `1.2 km`, walked at 70 m a minute; the Maps-link reader), `js/plan.js` (`hereLine`, `nearStops`, `stayDistance`, `inPlace`) and `js/board.js` are the pure parts; `js/views/sign.js` makes every sign. Taking the trip off the phone (a refused link, Forget this phone) stops the asking and keeps no choice.
+
+## You
+
+**Your picture.** "Your picture" opens the phone's own picker. The phone crops it to a centred square, shrinks it to 128 × 128 and sends it as a small JPEG; it then shows inside your seal on every phone. Each person sets only their own.
+
+## The Sheet
+
+- **People:** `name`, `initials`, `order`, `etransfer`, `simplify`, `email`, `photo`. Set pictures and e-Transfer addresses from the app, not by hand.
+- **Trip:** `name`, `start`, `end`, `home`, `currency`, `tz`. Do not change `tz`, `home` or `currency` (above).
+- Once the trip is live, do not delete rows by hand. Deleted expenses, stops and stays and removed payments stay as rows with a date in `deleted_at` / `removed_at`; clear that cell, or use History in the app, to bring one back.
+- Text columns are stored as plain text, so a title like `=SUM(1)` or `1/2 price` stays exactly as typed.
+- To change someone's link: run `newLinkForPerson1` (or 2) in the script editor (see [Personal links](#personal-links)).
+
+### Typing into the Sheet
+
+The plan can be built in the app, through Claude, or by typing into the Sheet. The app reads what it can and leaves the rest out, so type carefully:
+
+- **A new row needs an `id`** of 8 or more letters and digits, different from every other row's (for example `stopmo0001`). A row with no id is not shown at all.
+- **Dates** are `YYYY-MM-DD` (`2027-04-10`) and must be one of the trip's days.
+- **Times** are `HH:MM`, 24-hour (`09:30`, `18:05`).
+- **`travel_min`** is whole minutes, from 0 to 600.
+- **Stops:** `id`, `date`, `time`, `title` (required), `detail`, `getting_there`, `travel_min`, `fixed` (TRUE or FALSE), `place` (a name or a Maps link), `sign_jp`, `link` (must start with `https://`), `note`.
+- **Stays:** `id`, `name` (required), `name_jp`, `address_jp`, `first_night`, `last_night`, `note`, `place`, `link`.
+- **Days:** one row per trip day, keyed by `date`; `city`, `title`, `line_jp`, `line_en`, `line_colour` (`#RRGGBB`), `from_jp`, `from_en`, `to_jp`, `to_en`. Do not add or delete day rows.
+- **A hand edit does not reach phones that are already open** until someone taps You → Last updated, or makes any change in the app.
+
+## Personal links
+
+Each person opens the app from their own link, `https://<site>/#k=<their key>`. The key is 64 random hex characters; the backend keeps only its SHA-256 in the Script Property `PERSON_KEYS` (`{ "<name>": { "hash", "at" } }`, plus `"next"` while `mailLinks` hands that person a new link to the mail desk; read afresh on every request, so a change takes effect on the next one) and so knows who is calling: the phone's own claim to be someone is ignored. On your own link you can change only your own e-Transfer address, Simplify and picture; everything you do for each other (ringing up what the other paid, splits, settling, the belt as yourself) works as before. The Claude link is the owner's only (the trip's first person).
+
+**The owner's functions,** run from the script editor (pick the function, Run, then View → Executions or the run log). No menu or dialog, no new permission.
+
+- `issueLinks`: makes a link for everyone who has none and writes each new link **once** to that run's log (which only the script's owner can open): copy it from there and send it to that person. With the Script Property `SITE_URL` set to the app's address (`https://…/`) the log shows the whole link; otherwise it shows `#k=<key>` and says to put the address in front. Anyone who already has a link is listed as "already has a link (issued <date>)", without a key.
+- `newLinkForPerson1`, `newLinkForPerson2` (up to 6, in the People tab's `order`): replaces that person's link; the old one stops working at once. The new one is logged once.
+- `cancelLinkForPerson1`, `cancelLinkForPerson2`: that person's link stops working. Only their name is logged.
+- `linksStatus`: who has a link and since when, whose new link is still waiting for the mail desk (a `mailLinks` run going on, or one that stopped half way: `dropWaitingLinks` withdraws it), and whether the old shared link still works. Never a key.
+- `retireSharedLink`: deletes the old shared key (`TRIP_KEY`), only once everyone has a personal link; it refuses otherwise. After it only the personal links, the release check's key and the Claude link work.
+- `showInvite`: prints the old shared key while it exists (and says personal links replace it); after `retireSharedLink` it says there is none.
+- `mailLinks`: gives each person a **new** link and has the mail desk send it to them, so nobody copies a link out of a log. Running it is your go-ahead for those mails. For each person in the People tab it makes a new key, stores its hash in `PERSON_KEYS` as that person's `next`, beside their current link, and posts `{ "action": "link", "app": "peru", "name", "link" }` to the desk's web app address (the Script Property `DESK_URL`, which must be `https://script.google.com/macros/s/…/exec`). While the desk works both links open the trip as that person, so a phone that asks in that moment is not refused. The desk keeps its own list of who gets mail at which address, checks that the link really opens the trip as that person (by asking this backend's `load` with it) and mails it to that person alone. It answers `{ "ok": true }` when the mail went: the new link then replaces the old one, which stops working. Anything else (`{ "ok": false, "error": "<word>" }`, no answer, an odd answer) drops the new link, and the old one, if there was one, carries on working as before. A `newLinkForPersonN` or `cancelLinkForPersonN` run while the desk works (or `issueLinks`, for someone with no link yet) wins: the mailed link then never works, and the log says so. The run log says only `Sent to <name>.` or `Not sent to <name>: <the desk's word>.` (`no answer` for anything that is not a plain word), then how many were sent, and while the old shared link exists that it still works until `retireSharedLink`. Never a key, a link or the desk's address. Two of your runs never overlap (they hold your own lock, not the one phones wait for): a second one started while one is going says so and changes nothing. A run begins nobody new after 4 minutes (Apps Script stops a run at 6); it then says who was not tried and which `mailLinkForPersonN` to run for them. The end of a hand-over is tried three times if the app is busy; if it still is, the log says so and both links work until you run `dropWaitingLinks` (or `mailLinkForPersonN` again). A `{ "ok": false }` answer is never taken as sent, whatever its word. A name the People tab lists twice is mailed once. If `PERSON_KEYS` is found broken during a run, the log says so (not "busy") and the run stops there. If the desk mails a link but its answer is lost, the mailed link does not work (the old one does): run `mailLinkForPersonN` again. It needs `SITE_URL` set to the app's address ending in `/` (`https://…/`); without it, or without a usable `DESK_URL`, an empty or unreadable People tab or a broken `PERSON_KEYS`, it changes nothing.
+- `mailLinkForPerson1`, … (up to 6): the same for that one person.
+- `dropWaitingLinks`: withdraws every new link still waiting for the mail desk (left by a `mailLinks` run that was cut off or found the app busy), without any mail. Each person's working link is untouched; someone whose only link was waiting has none again. The log names only who. It refuses while a `mailLinks` run is going.
+
+**The shared link, until it is retired,** still opens the trip as before (the phone says who it is), except that no e-Transfer address can be changed through it ("Open your own link to change an e-Transfer address.") and the Claude link is not given out. `setup` never makes a new shared key once anyone has a personal link or the shared one was retired.
+
+**The release check's key** (`PERU_CHECK_KEY` in the owner's private env file, `~/.config/peru/env`, never in this repo; `backend/CheckKey.js` holds only its hash) can `load`, `rev`, `history` and `migrate`, nothing else, and its `load` leaves out the e-Transfer addresses.
+
+**On the phone.** A phone on a personal link is that person: You shows who you are, with no choice. A key the backend refuses (a cancelled or replaced link) clears the trip off the phone (the saved trip, the key, the pictures in it, every small setting) and shows the no-key screen; only that person's own unsent lines are kept, and they go out once their new link is opened (they survive any number of refusals until then). A key that comes in the address while the phone already holds another (an old Home Screen icon, an old invite link, any link someone sends) is tried for that visit only: it is kept only if the trip takes it and it is a personal key (or the phone's own key is the old shared one); refused, it is dropped and the phone stays on its own key, saying "That link didn’t work. This phone stays on the link it already had." It never clears the phone. You → Forget this phone clears everything by hand (it says first how many entries not sent yet would be lost), and also removes the app's offline copy.
+
+**People's names.** A link belongs to a name in the People tab. Renaming, blanking or removing a person there makes their link refused at once, and their phone clears itself; run `issueLinks` to make a link for the new name (it also removes the old name's link, and `linksStatus` lists such leftovers).
+
+**If `PERSON_KEYS` is broken** (edited by hand into something that is not what `issueLinks` writes): every request answers "Something went wrong on our side. Try again.", so nobody gets in but no phone clears itself, and `linksStatus` says so. If only its punctuation is broken (a quote, brace or comma), mend the text in Script Properties: every link keeps working. Deleting or emptying it cancels every personal link: each phone then clears itself and needs a new link (`issueLinks`, then send each person theirs). One entry that is unusable (a hash cut short) is listed by `linksStatus` as "unreadable entry"; `newLinkForPersonN` gives that person a new link. `issueLinks` changes nothing while the People tab lists nobody.
+
+**Never roll the backend back past this version once `issueLinks` has run.** An older backend knows only the shared key: it refuses every personal key, and every phone on a personal link would clear itself. Fix forward. (`npm run ship` asks the live trip again for about 30 seconds after a deploy, since a request can still land on the old version for a moment.)
+
+**Errors.** A request that fails on the backend answers only "Something went wrong on our side. Try again."; the detail goes to the script's executions log (`console.error`), with every key, token and id blanked.
+
+**Cut-over, in order.**
+
+0. Check who can edit the Sheet (Share). Anyone who can edit it can open the script editor, read Script Properties and run these functions, so personal links only keep apart people who cannot edit it.
+1. Release as usual (`npm run gate`, then `npm run ship`): the backend goes first. From this moment the shared link still works for both of you, but nobody can change an e-Transfer address through it, and the Claude link row is gone (it comes back for the owner on his own link).
+2. In the script editor: set the Script Property `SITE_URL` to the app's address (optional), then run `issueLinks`. Copy each link from the run log and send Alecco his, privately. Open your own on your phone.
+3. After opening your own link: remove the old Home Screen icon and add it again from the app's You screen (Add to Home Screen); force-quit the app and open it again, and check You still says "This phone is". Ask Alecco to do the same. When you both have, run `linksStatus`, then `retireSharedLink`. From then on the old shared link is refused: a phone still on it clears the trip and asks for a link.
+4. Copy the Claude link again from You on your own link, if you use it (the token is the same; the old link keeps working).
+5. From step 2 on, never roll the backend back past this version (above): fix forward.
+
+## Credits
+
+Rubik, © The Rubik Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).

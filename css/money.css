@@ -1,0 +1,217 @@
+/* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
+/* Money (look C, "Awayu"). The sentence, the list of everything paid by day
+   (#rc: a black card under its woven band, its total) and at its foot the
+   settlement (#slip: who pays whom, the Settle spot, the settled band). From
+   the mock-up: the title line, the sentence, the lines, the total. Drawn here
+   in the same materials: the day headings, subtotals, notes, pending and
+   failed lines, the working, Remind, the e-Transfer address, the Simplify
+   switch. */
+
+.money-bar{padding-bottom:0}
+.say{padding:10px var(--gr) 14px var(--gl)}
+.say h1{margin:0;font-size:29px;font-weight:900;line-height:1.12;text-wrap:balance;font-variant-numeric:tabular-nums}
+.say p{margin:6px 0 0;color:var(--dim);font-size:14.5px}
+.say p b{font-weight:800;color:var(--print);font-variant-numeric:tabular-nums}
+.say .say-warn{margin-top:9px;padding-left:10px;border-left:3px solid var(--warn);color:var(--text);font-weight:700;font-size:13.5px;line-height:1.35}
+/* The arrival of the register's paper slips (#un, the undo bar). */
+@keyframes roll{from{transform:translateY(.55em);opacity:0}}
+
+/* History: an undyed block with black words. */
+.hist-btn{margin-top:12px;height:34px;padding:0 13px;border:0;border-radius:0;background:var(--print);color:var(--stock);
+  font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease-out}
+.hist-btn:active{transform:scale(.97)}
+.hist-n{min-width:20px;height:20px;padding:0 6px;border-radius:0;background:var(--here);color:var(--stock);
+  font-weight:900;font-size:12px;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- the list: everything paid, by day ---------- */
+.rc{position:relative;margin:4px var(--gr) 0 var(--gl);padding:22px 0 0;background:var(--top-dia), var(--stock);color:var(--print);border-radius:0;
+  box-shadow:none;font-weight:700;font-size:15px;line-height:1.3}
+.rc:empty{display:none}
+.rc-h{text-align:left;padding:11px 12px 10px}
+.rc .gc-t{font-size:21px;font-weight:800}
+.rc-trip{margin-top:1px;font-size:13.5px;font-weight:500;color:var(--dim)}
+.rc-fresh{margin:2px 0 0;display:block;border:0;background:none;color:var(--print);padding:6px 0;min-height:32px;
+  font-weight:700;font-size:13px;text-decoration:underline dotted;text-underline-offset:3px;font-variant-numeric:tabular-nums}
+.rc-fresh:active{transform:scale(.97)}
+.rc>.rule{border-top:0}
+.rc-group .rule{display:none}
+/* A day's heading: an indigo band between two yellow lines. */
+.rc-day{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-top:2px solid var(--print2);border-bottom:2px solid var(--print2);background:var(--ground);font-weight:700;font-size:15px}
+.rc-city{margin-left:auto;font-weight:500;font-size:13.5px;color:#D4D8EC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* A line: who paid (the seal) | what | the price. */
+.rc-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;min-height:46px;padding:0;
+  border-bottom:1px solid var(--rule);cursor:pointer;-webkit-tap-highlight-color:transparent;background:none}
+.rc-row>.mini{justify-self:center}
+.rc-t{min-width:0;padding:8px 7px;overflow-wrap:anywhere;font-size:16.5px;font-weight:700;line-height:1.22}
+.rc-amt{padding:8px 12px 8px 7px;text-align:right;font-weight:700;font-size:16.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rc-row:active{background-color:var(--tint)}
+.rc-row small{display:block;font-size:12.5px;font-weight:500;line-height:1.3}
+.rc-row small b{font-weight:700}
+.rc-row .rc-note{opacity:.85}
+.rc-row.is-pending{opacity:.55}
+/* A stamp the backend has not confirmed: faded the same way until it is. */
+.s-row.is-paid.is-pending .s-l,.s-row.is-paid.is-pending .stamp{opacity:.85}
+.rc-row.is-failed small.rc-fail{color:var(--warn);opacity:1;font-weight:700}
+.rc-row.is-new .rc-amt::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--here);margin-right:6px;vertical-align:.18em}
+.mini{width:34px;height:34px;border-radius:50%;border:1.6px solid var(--print2);color:var(--print2);display:grid;place-items:center;
+  font-weight:800;font-size:12px;letter-spacing:0}
+.rc-sub{display:flex;justify-content:flex-end;align-items:baseline;gap:12px;padding:6px 12px 7px;font-size:14.5px;font-weight:600;color:var(--dim);border-bottom:1px solid var(--rule)}
+.rc-sub b{font-weight:800;font-size:15px;color:var(--print);font-variant-numeric:tabular-nums}
+.rc-sub .rc-cad{font-size:13px;font-weight:700;color:var(--dim)}
+.rc-empty{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;font-weight:500;font-size:14.5px;min-height:46px;border-bottom:1px solid var(--rule)}
+.rc-empty button{border:1.5px solid var(--print);background:none;color:var(--print);padding:0 12px;height:34px;border-radius:0;font-weight:800;font-size:13.5px}
+.rc-empty button:active{transform:scale(.97)}
+/* The total, under a yellow line. */
+.rc-tot{display:flex;justify-content:space-between;align-items:baseline;padding:12px;font-size:14px;font-weight:800;border-top:2px solid var(--print2)}
+.rc-tot b{font-size:25px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.rc-tot ~ .rc-sub{border-bottom:0;padding-top:0}
+
+/* ---------- the settlement, at the list's foot ---------- */
+.slip{position:relative;margin:0 var(--gr) 0 var(--gl);padding:0 0 4px;background:var(--stock);color:var(--print);border-radius:0;box-shadow:var(--lift);
+  border-top:2px solid var(--print2)}
+.slip-t{padding:10px 12px 8px}
+.slip-t b{display:block;font-weight:700;font-size:13px;color:var(--print2)}
+.slip-t span{font-size:12px;font-weight:700}
+.s-row{display:grid;grid-template-columns:minmax(0,1fr) 122px;align-items:center;min-height:96px;border-bottom:1px solid var(--rule)}
+.s-row:has(+ .slip-f){border-bottom:0}
+.s-none{min-height:64px;font-weight:800;padding:0 12px}
+.s-who{font-size:15.5px;font-weight:900}
+.s-amt{font-size:35px;line-height:1.08;font-weight:900;letter-spacing:-.02em;margin:1px 0 2px;font-variant-numeric:tabular-nums}
+.s-sub{font-size:13px;font-weight:500}
+.pt{font-variant-numeric:normal}
+/* An open debt: a cochineal field. */
+.s-row:not(.is-paid):not(.s-none){background:var(--red);padding:0 12px;border-bottom:1px solid rgba(243,235,221,.25)}
+.s-row:not(.is-paid):not(.s-none) .s-who{font-size:17px;font-weight:700}
+.s-row:not(.is-paid):not(.s-none) .s-amt{font-size:40px;font-weight:800;letter-spacing:-.01em}
+.s-row:not(.is-paid):not(.s-none) .s-sub{color:#FBE3E5}
+/* The Settle spot: a dashed box, tap to get it ready, tap again to settle. */
+.spot{position:relative;width:120px;height:86px;justify-self:end;border:0;background:none;padding:0;display:grid;place-items:center}
+.ghost{width:104px;height:52px;border-radius:0;border:2px dashed rgba(243,235,221,.7);display:grid;place-items:center;
+  font-size:17px;line-height:1;color:var(--print);transform:none;transition:transform .15s ease-out,border-color .2s,color .2s;font-weight:800}
+.spot:active .ghost{transform:scale(.97)}
+.spot.is-armed .ghost{border:2px solid var(--act);background:var(--act);color:var(--act-ink)}
+/* A settled debt: a cochineal block closed by the widest band in the app, one word on it in its own black block. */
+.s-row.is-paid{display:block;background:var(--red);padding:0;min-height:0;border-bottom:0;margin-top:1px;cursor:pointer}
+.s-row.is-paid .s-l{padding:13px 14px 10px}
+.s-row.is-paid .s-amt{font-size:46px;font-weight:800;line-height:1.05;color:var(--print)}
+.s-row.is-paid .s-sub{font-size:14px;font-weight:500;color:#FBE3E5}
+.s-row.is-paid .spot{display:block;width:100%;height:auto}
+.stamp{position:static;display:grid;place-items:center;width:100%;height:78px;border-top:3px solid var(--print2);border-bottom:3px solid var(--print2);
+  background:var(--band-big) center top/56px 72px repeat-x;image-rendering:pixelated;transform:none;transition:none}
+.stamp b{background:var(--stock);color:var(--print);border:2px solid var(--print);padding:5px 16px 6px;font-size:26px;font-weight:900;line-height:1;image-rendering:auto}
+.stamp.hit{animation:settle .2s ease-out both}
+/* The foot: how this works. */
+.slip-f{margin:0;padding:10px 12px 8px;border-top:1px solid var(--rule);font-size:12.5px;font-weight:600;color:var(--dim)}
+
+/* Settlement parts the mock-up does not draw, in its materials: lines and
+   outlines on the black or cochineal field, light pink only for a refusal, the switch yellow when on. */
+.s-l{min-width:0;padding:10px 0}
+.s-amt{display:block}
+button.s-amt{border:0;background:none;padding:0;color:var(--print);text-align:left;font-family:var(--f);
+  text-decoration:underline dotted rgba(243,235,221,.5) 2px;text-underline-offset:6px;transition:transform .15s ease-out}
+button.s-amt:active{transform:scale(.97)}
+.s-amt.is-edit{display:flex;align-items:baseline;gap:1px;cursor:text}
+#stampAmt{width:5.6em;min-width:0;max-width:100%;border:0;border-bottom:2px solid var(--print);border-radius:0;background:none;padding:0;
+  color:var(--print);font-family:var(--f);font-size:35px;font-weight:900;line-height:1.08;letter-spacing:-.02em;font-variant-numeric:tabular-nums;outline:none}
+#stampAmt:focus-visible{background:rgba(243,235,221,.1)}
+.s-err{color:#fff;font-weight:900}
+.s-route{margin:5px 0 0;font-size:13px;font-weight:500;line-height:1.35;max-width:30em}
+.s-row button.remind,.s-send button,.s-rm button,.simp-b button{height:38px;padding:0 14px;border-radius:0;font-weight:800;font-size:14px;
+  border:1.5px solid var(--print);background:none;color:var(--print);transition:transform .15s ease-out}
+.s-row button.remind{margin-top:8px;height:34px;padding:0 12px;font-size:13.5px}
+.s-row button:active,.simp-b button:active,.s-older:active{transform:scale(.97)}
+.s-send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:0 0 12px;font-size:13px;font-weight:500}
+.s-send-l{flex:none}
+#sendTo{flex:1 1 auto;min-width:0;font-size:15.5px;font-weight:700;overflow-wrap:anywhere}
+.s-work{grid-column:1/-1;margin:0 0 12px;padding-top:8px;border-top:1px solid rgba(243,235,221,.3);font-size:14.5px}
+.s-wl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:30px;font-weight:500}
+.s-wl b{font-weight:900;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+button.s-wl{border:0;background:none;padding:0;color:var(--print);text-align:left;font-size:14.5px}
+button.s-wl > span{text-decoration:underline dotted rgba(243,235,221,.5) 1.5px;text-underline-offset:4px}
+.s-lines{list-style:none;margin:0 0 4px;padding:0 0 0 12px;border-left:2px solid rgba(243,235,221,.3);font-size:13.5px}
+.s-lines li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:26px;font-weight:700}
+.s-lines li span{min-width:0;overflow-wrap:anywhere}
+.s-lines li b{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-lines .s-nil{font-weight:500}
+.s-rm{grid-column:1/-1;display:flex;gap:8px;padding:10px 14px 12px}
+.s-rm .rm-yes{border-color:var(--print);color:var(--print);background:none}
+.s-older{display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--print);
+  font-weight:700;font-size:14px;text-decoration:underline dotted;text-underline-offset:3px;transition:transform .15s ease-out}
+.simp{margin-top:6px;border-top:1px solid var(--rule);padding:0 12px}
+.simp-sw{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;border:0;background:none;padding:0;
+  color:var(--print);font-weight:700;font-size:15px;text-align:left}
+.simp-t{position:relative;flex:none;width:48px;height:28px;border-radius:0;border:1.5px solid var(--print);background:var(--mat);transition:background .2s ease-out,border-color .2s ease-out}
+.simp-t i{position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:var(--print);transition:transform .2s ease-out,background .2s ease-out}
+.simp-sw[aria-checked="true"] .simp-t{background:var(--act);border-color:var(--act)}
+.simp-sw[aria-checked="true"] .simp-t i{transform:translateX(20px);background:var(--act-ink)}
+.simp-ask{padding:2px 0 8px}
+.simp-q{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.4}
+.simp-b{display:flex;gap:8px}
+.simp-b button{flex:1;height:44px}
+.simp-b .simp-keep{background:var(--act);color:var(--act-ink);border-color:var(--act)}
+@media (max-width:350px){
+  .rc-row{grid-template-columns:46px minmax(0,1fr) auto}
+  .s-row{grid-template-columns:minmax(0,1fr) 96px}
+  .s-row:not(.is-paid):not(.s-none) .s-amt,#stampAmt{font-size:32px}
+  .s-row.is-paid .s-amt{font-size:36px}
+  .spot{width:96px;height:70px}
+  .ghost{width:84px;height:46px;font-size:15px}
+}
+
+/* ---------- the bottom bar ---------- */
+/* A black bar with a yellow top edge; flat keys: Days, Before, Tickets, Money,
+   You, each with its small second word, and Ring up, the yellow key. The key
+   you are on has a pink line under it. */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:6;height:calc(82px + env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:6px;
+  padding:0 10px env(safe-area-inset-bottom, 0px);
+  background:linear-gradient(var(--bar-top),var(--bar-foot));transition:opacity .16s;
+  border-top:3px solid var(--print2);box-shadow:none}
+.nav button{position:relative;flex:1 1 0;min-width:0;height:56px;padding:0 2px;border:0;border-radius:0;background:var(--key);color:var(--key-ink);
+  border-bottom:3px solid transparent;
+  display:grid;justify-items:center;align-content:center;font-weight:900;
+  /* 15px, but a word like Money is about 4.2 em wide: on a narrow phone the label scales so it always sits whole inside its key. */
+  font-size:min(15px,calc((100vw - 44px) / 21.8 - 1.67px));line-height:1.15;white-space:nowrap;
+  box-shadow:none;
+  transition:transform .08s,background .12s,color .12s}
+.nav button:active{transform:translateY(1.5px)}
+.nav button small{font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap}
+.nav button::before{display:none}
+.nav button.is-active{background:var(--key-hi);color:var(--print);border-bottom-color:var(--here)}
+/* Ring up: the yellow key, a little taller. */
+.nav .ring{flex:1 1 0;height:56px;padding:0 2px;background:var(--act);color:var(--act-ink);box-shadow:none}
+.nav .ring:active{box-shadow:none}
+.nav .ring-p{display:block;font-size:22px;line-height:.9;margin-top:-3px}
+.nav .ring[hidden]{display:none}
+@media (max-width:340px){ .nav button small{font-size:9.5px} }
+@media (prefers-reduced-motion: reduce){ .nav button{transition:none !important} }
+.phone.reg-open .nav{opacity:0;pointer-events:none}
+
+/* Held sideways, and in a computer's window (WIDE, css/base.css): the same
+   keys stand as a rail on the right of the column, stacked in the same order,
+   Ring up in the middle. */
+@media (orientation:landscape) and (max-height:520px), (min-width:1000px) and (min-height:521px){
+  .nav{left:auto;top:0;width:var(--rail);height:auto;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;
+    padding:calc(8px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background:linear-gradient(90deg,var(--bar-top),var(--bar-foot));border-top:0;border-left:3px solid var(--print2);box-shadow:none}
+  .nav button{flex:1 1 0;min-height:44px;height:auto;max-height:64px}
+  .nav .ring{flex:1 1 0;max-height:72px;height:auto}
+}
+
+/* WIDE: both panes are always in view, so the rail holds only what is not a
+   pane: Ring up and You. The register opens in the Money pane, so the rail
+   stays in reach beside it. */
+@media (min-width:1000px) and (min-height:521px){
+  .nav button[data-tab="days"],.nav button[data-tab="money"]{display:none}
+  .nav button{flex:0 1 64px}
+  .nav .ring{flex:0 1 76px}
+  .phone.reg-open .nav{opacity:1;pointer-events:auto}
+}
+/* A mouse: keys answer the pointer before they are pressed, on screens that are neither phone shape. */
+@media (hover:hover) and (min-width:481px) and (min-height:521px), (hover:hover) and (min-width:481px) and (orientation:portrait){
+  .nav button:not(.ring):hover,.chip:not(.is-on):hover,.key:not(.go):not(:disabled):hover,.who-pick button:hover,.set-who button:not(.is-on):hover,.set-days button:hover,.ln-btns button:hover{background:var(--key-hi);color:var(--text)}
+  .nav .ring:hover,.key.go:not(:disabled):hover,.go-btn:hover{background:var(--act-hi)}
+  .hist-btn:hover{background:#fff}
+  .sheet-top button:hover,.hist-top button:hover,.reg-top button:hover,.stop .sheet-top button:hover,.stay .sheet-top button:hover{text-decoration:underline}
+  .rc-row:hover,.r-b:hover,.tk-stay:hover{background:var(--tint)}
+  .sq:hover::before{border-color:var(--text)}
+}
