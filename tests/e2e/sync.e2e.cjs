@@ -207,14 +207,16 @@ module.exports = [
       await waitRows(page, 8);
       assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), true, "controlled after one reload");
 
-      // The Google Fonts stylesheet is asked for with CORS, so the worker kept it.
+      // The app's own Rubik files are part of the kept shell (no font comes from Google).
       const kept = await page.evaluate(async () => {
-        const cache = await caches.open("peru-fonts");
-        return (await cache.keys()).map((r) => new URL(r.url).hostname);
+        const names = (await caches.keys()).filter((n) => n.startsWith("peru-shell-"));
+        const out = [];
+        for (const n of names) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname);
+        return out.filter((u) => u.endsWith(".woff2"));
       });
-      assert.ok(kept.includes("fonts.googleapis.com"), "the font stylesheet is kept: " + JSON.stringify(kept));
-      const marker = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--fonts-stand-in").trim());
-      assert.equal(await marker(), "1");
+      assert.equal(kept.filter((u) => /rubik-latin(-ext)?-wght-normal\.woff2$/.test(u)).length, 2, "both Rubik files are kept: " + JSON.stringify(kept));
+      const rubik = () => page.evaluate(async () => { await document.fonts.ready; await document.fonts.load('900 17px Rubik'); return document.fonts.check('900 17px Rubik'); });
+      assert.equal(await rubik(), true, "Rubik draws");
 
       // Nothing but the fake api (bridged, not on the network) gets through.
       await context.route("**/*", (route) => route.abort());
@@ -222,7 +224,7 @@ module.exports = [
       await waitRows(page, 8);
       assert.ok(await text(page, "#say"), "the sentence draws");
       assert.equal(await visible(page, "#ring"), true);
-      assert.equal(await marker(), "1", "the font stylesheet still applies with no network");
+      assert.equal(await rubik(), true, "Rubik still draws with no network");
     },
   },
   {
