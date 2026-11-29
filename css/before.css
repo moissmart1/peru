@@ -24,7 +24,7 @@
 .bf-rail{display:none}
 .bf-rail+.bf-row{margin-top:10px}
 .bf-row{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px;padding:0 var(--gr) 0 var(--gl);align-items:stretch}
-.bf-hang{display:grid;filter:none;transform:none}
+.bf-hang{display:grid;grid-template-columns:minmax(0,1fr);filter:none;transform:none}   /* minmax: a long unbroken name wraps inside the card */
 .bf-t{position:relative;padding:23px 11px 12px;color:var(--print);border:0;background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);-webkit-mask:none;mask:none}
 .bf-t.pink,.bf-t.white{background:var(--lista) 0 0/100% 13px no-repeat, var(--stock)}
 button.bf-t{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
