@@ -36,12 +36,15 @@ const GLANCE = [
   ["the next stop: fleece on crimson", "stock", "crimson", 7, 75],
   ["the bottom bar: fleece words on dark brown", "ground", "print", 7, 75],
   ["Settle: fleece on crimson", "stock", "cochineal", 7, 75],
+  ["the main key: its words on its ink", "act-ink", "act", 7, 75],
 ];
 const SECONDARY = [
   ["secondary on a card", "print2", "stock", 4.5],
   ["secondary on the ground", "print2", "ground", 4.5],
   ["Booked: green on a card", "chillca", "stock", 4.5],
   ["a warning: crimson on a card", "warn", "stock", 4.5],
+  ["secondary on darker fleece (a past day, a heading row)", "print2", "stock-mark", 4.5],
+  ["a sheet's key: its small words on the key", "key-ink", "key", 4.5],
 ];
 const LINES = [["a cell line on a card", "fawn", "stock", 3], ["a cell line on the ground", "fawn", "ground", 3]];
 

@@ -91,6 +91,25 @@ module.exports = [
     },
   },
   {
+    name: "no ornament behind words: a Booked line and the ticket's code carry no pattern, while their frames do",
+    async run({ page, newPhone }) {
+      const B = require("./before-fixture.cjs");
+      await B.openBefore(page, await B.makeBook());
+      assert.ok(await page.locator("#bfDone .bf-slip").count() > 0, "Booked lines to look at");
+      assert.deepEqual(await noPattern(page, "#bfDone .bf-slip"), [], "no pattern behind a Booked line");
+      assert.ok((await style(page, "#bfDone")).bg.includes(await ornament(page, "--m-dia")), "the diamond band frames the Booked list");
+      const T = require("./tix-fixture.cjs");
+      const other = await newPhone();
+      const backend = await T.ticketed({ kinds: ["hawks"] });
+      await T.ready(other, { backend });
+      await T.showTicket(other, T.S.hawks);
+      assert.ok(await other.locator("#tix .stub-code").count() > 0, "a code to look at");
+      assert.deepEqual(await noPattern(other, "#tix .stub-code"), [], "nothing touches the code's white");
+      assert.deepEqual(await noPattern(other, "#tix .stub-code *"), []);
+      assert.ok((await style(other, "#tix .pp-pg:not([hidden]) .me")).bg.includes(await ornament(other, "--m-qenqo")), "the zigzag band frames the ticket");
+    },
+  },
+  {
     name: "the hotel card is a fleece field under the striped edge, with its weight",
     async run({ page }) {
       await daysReady(page);
