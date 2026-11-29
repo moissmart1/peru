@@ -13,11 +13,12 @@
 .bf-bar-d{margin:0;font-family:var(--serif);font-weight:700;font-size:23px;white-space:nowrap;cursor:default}
 .bf-bar-t{font-weight:500;font-size:15px;color:var(--print);text-align:right}
 .bf-bar-d:focus-visible{outline-offset:3px}
-/* The row of cells (js/views/before.js drawCells): equal squares; booked ones green. More than twelve: rows of eight. */
+/* The row of cells (js/views/before.js drawCells): equal squares; booked ones green. More than twelve: rows of eight.
+   At 320 wide twelve cells are about 21px, so the figure shrinks with the screen (12.8px there). */
 .bf-cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:10px var(--gr) 0 var(--gl)}
 .bf-cells:empty{display:none}
 .bf-cells.is-many{grid-auto-flow:row;grid-template-columns:repeat(8,1fr)}
-.bf-cells i{display:grid;place-items:center;aspect-ratio:1;border:var(--cell);background:var(--stock);font-size:16px;font-weight:700;color:var(--print2)}
+.bf-cells i{display:grid;place-items:center;aspect-ratio:1;border:var(--cell);background:var(--stock);font-size:min(16px,4vw);font-weight:700;color:var(--print2)}
 .bf-cells i.is-set{background:var(--chillca);border-color:var(--chillca);color:var(--stock);font-weight:800}
 
 /* The cards. */
