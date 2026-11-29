@@ -1,78 +1,71 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-/* The tickets (look C, "Awayu"): each ticket is an undyed field with black
-   words and a woven band down its left edge (js/views/stubs.js), held up on the
-   dark with its code on pure white (js/views/stub.js, #tix), and the Ticket
+/* The tickets (look "Manta"): each ticket is a plain fleece field with ink
+   words under the striped edge (js/views/stubs.js), held up with its code on
+   pure white between two zigzag bands (js/views/stub.js, #tix), and the Ticket
    part of a stop's Edit sheet (js/views/ticketpart.js). One stock for every
    kind: the kind is the word printed on it. Names, times, codes and references
-   stay large, heavy and plain. Kept apart from css/days.css.
-   An undyed field re-inks itself with its own tokens (the first rule). */
+   stay large, heavy and plain. Kept apart from css/days.css. */
 
 :root{
   --tk-grain:none;
-  --tk-ink:#17110F;
+  --tk-ink:var(--print);
 }
-/* Everything inside an undyed field reads black on undyed. */
-.ts,.bigst,.resv,.f-tk .me{--stock:#F3EBDD;--print:#17110F;--print2:#17110F;--rule:rgba(23,17,15,.28);--dim:#3B332E}
 
 /* ---------- staple elements: kept in the page by the scripts, not drawn ---------- */
 .staple,.sh{display:none}
 
 /* ---------- a stub ---------- */
 .ts{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;min-height:64px;color:var(--print);text-align:left;
-  background:var(--edge-dia), var(--stock);padding-left:22px;box-shadow:none}
-.ts-e{display:grid;place-items:center;align-content:center;padding:0 7px;min-width:44px;text-align:center;font-weight:700;font-size:11px;letter-spacing:.1em;line-height:1.1;
-  background:none;color:var(--print);border-right:1.5px solid var(--print);margin:6px 0}
-.ts-e b{display:block;font-weight:900;font-size:19px;letter-spacing:0;line-height:1}
+  background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);padding:13px 0 0;box-shadow:inset 0 0 0 1.5px var(--fawn)}
+.ts-e{display:grid;place-items:center;align-content:center;padding:0 7px;min-width:44px;text-align:center;font-weight:700;font-size:11px;letter-spacing:.06em;line-height:1.1;
+  background:none;color:var(--print);border-right:var(--cell);margin:6px 0}
+.ts-e b{display:block;font-weight:700;font-size:19px;letter-spacing:0;line-height:1}
 .ts-e:empty{min-width:0;padding:0;border-right:0}
 .ts-b{display:block;padding:8px 8px 8px 10px;min-width:0;align-self:center}
-.ts-k{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;line-height:1.1}
-.ts-n{display:block;font-weight:800;font-size:16px;line-height:1.2;margin-top:1px;overflow-wrap:anywhere}
-.ts-s{display:block;font-weight:500;font-size:13px;line-height:1.25}
+.ts-k{display:block;font-weight:600;font-size:12.5px;letter-spacing:0;line-height:1.1;color:var(--print2)}
+.ts-n{display:block;font-family:var(--serif);font-weight:700;font-size:16.5px;line-height:1.2;margin-top:1px;overflow-wrap:anywhere}
+.ts-s{display:block;font-weight:500;font-size:13.5px;line-height:1.25;color:var(--print2)}
 .ts-r{width:8px}
-/* Not on this phone yet: black, an undyed outline, no band (it is not woven yet). */
-.ts.is-ghost,.bigst.is-ghost{--stock:#17110F;--print:#F3EBDD;--print2:#F3EBDD;--rule:rgba(243,235,221,.4);--dim:#D9CFC0;
-  background:var(--stock);padding-left:10px;box-shadow:inset 0 0 0 1.5px var(--rule);outline:0}
-.ts.is-ghost .ts-e{border-right:1.5px solid var(--rule);margin:0}
+/* Not on this phone yet: no edge (it is not woven yet), a dashed fawn outline. */
+.ts.is-ghost,.bigst.is-ghost{background:var(--ground);padding-top:0;box-shadow:none;outline:1.5px dashed var(--fawn);outline-offset:-1.5px}
+.ts.is-ghost .ts-e{margin:0}
 /* The seat in its boxes. */
 .ts-seat{display:flex;flex-wrap:wrap;align-self:center;margin-top:6px}
-.ts-sb{display:block;border:1.5px solid var(--print);margin-left:-1.5px;padding:2px 5px 3px;text-align:center;font-weight:900;font-size:15px;line-height:1.1;min-width:34px;background:none;font-variant-numeric:tabular-nums}
+.ts-sb{display:block;border:var(--cell);margin-left:-1.5px;padding:2px 5px 3px;text-align:center;font-weight:700;font-size:15px;line-height:1.1;min-width:34px;background:none;font-variant-numeric:tabular-nums}
 .ts-sb:first-child{margin-left:0}
-.ts-sb small{display:block;font-weight:700;font-size:8.5px;letter-spacing:.1em;color:var(--print)}
-.ts-seat-t{font-weight:900;font-size:14px}
+.ts-sb small{display:block;font-weight:600;font-size:9px;letter-spacing:.06em;color:var(--print2)}
+.ts-seat-t{font-weight:700;font-size:17px}
 /* The small picture of the code. */
-.ts-q{display:block;width:70px;height:70px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.ts-q{display:block;width:70px;height:70px;background:var(--mat);box-shadow:0 0 0 1.5px var(--fawn)}
 .ts-q:empty{display:none}
 .ts-q img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* ---------- the Reserved card: a booking that is only a reference ---------- */
-.resv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:56px;padding:8px 11px 8px 33px;text-align:left;
-  background:var(--edge-dia), var(--stock);color:var(--print);box-shadow:none}
+.resv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:56px;padding:21px 11px 8px 11px;text-align:left;
+  background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);color:var(--print);box-shadow:inset 0 0 0 1.5px var(--fawn)}
 .resv-l{display:block;min-width:0}
-.resv .ts-k{color:var(--print2);font-size:12px}
-.resv-r{display:block;text-align:right;font-weight:700;font-size:11.5px;line-height:1.15}
-.resv-r b{display:block;font-weight:900;font-size:17px;letter-spacing:.02em;overflow-wrap:anywhere}
+.resv .ts-k{color:var(--print2);font-size:12.5px}
+.resv-r{display:block;text-align:right;font-weight:600;font-size:12px;line-height:1.15}
+.resv-r b{display:block;font-weight:700;font-size:17px;letter-spacing:.02em;overflow-wrap:anywhere}
 
-/* ---------- the Used label ---------- */
-.tclock{display:inline-block;background:#17110F;color:#F3EBDD;border:0;border-radius:0;padding:1px 6px;line-height:1.05;font-size:12px;letter-spacing:0;white-space:nowrap;
-  text-shadow:none;transform:none;pointer-events:none;font-weight:800}
+/* ---------- the Used label: an ink cell with fleece words ---------- */
+.tclock{display:inline-block;background:var(--print);color:var(--stock);border:0;border-radius:0;padding:1px 6px;line-height:1.05;font-size:12.5px;letter-spacing:0;white-space:nowrap;
+  text-shadow:none;transform:none;pointer-events:none;font-weight:700}
 .tclock small{display:block;font-size:13px;letter-spacing:0}
 
 /* ---------- on the cloth: under the stop's name ---------- */
-.ts-on{position:relative;display:block;margin:8px -86px 6px 0;transform:none;z-index:2}
+.ts-on{position:relative;display:block;margin:8px 0 6px;transform:none;z-index:2}
 .ts-on.sm .ts{min-height:46px}
 .ts-on.sm .ts-e{min-width:40px;padding:0 5px}
 .ts-on.sm .ts-b{padding:5px 8px 5px 10px}
-.ts-on .tclock{position:absolute;right:7px;top:50%;transform:translateY(-50%);z-index:3}
+.ts-on .tclock{position:absolute;right:7px;top:calc(50% + 6.5px);transform:translateY(-50%);z-index:3}
 /* An open stop shows its big ticket instead. */
 .r.is-open .ts-on{display:none}
-/* A stop that is over: the line goes pale, the ticket on it stays legible under its Used label. */
+/* A stop that is over keeps its ticket in full ink under its Used label: never faded. */
 .r.is-done.has-tix{opacity:1}
-.r.is-done.has-tix>.r-t,.r.is-done.has-tix .r-n,.r.is-done.has-tix .r-s,.r.is-done.has-tix .r-fx,.r.is-done.has-tix>.r-j,.r.is-done.has-tix .r-more{opacity:.42}
-.r.is-done.has-tix .ts{opacity:.93}
-@media (max-width:350px){ .ts-on{margin-right:-30px} }
 
 /* Show ticket on an open stop: the big ticket itself, a button. */
-/* Its open part reaches across the price column. */
+/* Its open part reaches across the stop's whole width. */
 .r.has-tix .r-more{grid-column:2 / 4}
 .r-tk{position:relative;display:block;width:calc(100% - 6px);margin:12px 0 4px 2px;padding:0;border:0;background:none;color:inherit;text-align:left;
   transform:none;transition:transform .12s ease-out}
@@ -80,116 +73,119 @@
 .r-tk:focus-visible{outline-offset:4px}
 .r-tk .resv.is-big{min-height:64px}
 .r-tk .resv.is-big .ts-n{font-size:17px}
-.bigst{position:relative;display:block;color:var(--print);background:var(--edge-dia), var(--stock);padding-left:22px;box-shadow:none}
-.bigst-t{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#17110F;color:#F3EBDD;padding:4px 10px;font-weight:700;font-size:12px;letter-spacing:0}
-.bigst.is-ghost .bigst-t{background:none;color:var(--print);border-bottom:1.5px solid var(--rule)}
+.bigst{position:relative;display:block;color:var(--print);background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);padding:13px 0 0;box-shadow:inset 0 0 0 1.5px var(--fawn)}
+.bigst-t{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;color:var(--print2);border-bottom:var(--cell);padding:5px 10px;font-weight:600;font-size:13px;letter-spacing:0}
+.bigst.is-ghost .bigst-t{background:none;color:var(--print2);border-bottom:1.5px dashed var(--fawn)}
 .bigst-m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 10px 9px 11px;align-items:center}
 .bigst-l{display:block;min-width:0}
 .bigst .ts-n{font-size:17px}
 
 /* ---------- the ticket held up (#tix) ---------- */
+/* The whole screen is the plain fleece field; the ticket sits between two zigzag
+   bands; the code is on pure white, nothing touches it but a fawn line. */
 #tix{position:absolute;inset:0;z-index:28}
 #tix .ov{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
 #tix .ov::-webkit-scrollbar{display:none}
-/* The dark behind the ticket. */
-#tix .oa{color:#F3EBDD;padding:calc(10px + var(--inset-t) + var(--net-h,0px)) max(16px, var(--inset-r)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, var(--inset-l));
-  background:#0F0B0A}
-#tix .tb{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:480px;margin:0 auto 10px;font-weight:800;font-size:14px}
+#tix .oa{color:var(--print);padding:calc(10px + var(--inset-t) + var(--net-h,0px)) max(16px, var(--inset-r)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, var(--inset-l));
+  background:var(--stock)}
+#tix .tb{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:480px;margin:0 auto 10px;font-weight:600;font-size:15px}
 #tix .tb>span{min-width:0;overflow-wrap:anywhere}
-#tix .tb .pill{flex:none;height:44px;padding:0 15px;border:0;border-radius:0;background:#F3EBDD;color:#17110F;font-weight:800;font-size:14px}
-#tix .tb .pill:focus-visible{outline-color:#F3EBDD}
-.f-tk{position:relative;max-width:440px;margin:6px auto 0;padding:0 6px 0 0;animation:none}
-/* The next ticket underneath: a plain block, whose it is shows on it. */
-.f-tk .nx{position:static;display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 14px;border:0;background:#2A211D;color:#F3EBDD;transform:none;box-shadow:none;text-align:left}
-.f-tk .nx b{position:static;font-weight:900;font-size:13.5px}
-.f-tk .nx:focus-visible{outline:2px solid #F3EBDD;outline-offset:3px}
+#tix .tb .pill{flex:none;height:44px;padding:0 15px;border:0;border-radius:0;background:none;color:var(--print);box-shadow:inset 0 0 0 1.5px var(--print);font-weight:700;font-size:15px}
+#tix .tb .pill:focus-visible{outline-color:var(--print)}
+.f-tk{position:relative;max-width:440px;margin:6px auto 0;padding:0;animation:none}
+/* The next ticket underneath: a darker fleece block, whose it is shows on it. */
+.f-tk .nx{position:static;display:block;width:100%;min-height:44px;margin-top:4px;padding:10px 14px;border:0;background:var(--stock-mark);color:var(--print);transform:none;box-shadow:none;text-align:left}
+.f-tk .nx b{position:static;font-weight:600;font-size:14.5px}
+.f-tk .nx:focus-visible{outline:2px solid var(--print);outline-offset:3px}
 .f-tk:has(.nx){margin-bottom:0}
 .f-tk .pp-pg{position:relative;z-index:2}
-.f-tk .me{position:relative;z-index:2;display:block;color:var(--print);background:var(--top-dia), var(--stock);padding-top:22px;padding-left:0;box-shadow:none}
-.f-band{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#17110F;color:#F3EBDD;padding:9px 14px;font-weight:700;font-size:13px;letter-spacing:0}
-.f-band span:first-child{min-width:0}
-.f-band .ser{flex:none;font-size:14px;letter-spacing:.06em;white-space:nowrap}
-.f-ttl{padding:10px 16px 0}
-.f-ttl b{display:block;font-weight:900;font-size:25px;line-height:1.1;overflow-wrap:anywhere}
-.f-ttl span{display:block;font-weight:800;font-size:13.5px;margin-top:3px;overflow-wrap:anywhere}
+.f-tk .me{position:relative;z-index:2;display:block;color:var(--print);padding:34px 0 34px;box-shadow:none;
+  background:var(--m-qenqo) 0 0/24px 24px repeat-x, var(--m-qenqo) 0 100%/24px 24px repeat-x}
+/* The top row of cells: the holder's initials (ink), the slot's hour and minutes, then the ticket's number (js/views/stub.js). */
+.tq-row{display:flex;align-items:center;gap:3px;margin-top:12px}
+.tq-row i{display:grid;place-items:center;width:52px;height:52px;border:var(--cell);font-size:20px;font-weight:700}
+.tq-row i:first-child{background:var(--print);border-color:var(--print);color:var(--stock)}
+.tq-row span{margin-left:auto;font-size:14.5px;font-weight:600;color:var(--print2)}
+/* The kind and number line is kept in the page for readers and tests; the cells say it. */
+.f-band{display:none}
+.f-ttl{padding:10px 0 0}
+.f-ttl b{display:block;font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.f-ttl span{display:block;font-weight:600;font-size:15.5px;margin-top:4px;overflow-wrap:anywhere}
 /* The code on pure white. */
-#tix .stub-code{width:min(calc(100% - 32px),300px);margin:12px auto 0;padding:8px;background:#fff;color:#17110F;box-shadow:0 0 0 1.5px rgba(0,0,0,.3)}
+#tix .stub-code{width:min(calc(100% - 16px),330px);margin:14px auto 0;padding:8px;background:#fff;color:var(--print);box-shadow:0 0 0 1.5px var(--fawn)}
 #tix .stub-code.is-page{width:min(calc(100% - 32px),280px)}
 #tix .stub-code.is-page+.stub-code.is-page{margin-top:10px}
 #tix .stub-code.can-zoom{cursor:zoom-in}
 #tix .stub-code .miss-wait{aspect-ratio:1;background:#fff}
 #tix .code{display:block;width:100%;height:auto;background:#fff}
-.f-perf{margin:14px 0 0;border-top:1px solid var(--rule)}
-.f-nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px 16px 0}
-.f-nm .nm{font-weight:900;font-size:40px;line-height:.95;overflow-wrap:anywhere}
+.f-perf{margin:14px 0 0;border-top:var(--cell)}
+.f-nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;padding:10px 0 0}
+.f-nm .nm{font-weight:700;font-size:38px;line-height:.95;overflow-wrap:anywhere}
 .f-nm .ts-seat{margin:0}
-.f-rf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 16px 0;padding-top:6px;border-top:1.5px solid rgba(0,0,0,.6);font-weight:700;font-size:12.5px}
-.f-rf b{font-weight:900;font-size:22px;letter-spacing:.04em;text-align:right;overflow-wrap:anywhere;min-width:0}
-.f-rf.is-more{border-top:1px solid rgba(0,0,0,.2);margin-top:4px}
+.f-rf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:9px 0 0;padding-top:6px;border-top:1px solid var(--rule);font-weight:500;font-size:15px;color:var(--print2)}
+.f-rf b{font-weight:700;font-size:22px;letter-spacing:.02em;text-align:right;overflow-wrap:anywhere;min-width:0;color:var(--print)}
+.f-rf.is-more{border-top:1px solid var(--rule);margin-top:4px}
 .f-rf.is-more b{font-size:17px}
-.f-kt{padding:9px 16px 13px;font-weight:800;font-size:12.5px;display:flex;gap:7px;align-items:center}
-.f-kt em{flex:none;font-weight:700;font-size:10.5px;letter-spacing:.12em;border:1.5px solid var(--print);padding:0 5px;border-radius:0}
+.f-kt{padding:10px 0 12px;font-weight:600;font-size:14.5px;display:flex;gap:7px;align-items:center}
+.f-kt em{flex:none;font-style:normal;font-weight:700;font-size:12.5px;letter-spacing:0;border:1.5px solid var(--print);padding:1px 6px;border-radius:0}
 .f-kt em.is-dash{border-style:dashed}
 /* Reference only: the reference large, a sentence for staff. */
-#tix .ref-big{display:grid;justify-items:center;gap:6px;margin:12px 16px 0;padding:16px 10px 14px;background:#fff;color:#17110F;text-align:center;box-shadow:0 0 0 1.5px #17110F}
-#tix .ref-big small{font-size:13px;font-weight:700;color:#17110F}
-#tix .ref-big b{font-size:46px;font-weight:900;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
-#tix .ref-big p{margin:6px 0 0;font-size:19px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+#tix .ref-big{display:grid;justify-items:center;gap:6px;margin:12px 0 0;padding:16px 10px 14px;background:#fff;color:var(--print);text-align:center;box-shadow:0 0 0 1.5px var(--fawn)}
+#tix .ref-big small{font-size:14px;font-weight:600;color:var(--print)}
+#tix .ref-big b{font-size:46px;font-weight:700;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+#tix .ref-big p{margin:6px 0 0;font-size:19px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
 /* A picture not on this phone yet. */
-#tix .miss{display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:1;padding:18px;border:2px dashed rgba(21,18,15,.38);text-align:center;
-  font-size:16px;font-weight:900;line-height:1.35;color:#17110F;background:#fff}
-#tix .miss span{font-size:13.5px;font-weight:500}
-#tix .miss .bar-p{width:70%;height:6px;border-radius:0;background:rgba(21,18,15,.12);overflow:hidden}
-#tix .miss .bar-p::after{content:"";display:block;height:100%;width:0;background:#17110F;animation:fill 1.4s ease-out forwards}
+#tix .miss{display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:1;padding:18px;border:2px dashed var(--fawn);text-align:center;
+  font-size:16px;font-weight:700;line-height:1.35;color:var(--print);background:#fff}
+#tix .miss span{font-size:14px;font-weight:500}
+#tix .miss .bar-p{width:70%;height:6px;border-radius:0;background:var(--tint2);overflow:hidden}
+#tix .miss .bar-p::after{content:"";display:block;height:100%;width:0;background:var(--print);animation:fill 1.4s ease-out forwards}
 @keyframes fill{to{width:100%}}
-/* Whose: the seals under the ticket. */
+/* Whose: square keys under the ticket; the chosen one ink-filled. */
 #tix .who{display:flex;justify-content:center;gap:26px;margin-top:14px}
-#tix .who button{display:grid;justify-items:center;gap:4px;min-width:44px;border:0;background:none;padding:0;color:#F3EBDD;font-weight:800;font-size:13px}
-#tix .who button b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1.6px solid #F3EBDD;font-weight:900;font-size:13px}
-#tix .who button.on b{background:var(--act);border-color:var(--act);color:var(--act-ink)}
-#tix .who button:focus-visible{outline-color:#F3EBDD}
-#tix .stay{text-align:center;font-size:12.5px;font-weight:700;opacity:.8;margin:12px auto 0;max-width:440px;padding:0 20px}
+#tix .who button{display:grid;justify-items:center;gap:4px;min-width:44px;border:0;background:none;padding:0;color:var(--print);font-weight:600;font-size:14px}
+#tix .who button b{display:grid;place-items:center;width:46px;height:46px;border-radius:0;border:var(--cell);font-weight:700;font-size:15px}
+#tix .who button.on b{background:var(--print);border-color:var(--print);color:var(--stock)}
+#tix .who button:focus-visible{outline-color:var(--print)}
+#tix .stay{text-align:center;font-size:13.5px;font-weight:500;opacity:1;color:var(--print2);margin:12px auto 0;max-width:440px;padding:0 20px}
 /* Tap to enlarge: the page on white, as big as it is, scrolled and pinched. */
 #tix .zoom{position:absolute;inset:0;z-index:2;background:#fff;overflow:auto;touch-action:pan-x pan-y pinch-zoom}
 #tix .zoom img{display:block;width:200%;max-width:none;height:auto;cursor:zoom-out}
 #tix .zoom-x{position:sticky;top:calc(10px + var(--inset-t));left:10px;z-index:1;display:inline-block;margin:10px;height:44px;padding:0 16px;border:0;border-radius:0;
-  background:var(--print);color:var(--stock);font-weight:900;font-size:15px}
+  background:var(--print);color:var(--stock);font-weight:700;font-size:15px}
 @media (max-width:350px){
-  .f-ttl b{font-size:21px}
-  .f-nm .nm{font-size:32px}
-  .f-band{padding-left:38px;font-size:11.5px}
   #tix .ref-big b{font-size:36px}
 }
 
 /* ---------- the Ticket part of the stop's Edit sheet ---------- */
 .tkp{display:grid;gap:10px}
-.tkp .st-sec{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:11px 0 0 0;border-top:1px solid var(--rule);font-size:16px;font-weight:900}
-.tkp .st-sec i{font-size:12.5px;font-weight:500;margin-left:auto}
+.tkp .st-sec{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:6px;padding:11px 0 0 0;border-top:var(--cell);font-family:var(--serif);font-size:17px;font-weight:700}
+.tkp .st-sec i{font-family:var(--f);font-size:13.5px;font-weight:500;margin-left:auto;color:var(--print2)}
 .tkp .tkp-fh{padding-left:0;font-size:14px}
-.tkp .st-none{margin:0;font-size:14px;font-weight:700}
+.tkp .st-none{margin:0;font-size:14.5px;font-weight:500}
 .tkp .st-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .tkp-have:empty,.tkp-picked:empty,.tkp-say:empty{display:none}
-.tkp-add{position:relative;display:grid;place-items:center;min-height:48px;border:1.5px solid var(--print);border-radius:0;background:none;color:var(--print);
-  font-weight:900;font-size:15px;cursor:pointer;transition:transform .12s ease-out}
+.tkp-add{position:relative;display:grid;place-items:center;min-height:48px;border:var(--cell);border-radius:0;background:none;color:var(--print);
+  font-weight:700;font-size:15px;cursor:pointer;transition:transform .12s ease-out}
 .tkp-add:active{transform:scale(.98)}
 .tkp-add:focus-within{outline:2px solid var(--print);outline-offset:2px}
 .tkp-add input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .tkp-add.is-off{opacity:.3;pointer-events:none}
-.tkp-say{margin:0;font-size:14px;font-weight:900;line-height:1.35}
+.tkp-say{margin:0;font-size:14.5px;font-weight:700;line-height:1.35}
 .tkp .file{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
-.tkp .file .th{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:52px;height:52px;padding:4px;background:#fff;color:#17110F;border-radius:0;box-shadow:0 0 0 1px rgba(0,0,0,.3);overflow:hidden}
+.tkp .file .th{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:52px;height:52px;padding:4px;background:#fff;color:var(--print);border-radius:0;box-shadow:0 0 0 1.5px var(--fawn);overflow:hidden}
 .tkp .file .th img{display:block;max-width:100%;max-height:100%;object-fit:contain}
 .tkp .file .th b{font-size:10px;font-weight:800;text-align:center;line-height:1.1}
-.tkp .file-n{grid-column:2;grid-row:1;min-width:0;font-size:14px;font-weight:900;overflow-wrap:anywhere}
-.tkp .file-n i{display:block;font-size:12px;font-weight:500}
-.tkp .file.is-failed .file-n i{color:var(--warn);font-weight:900}
+.tkp .file-n{grid-column:2;grid-row:1;min-width:0;font-size:14.5px;font-weight:700;overflow-wrap:anywhere}
+.tkp .file-n i{display:block;font-size:13px;font-weight:500;color:var(--print2)}
+.tkp .file.is-failed .file-n i{color:var(--warn);font-weight:700}
 .tkp .file-x{grid-column:3;grid-row:1;width:44px;height:44px;border:0;background:none;color:var(--print);font-size:20px;font-weight:700}
-.tkp .file-rm{grid-column:3;grid-row:1 / span 2;height:40px;padding:0 12px;border:1.5px solid var(--print);border-radius:0;background:none;color:var(--print);font-size:13px;font-weight:900}
+.tkp .file-rm{grid-column:3;grid-row:1 / span 2;height:40px;padding:0 12px;border:var(--cell);border-radius:0;background:none;color:var(--print);font-size:14px;font-weight:700}
 .tkp .file-rm:disabled,.tkp .file-x:disabled{opacity:.3}
 .tkp .file.is-on .file-n{grid-row:1 / span 2}
-.tkp .file-for{grid-column:2 / span 2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:12px;font-weight:700}
-.tkp .file-for button{height:32px;min-width:32px;padding:0 8px;border:1.5px solid var(--print2);border-radius:0;background:none;color:var(--print);font-size:12.5px;font-weight:900}
-.tkp .file-for button.is-on{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+.tkp .file-for{grid-column:2 / span 2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13px;font-weight:600}
+.tkp .file-for button{height:32px;min-width:32px;padding:0 8px;border:var(--cell);border-radius:0;background:none;color:var(--print);font-size:13px;font-weight:700}
+.tkp .file-for button.is-on{background:var(--print);border-color:var(--print);color:var(--stock)}
 .tkp .file-seat{grid-column:2 / span 2;grid-row:3}
 
 /* Held sideways, the bar is a rail on the right: the ticket leaves it be. */

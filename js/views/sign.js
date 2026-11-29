@@ -60,8 +60,10 @@ export function nearestEl() {
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     return e;
   };
-  const text = make("text", { x: "48", y: "16.5", "text-anchor": "middle", "font-size": "12", "font-weight": "800", fill: "#17110F", "font-family": "Rubik" });
+  // Inked by css/where.css from the look's tokens (an ink flag with fleece words, as .g-bl):
+  // no colour is written here (and no style attribute: the CSP allows none).
+  const text = make("text", { x: "48", y: "16.5", "text-anchor": "middle", "font-size": "12.5", "font-weight": "700" });
   text.textContent = "Nearest";
-  svg.append(make("rect", { width: "96", height: "24", fill: "#E9B320" }), text);
+  svg.append(make("rect", { width: "96", height: "24" }), text);
   return svg;
 }

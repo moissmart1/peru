@@ -1,86 +1,88 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-/* The location screens: the small flat flag ("blade") printed wherever the app used the phone's position, and the board. */
+/* The location screens: the small flat flag ("blade") printed wherever the app used the phone's position, and the board (look "Manta"). */
 /* The flag colour. */
 :root{
-  --sgn:var(--print2);
+  --sgn:var(--print);
 }
-/* the flag */
-.g-bl{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 6px;border-radius:0;color:var(--stock);font-weight:800;font-size:12px;letter-spacing:0;line-height:1;white-space:nowrap;flex:none;
-  background:var(--print2);box-shadow:none}
+/* the flag: an ink cell with fleece words */
+.g-bl{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 6px;border-radius:0;color:var(--stock);font-weight:700;font-size:12.5px;letter-spacing:0;line-height:1;white-space:nowrap;flex:none;
+  background:var(--print);box-shadow:none}
 .g-bl b{font-size:14px;letter-spacing:0}
 .g-bl i{display:grid;place-items:center;min-width:18px;height:16px;padding:0 3px;border:1.4px solid var(--stock);border-radius:0;font-size:11px;letter-spacing:0}
 .g-bl.pl{padding-right:8px}
-.g-bl.off{background:none;color:var(--dim);box-shadow:inset 0 0 0 1.4px var(--dim);border:0}
+.g-bl.off{background:none;color:var(--print2);box-shadow:inset 0 0 0 1.4px var(--fawn);border:0}
 .g-ow{display:block;margin:0 0 4px;width:96px;height:24px;flex:none;filter:none}
+/* The Nearest flag (js/views/sign.js): an ink flag with fleece words. */
+.g-ow rect{fill:var(--act)}
+.g-ow text{fill:var(--act-ink);font-family:var(--f)}
 .g-bl.far{padding:0 5px}
-.r-why{margin:7px 0 0;font-size:13px;font-weight:600;line-height:1.35}
+.r-why{margin:7px 0 0;font-size:13px;font-weight:500;line-height:1.35;color:var(--print2)}
 
-/* the board: a cochineal top, then a black row that changes colour with the time */
+/* the board: the next stop, the one crimson field on the screen, the zigzag band
+   across its top and its foot; every word on it is fleece. Leave now and late:
+   the leave-by row turns fleece with ink words. */
 .g-brd{padding-left:0}
-.g-blade{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:0;padding:8px 12px;color:var(--print);background:none;box-shadow:none}
+.g-blade{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:0;padding:8px 14px;color:var(--stock);background:none;box-shadow:none}
 .g-blade+.g-blade{margin-top:0}
 .g-nm{min-width:0}
-.g-blade small{display:block;font-weight:600;font-size:13px;letter-spacing:0;line-height:1.1;opacity:1}
-.g-top small{color:var(--soft)}
-.g-nm b{display:block;font-weight:800;font-size:23px;line-height:1.1;letter-spacing:0;margin-top:2px;overflow-wrap:anywhere}
+.g-blade small,.g-top small{display:block;font-weight:700;font-size:15px;letter-spacing:0;line-height:1.1;opacity:1;color:var(--stock)}
+.g-nm b{display:block;font-family:var(--serif);font-weight:700;font-size:28px;line-height:1.08;letter-spacing:0;margin-top:2px;overflow-wrap:anywhere}
 .g-no{flex:none;text-align:right;padding:0;border:0}
-.g-no b{display:block;font-weight:800;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}
-.g-lv b{display:block;font-weight:800;font-size:25px;line-height:1.02;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g-no b{display:block;font-weight:700;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.g-lv{padding-top:6px;padding-bottom:10px}
+.g-lv b{display:block;font-weight:700;font-size:54px;line-height:.98;font-variant-numeric:tabular-nums;white-space:nowrap}
 .g-lv>div:last-child{text-align:right}
-/* in time: black */
-.g-lv.hon{background:var(--stock)}
-.g-lv.hon small{color:var(--print2)}
-.g-lv.hon b{font-size:23px;font-weight:800}
-/* leave now: yellow */
-.g-lv.tow{background:var(--act);color:var(--act-ink)}
-.g-lv.tow small{color:var(--act-ink)}
-/* late: pink with black words */
-.g-lv.red{background:var(--here);color:var(--stock)}
-.g-lv.red small{color:var(--stock)}
-.g-lv.red b{font-weight:900}
-.g-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-top:0;padding-left:12px;background:var(--stock);border-top:1px solid var(--rule)}
-.g-pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--print);font-weight:700;font-size:15px;line-height:1.15;font-variant-numeric:tabular-nums}
-@media (max-width:350px){ .g-lv b{font-size:21px} .g-nm b{font-size:18px} .g-no b{font-size:21px} }
+.g-lv>div:last-child b{font-size:26px;font-weight:700;line-height:1.25}
+/* in time: words on crimson */
+.g-lv.hon{background:none}
+.g-lv.hon small{color:var(--stock)}
+/* leave now, and late: the row turns fleece, ink words */
+.g-lv.tow,.g-lv.red{background:var(--stock);color:var(--print)}
+.g-lv.tow small,.g-lv.red small{color:var(--print)}
+.g-lv.red b{font-weight:800}
+.g-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;margin-top:0;padding-left:14px;background:none;border-top:1.5px solid rgba(247,241,227,.4)}
+.g-pl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:0;background:none;box-shadow:none;border-radius:0;color:var(--stock);font-weight:700;font-size:15px;line-height:1.15;font-variant-numeric:tabular-nums}
+@media (max-width:350px){ .g-lv b{font-size:42px} .g-nm b{font-size:22px} }
 .brd-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .2s ease-out}
 .brd-wrap>div{overflow:hidden;min-height:0}
 .brd-wrap.is-shut{grid-template-rows:0fr}
-.brd{position:relative;margin:14px 22px 11px;padding-top:16px;background:var(--top-zig), var(--red)}   /* the cloth's own edges (the rail's 22px) */
+.brd{position:relative;margin:14px 22px 14px;padding:30px 0 24px;color:var(--stock);   /* the cloth's own edges (the rail's 22px) */
+  background:var(--m-qenqo) 0 0/24px 24px repeat-x, var(--m-qenqo) 0 100%/24px 24px repeat-x, var(--crimson)}
 .g-nm b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* a long name: two lines, then cut */
 .g-lv>div[hidden],.g-no[hidden],.g-lv[hidden],.g-pl[hidden]{display:none}
-.brd-x{position:static;flex:none;margin-left:auto;width:44px;height:44px;border:0;padding:0 0 2px;border-radius:0;color:var(--print);font-weight:800;font-size:17px;line-height:1;background:none}   /* a plain x, 44px to the finger */
+.brd-x{position:static;flex:none;margin-left:auto;width:44px;height:44px;border:0;padding:0 0 2px;border-radius:0;color:var(--stock);font-weight:800;font-size:17px;line-height:1;background:none}   /* a plain x, 44px to the finger */
 @media (prefers-reduced-motion: reduce){ .brd-wrap{transition:none !important} }
 
 /* the Edit sheet's "Where it is" row */
 .st-at-h{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}
-.st-at-h b{font-size:16px;font-weight:900}
-.st-at i{font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.st-at-h b{font-size:16px;font-weight:700}
+.st-at i{font-size:13.5px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 
 /* the one-time ask on today's cloth */
-.tk-ask{position:relative;padding:10px 12px 11px;border-top:1px solid var(--rule);text-align:left;margin:6px -12px -4px}
-.ask-q{display:block;font-weight:900;font-size:16px;line-height:1.25}
-.ask-s{display:block;font-weight:600;font-size:13px;margin-top:2px}
+.tk-ask{position:relative;padding:10px 12px 11px;border-top:var(--cell);text-align:left;margin:6px -12px -4px}
+.ask-q{display:block;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.25}
+.ask-s{display:block;font-weight:500;font-size:14px;margin-top:2px;color:var(--print2)}
 .ask-m{display:flex;align-items:center;min-height:24px;margin-bottom:5px}
 .ask-k{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:9px}
-.ask-k button{border:0;font:inherit;color:inherit;padding:0;display:grid;place-items:center;height:46px;border-radius:0;font-weight:900;font-size:15.5px}
+.ask-k button{border:0;font:inherit;color:inherit;padding:0;display:grid;place-items:center;height:46px;border-radius:0;font-weight:700;font-size:15.5px}
 .ask-k .yes{background:var(--act);color:var(--act-ink)}
-.ask-k .no{background:none;box-shadow:inset 0 0 0 1.5px var(--print)}
+.ask-k .no{background:none;box-shadow:inset 0 0 0 1.5px var(--fawn)}
 
 /* the sign line on a stop: the sign, the distance and the walk */
-.r-here{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:5px -86px 2px 0;font-weight:900;font-size:14.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.r-here{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:5px 0 2px;font-weight:700;font-size:14.5px;line-height:1.2;font-variant-numeric:tabular-nums}
 .r-here .dist{white-space:nowrap}
-.r.has-here>.r-j{align-self:start;height:38px}          /* the price column's rule: a short tick, so it never crosses the line */
-.r-lv.is-late{background:var(--act);color:var(--act-ink);padding:0 5px}
-.r.is-next .r-lv.is-late{color:var(--act-ink)}   /* the next row's white leave-by line would be white on yellow */
-@media (max-width:350px){ .r-here{margin-right:-30px} }
+/* Late: an ink cell with fleece words. */
+.r-lv.is-late{background:var(--print);color:var(--stock);padding:0 5px}
+.r.is-next .r-lv.is-late{color:var(--stock)}
 
 /* the Location row in You */
 .set-where-l{display:flex;align-items:center;gap:8px;white-space:nowrap}
-@media (max-width:350px){ .set-where-l{flex-wrap:wrap;gap:2px 8px;white-space:normal} }   /* Rubik is wider: the flag and the word may stand on two lines at 320 */
+@media (max-width:350px){ .set-where-l{flex-wrap:wrap;gap:2px 8px;white-space:normal} }   /* the flag and the word may stand on two lines at 320 */
 .set-where>b.no{color:var(--warn)}
-.set-where>b.off{color:var(--dim)}
+.set-where>b.off{color:var(--print2)}
 
 /* the hotel card: how far */
-.sy-dist{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin-top:11px;padding-top:11px;border-top:1px solid var(--rule);font-size:21px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.sy-dist{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin-top:11px;padding-top:11px;border-top:var(--cell);font-size:21px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 
 /* the pattern woven in the place */
-.bk-lt i.bk-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-weight:900}
+.bk-lt i.bk-in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin-top:6px;font-weight:700}

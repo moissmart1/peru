@@ -372,7 +372,7 @@ module.exports = [
     },
   },
   {
-    name: "no text on the tape uses the dot-matrix face, and the sentences are the Rubik face",
+    name: "no text on the tape uses the dot-matrix face, and the sentences are the Source Sans 3 face",
     async run({ page }) {
       await ready(page);
       await openTape(page, 10);
@@ -380,7 +380,7 @@ module.exports = [
       assert.ok(faces.length > 30);
       assert.deepEqual(faces.filter((f) => /DotGothic|VT323|Zen /i.test(f)), []);
       const row = await page.evaluate(() => getComputedStyle(document.querySelector("#tape .tp-row")).fontFamily);
-      assert.match(row, /^"?Rubik"?/);
+      assert.match(row, /^"?Source Sans 3"?/);
     },
   },
   {

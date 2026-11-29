@@ -207,16 +207,24 @@ module.exports = [
       await waitRows(page, 8);
       assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), true, "controlled after one reload");
 
-      // The app's own Rubik files are part of the kept shell (no font comes from Google).
+      // The app's own font files (Source Sans 3 and Source Serif 4, latin and latin-ext) are part of the kept shell (no font comes from Google).
       const kept = await page.evaluate(async () => {
         const names = (await caches.keys()).filter((n) => n.startsWith("peru-shell-"));
         const out = [];
         for (const n of names) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname);
         return out.filter((u) => u.endsWith(".woff2"));
       });
-      assert.equal(kept.filter((u) => /rubik-latin(-ext)?-wght-normal\.woff2$/.test(u)).length, 2, "both Rubik files are kept: " + JSON.stringify(kept));
-      const rubik = () => page.evaluate(async () => { await document.fonts.ready; await document.fonts.load('900 17px Rubik'); return document.fonts.check('900 17px Rubik'); });
-      assert.equal(await rubik(), true, "Rubik draws");
+      const FILES = ["source-sans-3-latin-wght-normal.woff2", "source-sans-3-latin-ext-wght-normal.woff2", "source-serif-4-latin-opsz-normal.woff2", "source-serif-4-latin-ext-opsz-normal.woff2"];
+      for (const f of FILES) assert.equal(kept.filter((u) => u.endsWith("/fonts/" + f)).length, 1, f + " is kept: " + JSON.stringify(kept));
+      assert.equal(kept.length, FILES.length, "no other font is kept: " + JSON.stringify(kept));
+      // Each face loads (from the page's own @font-face) and is in use.
+      const faces = () => page.evaluate(async () => {
+        await document.fonts.ready;
+        const sans = await document.fonts.load('700 17px "Source Sans 3"', "Booked");
+        const serif = await document.fonts.load('700 17px "Source Serif 4"', "Machu Picchu");
+        return [sans.length > 0 && sans.every((f) => f.status === "loaded"), serif.length > 0 && serif.every((f) => f.status === "loaded")];
+      });
+      assert.deepEqual(await faces(), [true, true], "Source Sans 3 and Source Serif 4 draw");
 
       // Nothing but the fake api (bridged, not on the network) gets through.
       await context.route("**/*", (route) => route.abort());
@@ -224,7 +232,7 @@ module.exports = [
       await waitRows(page, 8);
       assert.ok(await text(page, "#say"), "the sentence draws");
       assert.equal(await visible(page, "#ring"), true);
-      assert.equal(await rubik(), true, "Rubik still draws with no network");
+      assert.deepEqual(await faces(), [true, true], "both faces still draw with no network");
     },
   },
   {

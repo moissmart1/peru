@@ -83,7 +83,7 @@ module.exports = [
       await until(() => page.evaluate(() => document.getElementById("you").classList.contains("is-open")), "You opens");
       await until(() => page.evaluate(() => document.activeElement && document.activeElement.id === "setPlanner"), "focus is on the Planner row");
       assert.equal(await text(page, "#setPlannerV"), "1 needs a look");
-      assert.equal(await page.locator("#setPlannerV").evaluate((n) => getComputedStyle(n).color), "rgb(245, 140, 168)", "in light pink");
+      assert.equal(await page.locator("#setPlannerV").evaluate((n) => getComputedStyle(n).color), "rgb(142, 31, 47)", "in crimson");
       await until(() => visible(page, "#setPlannerP"), "the list shows");
       assert.match(await text(page, "#setPlannerP"), /^Not brought in from the planner/);
       assert.match(await text(page, "#setPlannerP"), /row 3 · Made-up bad one/);

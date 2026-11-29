@@ -1,118 +1,130 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-/* "Before we go" (look C, "Awayu"): what is still to book is a black card under
-   a woven band, two to a row, soonest first; what is booked is a plain
-   struck-through list under "Booked". The yellow Booked key marks an item
-   booked and tells the planner. The Before key's five-key bar, the Planner row
-   in You and the pill in Money are at the end. */
+/* "Before we go" (look "Manta"): what is still to book is a fleece card under
+   the striped edge, two to a row, soonest first, the soonest one's "in 2 days"
+   a crimson tag; a row of cells under the title holds every item's number (a
+   green ✓ once booked). What is booked is a plain list under the diamond band:
+   a green ✓ cell, the name in full ink, "Booked" in green (never struck
+   through, never faded). The Booked key marks an item booked and tells the
+   planner. The Before key's five-key bar, the Planner row in You and the pill
+   in Money are at the end. */
 
-/* The title line (as Days). */
+/* The title line (as Days). On the ground the count is in ink. */
 .bf-bar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px var(--gr) 0 var(--gl)}
-.bf-bar-d{margin:0;font-weight:900;font-size:20px;white-space:nowrap;cursor:default}
-.bf-bar-t{font-weight:700;font-size:14px;opacity:.82;text-align:right}
+.bf-bar-d{margin:0;font-family:var(--serif);font-weight:700;font-size:23px;white-space:nowrap;cursor:default}
+.bf-bar-t{font-weight:500;font-size:15px;color:var(--print);text-align:right}
 .bf-bar-d:focus-visible{outline-offset:3px}
+/* The row of cells (js/views/before.js drawCells): equal squares; booked ones green. More than twelve: rows of eight. */
+.bf-cells{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin:10px var(--gr) 0 var(--gl)}
+.bf-cells:empty{display:none}
+.bf-cells.is-many{grid-auto-flow:row;grid-template-columns:repeat(8,1fr)}
+.bf-cells i{display:grid;place-items:center;aspect-ratio:1;border:var(--cell);background:var(--stock);font-size:16px;font-weight:700;color:var(--print2)}
+.bf-cells i.is-set{background:var(--chillca);border-color:var(--chillca);color:var(--stock);font-weight:800}
 
 /* The cards. */
 .bf-rail{display:none}
-.bf-rail+.bf-row{margin-top:14px}
-.bf-row{margin-top:-7px}
-.bf-row{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 calc(var(--gr) + 1px) 0 calc(var(--gl) + 1px);align-items:start}
-.bf-hang{filter:none;transform:none}
-.bf-t{position:relative;padding:32px 10px 12px;color:var(--print);background:var(--top-dia), var(--stock);-webkit-mask:none;mask:none}
-.bf-t.pink,.bf-t.white{background:var(--top-dia), var(--stock)}
-button.bf-t{display:block;width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
+.bf-rail+.bf-row{margin-top:10px}
+.bf-row{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px;padding:0 var(--gr) 0 var(--gl);align-items:stretch}
+.bf-hang{display:grid;filter:none;transform:none}
+.bf-t{position:relative;padding:23px 11px 12px;color:var(--print);border:0;background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);-webkit-mask:none;mask:none}
+.bf-t.pink,.bf-t.white{background:var(--lista) 0 0/100% 13px no-repeat, var(--stock)}
+button.bf-t{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;border:0;text-align:left;font:inherit;cursor:pointer}
 .bf-t:active{transform:translateY(1.5px)}
 .bf-t.is-pending{opacity:.55}
-.bf-top{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;line-height:1;padding-bottom:5px;border-bottom:1px solid var(--rule);font-weight:800;color:var(--print2)}
-.bf-top b{font-weight:800;font-size:16px}
+.bf-top{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;line-height:1;padding-bottom:0;border-bottom:0;font-weight:600;color:var(--print2)}
+.bf-top b{display:grid;place-items:center;width:30px;height:30px;border:var(--cell);font-weight:700;font-size:14px;color:var(--print)}
 .bf-top span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:8px}
-.bf-n{display:block;margin-top:7px;font-weight:900;font-size:16px;line-height:1.18;overflow-wrap:anywhere}
-.bf-due{display:block;margin-top:5px;font-size:13px;font-weight:600;line-height:1.3}
-.bf-due b{font-weight:900}
-.bf-due{color:var(--dim)}
-.bf-due b{color:var(--print)}
-.bf-due.soon{color:var(--warn)}
-.bf-due.none{opacity:.7}
-.bf-due em{display:block;font-size:17px;line-height:1;margin-top:2px;font-weight:800}
-.bf-who{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);font-size:12.5px;font-weight:800}
+.bf-n{display:block;margin-top:9px;font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.2;overflow-wrap:anywhere}
+.bf-due{display:block;margin-top:5px;font-size:14.5px;font-weight:500;line-height:1.3;color:var(--print2)}
+.bf-due b{font-weight:700;color:var(--print)}
+.bf-due.soon{color:var(--print)}
+.bf-due.none{opacity:1}
+.bf-due em{display:block;font-style:normal;font-size:16px;line-height:1;margin-top:3px;font-weight:600}
+/* The soonest: its "in 2 days" a crimson tag with fleece words (the screen's one bold thing). */
+.bf-due.soon em{display:inline-block;margin-top:5px;padding:2px 8px;background:var(--crimson);color:var(--stock);font-weight:700}
+.bf-who{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:7px;border-top:1px solid var(--rule);font-size:14px;font-weight:600}
 .bf-who .mini{background:none}
 
-/* Booked: a plain list. */
-.bf-sp{position:relative;margin:26px calc(var(--gr) + 10px) 0 calc(var(--gl) + 10px);padding:18px 0 12px}
-.bf-sp-h{margin:0 -10px 8px;font-weight:900;font-size:14px}
+/* Booked: a plain list under the diamond band. */
+.bf-sp{position:relative;margin:24px var(--gr) 0 var(--gl);padding:0}
+.bf-sp-h{margin:0 0 8px;font-family:var(--serif);font-weight:700;font-size:18px}
 .bf-sp-h:focus-visible{outline-offset:3px}
 .bf-rod,.bf-base{display:none}
-.bf-slip{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;width:100%;min-height:46px;margin-top:0;padding:6px 9px;border:0;border-bottom:1px solid var(--rule);text-align:left;font:inherit;cursor:pointer;
-  background:var(--stock);color:var(--print);box-shadow:none;transform:none}
-.bf-slip.yel{background:var(--stock)}
+#bfDone{border:0;padding-top:24px;background:var(--m-dia) 0 0/24px 24px repeat-x, var(--stock)}
+.bf-slip,.bf-slip.yel{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:11px;align-items:center;width:100%;min-height:56px;margin-top:0;padding:8px 11px 8px 9px;border:0;border-bottom:1px solid var(--rule);text-align:left;font:inherit;cursor:pointer;
+  background:none;color:var(--print);box-shadow:none;transform:none}
+#bfDone>div:last-child .bf-slip{border-bottom:0}
 .bf-slip:active{transform:translateY(1.5px)}
 .bf-slip.is-pending{opacity:.55}
 .bf-slip::after{display:none}
-.bf-slip s{font-weight:900;font-size:14px;line-height:1.2;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
-.bf-slip .tclock{grid-column:2;justify-self:end;font-size:12px;transform:none;padding:1px 6px}
-.bf-slip small{display:block;grid-column:1 / 3;margin-top:4px;font-size:12px;font-weight:600;color:var(--dim)}
-@media (max-width:350px){ .bf-slip .tclock{grid-column:1 / 3;margin-top:4px} }
-.bf-more{display:block;margin:6px auto 0;border:0;background:none;min-height:44px;padding:0 12px;font-weight:700;font-size:13px;text-decoration:underline dotted;text-underline-offset:3px;color:var(--text)}
+/* A green ✓ cell, then the name in full ink: never struck through. */
+.bf-slip::before{content:"✓";display:grid;place-items:center;width:34px;height:34px;background:var(--chillca);color:var(--stock);font-size:18px;font-weight:800;line-height:1}
+.bf-slip s{text-decoration:none;font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.2;color:var(--print);overflow-wrap:anywhere}
+.bf-slip i{display:none}
+.bf-slip .tclock{grid-column:3;justify-self:end;background:none;color:var(--print2);padding:0;font-size:14px;font-weight:500;text-align:right;white-space:normal;line-height:1.25;transform:none}
+.bf-slip .tclock b{display:block;color:var(--chillca);font-weight:700;font-size:15px}
+.bf-slip small{display:block;grid-column:2 / 4;margin-top:4px;font-size:13.5px;font-weight:500;color:var(--print2)}
+.bf-more{display:block;margin:6px auto 0;border:0;background:none;min-height:44px;padding:0 12px;font-weight:700;font-size:14px;text-decoration:underline dotted;text-underline-offset:3px;color:var(--print)}
 /* The item in hand (a sheet), and the Booked key. */
 #bfHand{background:var(--ground)}
 #bfHand:focus{outline:none}
 .bf-big{margin:0;transform:none}
-.bf-big .bf-t{padding:32px 14px 14px}
-.bf-big .bf-n{font-size:23px;line-height:1.12}
-.bf-big .bf-due{font-size:14.5px}
-.bf-note{margin:9px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:14px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.bf-big .bf-t{padding:25px 14px 14px}
+.bf-big .bf-n{font-size:24px;line-height:1.12}
+.bf-big .bf-due{font-size:15px}
+.bf-note{margin:9px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:15px;font-weight:500;line-height:1.4;overflow-wrap:anywhere}
 .bf-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-.bf-ctl p{flex:1 0 100%;margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
-.bf-ctl a,.bf-ctl button{display:inline-grid;place-items:center;min-height:44px;padding:0 13px;border-radius:0;font-weight:800;font-size:13.5px;white-space:nowrap;text-decoration:none;
+.bf-ctl p{flex:1 0 100%;margin:0;font-size:14px;font-weight:500;line-height:1.35;color:var(--print2)}
+.bf-ctl a,.bf-ctl button{display:inline-grid;place-items:center;min-height:44px;padding:0 13px;border-radius:0;font-weight:700;font-size:14.5px;white-space:nowrap;text-decoration:none;
   background:linear-gradient(var(--print),var(--print)) center/100% 36px no-repeat;color:var(--stock);border:0}
 .bf-ctl button{background:none;color:var(--print);border:0;position:relative}
-.bf-ctl button::before{content:"";position:absolute;left:0;right:0;top:50%;height:36px;margin-top:-18px;border:1.5px solid var(--print);border-radius:0;pointer-events:none}
+.bf-ctl button::before{content:"";position:absolute;left:0;right:0;top:50%;height:36px;margin-top:-18px;border:var(--cell);border-radius:0;pointer-events:none}
 .bf-ctl button:disabled{opacity:.5}
-.bf-wait{display:block;margin-top:4px;font-weight:600;font-size:12px}
-.bf-hand-who{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:800}
+.bf-wait{display:block;margin-top:4px;font-weight:500;font-size:13px}
+.bf-hand-who{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:600}
 .bf-pass{position:relative;display:grid;grid-template-columns:1fr;align-items:end;gap:10px;margin:6px 0 0;padding:0}
-.bf-pass p{margin:0;font-size:13px;font-weight:700;line-height:1.35}
-.bf-pass p b{display:block;font-weight:900;font-size:17px}
+.bf-pass p{margin:0;font-size:14px;font-weight:500;line-height:1.35}
+.bf-pass p b{display:block;font-family:var(--serif);font-weight:700;font-size:18px}
 .bf-defs{position:absolute;width:0;height:0}
-.bf-bell{position:relative;width:100%;height:56px;border:0;border-radius:0;background:var(--act);color:var(--act-ink);font-weight:900;font-size:17px;padding:0}
+.bf-bell{position:relative;width:100%;height:56px;border:0;border-radius:0;background:var(--act);color:var(--act-ink);font-weight:700;font-size:18px;padding:0}
 .bf-bell:disabled{cursor:default}
-.bf-bell.rung{background:var(--print);color:var(--stock)}
-/* The booked label on the item: flat, as the Used label. */
-.bf-print{position:static;display:inline-block;margin-top:8px;font-size:14px;z-index:3;line-height:1}
-.bf-print small{display:block;font-size:14px}
-.bf-t.is-rung .bf-note{padding-bottom:0;opacity:.6}
-.bf-empty{margin:26px calc(var(--gr) + 0px) 0 var(--gl);font-weight:900;font-size:22px;line-height:1.15}
-.bf-empty small{display:block;font-weight:600;font-size:13.5px;margin-top:4px}
+.bf-bell.rung{background:var(--chillca);color:var(--stock)}
+/* The booked label on the item: "Booked" in green over the plain line, as in the Booked list. */
+.bf-print{position:static;display:inline-block;margin-top:8px;padding:0;background:none;color:var(--chillca);font-size:15px;font-weight:700;z-index:3;line-height:1.2}
+.bf-print small{display:block;font-size:14px;font-weight:500;color:var(--print2)}
+.bf-t.is-rung .bf-note{padding-bottom:0;color:var(--print2)}
+.bf-empty{margin:26px var(--gr) 0 var(--gl);font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.15}
+.bf-empty small{display:block;font-family:var(--f);font-weight:500;font-size:15px;margin-top:4px}
 
 /* Read from the planner, and Fetch. */
-.bf-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px var(--gr) 0 var(--gl);font-size:13px;font-weight:700}
-.bf-foot button{height:44px;padding:0 13px;border:0;position:relative;background:none;color:var(--print);font-weight:800;font-size:13.5px;white-space:nowrap}
+.bf-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px var(--gr) 0 var(--gl);font-size:14px;font-weight:500;color:var(--print)}
+.bf-foot button{height:44px;padding:0 13px;border:0;position:relative;background:none;color:var(--print);font-weight:700;font-size:15px;white-space:nowrap}
 .bf-foot button::before{content:"";position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;border:1.5px solid var(--print);border-radius:0;pointer-events:none}
 .bf-foot button:disabled{opacity:.6}
 /* Not read from the planner. */
-.bf-prob{margin:10px var(--gr) 0 var(--gl);padding:8px 10px 9px;background:var(--stock);border-left:3px solid var(--warn);box-shadow:var(--lift);font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.bf-prob b{display:block;font-weight:900;font-size:13px}
+.bf-prob{margin:10px var(--gr) 0 var(--gl);padding:8px 10px 9px;background:var(--stock);border-left:4px solid var(--warn);box-shadow:none;font-size:13.5px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.bf-prob b{display:block;font-weight:700;font-size:14px;color:var(--warn)}
 .bf-prob small{font-weight:600;margin-left:6px}
 .bf-prob div{margin-top:5px}
 
 /* The pill in Money: planner lines that need a look. */
-.pl-look{margin:9px 8px 0 0;min-height:44px;padding:0 13px 0 6px;border:0;border-radius:0;position:relative;background:none;color:var(--stock);font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:8px}
+.pl-look{margin:9px 8px 0 0;min-height:44px;padding:0 13px 0 6px;border:0;border-radius:0;position:relative;background:none;color:var(--stock);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .pl-look::before{content:"";position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;border-radius:0;background:var(--print);z-index:0}
 .pl-look>*{position:relative;z-index:1}
-.pl-look i{min-width:22px;height:22px;padding:0 6px;border-radius:0;background:var(--here);color:var(--stock);font-weight:900;font-size:12px;line-height:22px;text-align:center}
+.pl-look i{min-width:22px;height:22px;padding:0 6px;border-radius:0;background:var(--crimson);color:var(--stock);font-weight:800;font-size:12px;line-height:22px;text-align:center}
 
 /* The planner's sign: a flat flag on a line brought in from the planner (Money's list). */
-.bf-sign{display:inline-block;font-size:12px;line-height:1;color:var(--stock);background:var(--print2);padding:1px 6px;transform:none;box-shadow:none;
-  -webkit-mask:none;mask:none;font-weight:800}
+.bf-sign{display:inline-block;font-size:12.5px;line-height:1;color:var(--stock);background:var(--print);padding:1px 6px;transform:none;box-shadow:none;
+  -webkit-mask:none;mask:none;font-weight:700}
 .rc-row small.rc-pl{margin-top:4px}
 /* A planner line's sheet: where to change it, above the keys. */
-.ln-pl{margin:10px 0 0;font-size:13px;font-weight:600;line-height:1.35}
+.ln-pl{margin:10px 0 0;font-size:14px;font-weight:500;line-height:1.35;color:var(--print2)}
 
 /* The Planner row in You: the list of what could not be brought in. */
 .set-r b.red{color:var(--warn)}
-.set-pp{margin:-2px 0 0;padding:9px 12px 10px;background:var(--stock);border-radius:0;box-shadow:var(--lift);border-left:3px solid var(--warn);font-size:12.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.set-pp h4{margin:0 0 4px;font-size:13px;font-weight:900}
+.set-pp{margin:-2px 0 0;padding:9px 12px 10px;background:var(--stock);border-radius:0;box-shadow:none;border-left:4px solid var(--warn);font-size:13.5px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
+.set-pp h4{margin:0 0 4px;font-size:14px;font-weight:700;color:var(--warn)}
 .set-pp div{padding:4px 0;border-top:1px solid var(--rule)}
-.set-pp div b{display:block;font-weight:800}
+.set-pp div b{display:block;font-weight:700}
 
 /* While the slip is in hand the undo bar sits at the top, clear of its keys. */
 .phone.bfhand-open .ubar{top:calc(12px + env(safe-area-inset-top, 0px));bottom:auto}
@@ -136,8 +148,8 @@ button.bf-t{display:block;width:100%;border:0;text-align:left;font:inherit;curso
 /* ---------- the Before list as a sheet over the Tickets tab ---------- */
 #vBefore .bs-top{display:none}
 #vBefore.as-sheet{z-index:24;top:max(10%, calc(76px + var(--inset-t)));padding-top:0;padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px));
-  background:var(--ground);border-top:3px solid var(--print2);border-radius:0;box-shadow:0 -24px 40px -10px rgba(0,0,0,.6);transition:none;animation:bsUp .5s var(--sheet) both}
-#vBefore.as-sheet .bs-top{display:flex;position:sticky;top:0;z-index:2;margin:0 0 4px;padding:12px var(--gr) 6px var(--gl);background:var(--ground)}
+  background:var(--lista) 0 0/100% 13px no-repeat, var(--ground);border-top:0;border-radius:0;box-shadow:var(--open-shadow);transition:none;animation:bsUp .5s var(--sheet) both}
+#vBefore.as-sheet .bs-top{display:flex;position:sticky;top:0;z-index:2;margin:13px 0 4px;padding:12px var(--gr) 6px var(--gl);background:var(--ground)}
 /* As a sheet its own top says "Before we go": the list's title stays (the
    screen reader's name for the list, and where focus goes after a take-back)
    but out of sight, and the count sits under the top. */
@@ -149,13 +161,13 @@ button.bf-t{display:block;width:100%;border:0;text-align:left;font:inherit;curso
 /* A slip held in the hand while the pad is up dims the pad too. */
 .phone.before-open #bfHandScrim{z-index:25}
 .phone.before-open #bfHand{z-index:26}
-/* The line on the Tickets tab: the Before items still open, on a black field with a yellow left edge. */
+/* The line on the Tickets tab: the Before items still open, on a fleece field with an ink left edge. */
 .tt-bf{position:relative;display:flex;align-items:baseline;gap:8px;width:calc(100% - 2 * var(--gl) - 4px);min-height:44px;margin:10px var(--gr) 2px calc(var(--gl) + 2px);padding:8px 12px 9px;border:0;
-  background:var(--stock);color:var(--print);border-left:4px solid var(--print2);text-align:left;transform:none;box-shadow:none;transition:transform .12s ease-out}
+  background:var(--stock);color:var(--print);border-left:4px solid var(--print);text-align:left;transform:none;box-shadow:none;transition:transform .12s ease-out}
 .tt-bf:active{transform:translateY(1.5px)}
-.tt-bf b{font-size:14.5px;font-weight:900;white-space:nowrap}
-.tt-bf span{min-width:0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tt-bf u{margin-left:auto;font-size:13.5px;font-weight:900;text-decoration:none;border-bottom:1.5px dotted var(--print);white-space:nowrap}
+.tt-bf b{font-size:15px;font-weight:700;white-space:nowrap}
+.tt-bf span{min-width:0;font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-bf u{margin-left:auto;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1.5px dotted var(--print);white-space:nowrap}
 .tt-bf:focus-visible{outline-offset:3px}
 @media (prefers-reduced-motion: reduce){ .tt-bf{transition:none} }
 @media (min-width:1000px) and (min-height:521px){

@@ -110,7 +110,7 @@ module.exports = [
       assert.match(await text(page, "#bfProblems"), /^Not read from the planner/);
       assert.match(await text(page, "#bfProblems"), /Made-up repeat/);
       assert.match(await text(page, "#bfProblems"), /twice/);
-      assert.equal(await page.locator("#bfProblems").evaluate((n) => getComputedStyle(n).borderLeftColor), "rgb(245, 140, 168)", "light-pink-edged");
+      assert.equal(await page.locator("#bfProblems").evaluate((n) => getComputedStyle(n).borderLeftColor), "rgb(142, 31, 47)", "crimson-edged");
       await page.locator("#bfProblems").scrollIntoViewIfNeeded();
       await shot(page, "06-not-read-from-the-planner");
       // Fixed in the planner, then Fetch.

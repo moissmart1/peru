@@ -7,7 +7,7 @@
 
 import { localDay as phoneDay } from "./format.js";
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const NAME_MAX = 6;
 const str = (v) => (typeof v === "string" ? v.trim() : "");
 
@@ -31,17 +31,19 @@ export function statusWord(status) {
   return str(status) || "To book";
 }
 // What the Booked label prints on a booked item: { big, small }. A tick made in
-// the app: "DEC 01 ALECCO" (the day on the phone's own calendar, the name in
-// capitals cut to six letters; the name alone when the time cannot be read).
-// Booked in the planner by hand: "PLANNER". `at` ("14:07") goes between the
-// day and the name, for the slip as it is printed.
+// the app: big "Booked", small "Dec 1 · Alecco" (the day on the phone's own
+// calendar, the month and the name in title case, the name cut to six
+// letters; the name alone when the time cannot be read). Booked in the
+// planner by hand: "in the planner". `at` ("14:07") goes between the day and
+// the name, for the slip as it is printed.
 export function printText(t, dayOf = phoneDay, at = "") {
-  const name = str(t && t.tickedBy).toUpperCase().slice(0, NAME_MAX);
-  if (!name) return { big: "BOOKED", small: "PLANNER" };
+  const raw = str(t && t.tickedBy).slice(0, NAME_MAX);
+  if (!raw) return { big: "Booked", small: "in the planner" };
+  const name = raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
   const ms = Date.parse(str(t.tickedAt));
   const day = isFinite(ms) ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(dayOf(ms)) : null;
-  const when = day && MONTHS[Number(day[2]) - 1] ? MONTHS[Number(day[2]) - 1] + " " + day[3] : "";
-  return { big: "BOOKED", small: [when, at, name].filter(Boolean).join(" ") };
+  const when = day && MONTHS[Number(day[2]) - 1] ? MONTHS[Number(day[2]) - 1] + " " + Number(day[3]) : "";
+  return { big: "Booked", small: [when, at, name].filter(Boolean).join(" · ") };
 }
 
 // "6 on the rail · 25 days to go"; the days part only while there are days.

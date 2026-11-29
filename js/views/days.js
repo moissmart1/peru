@@ -509,6 +509,8 @@ export function mountDays(root, store, { clock, onAllDays = () => {}, onStay = (
       const b = el("button", "sq");
       b.type = "button";
       b.dataset.i = String(i);
+      // The day of the month, drawn in the square by css/days.css (.sq::before).
+      b.dataset.n = String(Number(date.slice(8, 10)));
       b.setAttribute("aria-label", dayShort(date));
       return b;
     }));

@@ -358,7 +358,7 @@ const cases = [
       await openYou(page);
       assert.deepEqual(await whereRow(page), { hidden: false, v: "Phone said no", vCls: "no", sign: "g-bl pl off", s: NO, why: "Phone’s answer: Denied <b>by</b> the user (code 1)" });
       assert.equal(await page.locator("#setWhereWhy b").count(), 0, "not markup");
-      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("setWhereV")).color), "rgb(245, 140, 168)");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("setWhereV")).color), "rgb(142, 31, 47)");
       await shot(page, "you-phone-said-no");
       // Not in storage, not sent, not in Report a problem.
       const kept = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));

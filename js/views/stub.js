@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The ticket shown (look C, "Awayu"): Show ticket holds the stop's ticket up
+// The ticket shown (look "Manta"): Show ticket holds the stop's ticket up
 // on the dark, its code on
 // white about 236 to 300 px wide, the name large and the booking ref under
 // it. When each person has their own, the next one stands underneath and
@@ -211,10 +211,23 @@ export function mountStub(root, store, keep) {
     });
   }
 
-  // One ticket on the stock: the band, the title, the code(s), the perforation and the facts.
+  // The top row of cells: the holder's initials (two letters of the name),
+  // the slot's hour and minutes (only when the stop has a time), then the
+  // ticket's number. Drawn for the eye; the band below says the same in words.
+  function cellRow(stop, name, num) {
+    const row = el("div", "tq-row");
+    row.setAttribute("aria-hidden", "true");
+    const ini = [...String(name || "")].filter((c) => /[\p{L}\p{N}]/u.test(c)).slice(0, 2).join("").toUpperCase();
+    const t = /^(\d{2}):(\d{2})$/.exec(stop.time || "");
+    for (const v of [ini || "—", ...(t ? [t[1], t[2]] : [])]) row.append(el("i", "", v));
+    row.append(el("span", "", "Ticket · No. " + num));
+    return row;
+  }
+
+  // One ticket on the stock: the cells, the band, the title, the code(s), the perforation and the facts.
   function ticket(stop, { codes, name, seat, kind, all, num }) {
     const me = el("div", "me");
-    me.append(staple());
+    me.append(cellRow(stop, name, num), staple());
     const band = el("div", "f-band");
     const stock = stockOf(stop);
     band.append(el("span", "", (kind === null ? "Reserved" : kindWord(stock)) + (/^\d{2}:\d{2}$/.test(stop.time || "") ? " · " + stop.time : "")), el("span", "ser", "No. " + num));

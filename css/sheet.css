@@ -5,71 +5,71 @@
 
 .scrim{position:absolute;inset:0;z-index:23;background:var(--scrim)}
 
-/* The line: a black card under its woven band: its name, its figure, then its lines. */
-.ln{background:var(--top-dia), var(--stock);color:var(--print);padding:37px 14px 8px;border-radius:0;box-shadow:var(--lift);border-top:0}
-.ln-t{font-weight:900;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
-.ln-a{font-weight:900;font-size:35px;line-height:1.15;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums}
-.ln-a i{font-size:14px;font-weight:500;letter-spacing:0;margin-left:8px}
+/* The line: a fleece card under the striped edge: its name, its figure, then its lines. */
+.ln{background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);color:var(--print);padding:25px 14px 8px;border-radius:0;box-shadow:none;border-top:0}
+.ln-t{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.ln-a{font-weight:700;font-size:36px;line-height:1.15;letter-spacing:-.01em;margin-top:2px;font-variant-numeric:tabular-nums}
+.ln-a i{font-size:15px;font-weight:500;letter-spacing:0;margin-left:8px;color:var(--print2)}
 .ln-paid{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:15px}
-.ln-paid b{font-weight:900}
-.ln-d{margin:11px 0 0;border-top:1px solid var(--rule)}
+.ln-paid b{font-weight:700}
+.ln-d{margin:11px 0 0;border-top:var(--cell)}
 .ln-d>div{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--rule);font-size:15px}
-.ln-d dt{font-weight:500;opacity:1;color:var(--dim)}
-.ln-d dd{margin:0;font-weight:900;display:flex;align-items:center;gap:6px;text-align:right}
+.ln-d dt{font-weight:500;opacity:1;color:var(--print2)}
+.ln-d dd{margin:0;font-weight:700;display:flex;align-items:center;gap:6px;text-align:right}
 .ln .mini{width:26px;height:26px;font-size:9.5px}
 .ln-share{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-height:48px;padding-top:12px;border-bottom:1px solid var(--rule);
   font-size:15px;font-weight:700}
-.ln-share span{font-weight:500;opacity:1;color:var(--dim)}
-.ln-share b{font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}
+.ln-share span{font-weight:500;opacity:1;color:var(--print2)}
+.ln-share b{font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
 .ln-share.is-none{justify-content:flex-start}
-.ln-by{min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:500;opacity:1;color:var(--dim)}
+.ln-by{min-height:40px;display:flex;align-items:center;font-size:14.5px;font-weight:500;opacity:1;color:var(--print2)}
 .ln-note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:4px}
-.ln-note input{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--print2);border-radius:0;background:var(--mat);color:var(--print);
+.ln-note input{width:100%;height:46px;padding:0 12px;border:var(--cell);border-radius:0;background:var(--mat);color:var(--print);
   font-size:16px;font-weight:700;outline:none}
-.ln-note input::placeholder{color:rgba(243,235,221,.55);font-weight:500}
+.ln-note input::placeholder{color:var(--print2);font-weight:500}
 .ln-note input:focus{border-color:var(--print);box-shadow:0 0 0 1px var(--print)}
-.ln-note button{height:46px;padding:0 16px;border:0;border-radius:0;background:var(--print);color:var(--stock);font-weight:900;font-size:15px;
+.ln-note button{height:46px;padding:0 16px;border:0;border-radius:0;background:var(--print);color:var(--stock);font-weight:700;font-size:15px;
   transition:transform .12s ease-out}
 .ln-note button:active{transform:scale(.97)}
 .ln-note button:disabled{opacity:.3;transform:none}
-.ln-h{font-weight:900;font-size:13px;margin-top:14px;padding-top:10px;border-top:1px solid var(--rule)}
+.ln-h{font-family:var(--serif);font-weight:700;font-size:16px;margin-top:14px;padding-top:10px;border-top:var(--cell)}
 .ln-log{padding-bottom:4px}
 .ln-ev{display:grid;row-gap:1px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:14px;font-weight:500;line-height:1.35;overflow-wrap:anywhere}
 .ln-ev:last-child{border-bottom:0}
-.ln-ev time{font-size:12px;opacity:.6}
+.ln-ev time{font-size:13px;color:var(--print2)}
 .ln-ev span{font-weight:700}
-.ln-ev.is-undone span{opacity:.5;text-decoration:line-through}
+.ln-ev.is-undone span{color:var(--print2);text-decoration:line-through}
 .ln-btns{display:flex;gap:8px;margin-top:10px}
-.ln-btns button{flex:1;height:52px;border:0;border-radius:0;background:var(--key);color:var(--print);font-weight:900;font-size:16px;box-shadow:var(--key-edge);transition:transform .1s,box-shadow .1s}
+.ln-btns button{flex:1;height:52px;border:var(--cell);border-radius:0;background:var(--key);color:var(--print);font-weight:700;font-size:16px;box-shadow:var(--key-edge);transition:transform .1s,box-shadow .1s}
 .ln-btns button:active{transform:translateY(1.5px);background:var(--key-hi);box-shadow:var(--key-down)}
 .ln-btns .danger{color:var(--warn)}
-#lnRetry{background:var(--act);color:var(--act-ink);box-shadow:none}
+#lnRetry{background:var(--act);color:var(--act-ink);border-color:var(--act);box-shadow:none}
 #lnRetry:active{background:var(--act-hi);box-shadow:none}
 
 /* While the sheet is open the undo bar sits at the top, clear of its buttons. */
 .phone.line-open .ubar{top:calc(12px + env(safe-area-inset-top, 0px));bottom:auto}
 
-/* ---------- Settings (#you): dark keys on the indigo sheet ---------- */
+/* ---------- Settings (#you): fleece keys with fawn outlines on the ground ---------- */
 .set{display:grid;gap:6px}
-.set-h{color:var(--print2);font-size:14px;font-weight:700}
+.set-h{color:var(--print);font-family:var(--serif);font-size:17px;font-weight:700}
 /* As .who-pick: a third of the row each, two centred. */
 .set-who{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:4px}
 .set-who>button{flex:0 0 calc((100% - 12px) / 3);min-width:0}
-.set-who button{height:82px;border:0;border-radius:0;background:var(--key);display:grid;justify-items:center;align-content:center;gap:6px;font-weight:900;font-size:14.5px;
+.set-who button{height:82px;border:var(--cell);border-radius:0;background:var(--key);display:grid;justify-items:center;align-content:center;gap:6px;font-weight:700;font-size:15px;
   box-shadow:var(--key-edge);transition:transform .15s ease-out,background .12s,box-shadow .15s}
 .set-who button:active{transform:translateY(1.5px);box-shadow:var(--key-down)}
-.set-who button.is-on{background:var(--key-hi);color:var(--print);box-shadow:0 0 0 2px var(--here)}
-.set-who button.is-on:active{box-shadow:0 0 0 2px var(--here)}
+.set-who button.is-on{background:var(--key-hi);color:var(--print);border-color:var(--print);box-shadow:inset 0 0 0 1px var(--print)}
+.set-who button.is-on:active{box-shadow:inset 0 0 0 1px var(--print)}
 .set-who .seal{display:grid;place-items:center;pointer-events:none}
 .set-who .seal.is-on{background:var(--act);border-color:var(--act);color:var(--act-ink)}
-.set-r{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;border:0;border-radius:0;background:var(--key);
-  color:var(--print);text-align:left;text-decoration:none;font-weight:700;font-size:15.5px;transition:transform .15s ease-out,background .12s,box-shadow .15s}
+.set-r{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 14px;border:var(--cell);border-radius:0;background:var(--key);
+  color:var(--print);text-align:left;text-decoration:none;font-weight:600;font-size:16px;transition:transform .15s ease-out,background .12s,box-shadow .15s}
 /* The rows that press (buttons and the link) are keys; the plain rows are not. */
 button.set-r,a.set-r{box-shadow:none}
 .set-r>span,.set-col>label{min-width:0}
 button.set-r:active,a.set-r:active{background:var(--key-hi);transform:translateY(1.5px);box-shadow:none}
-.set-r small{display:block;color:var(--key-ink);font-size:12.5px;font-weight:500}
-.set-r b{font-weight:900;color:var(--print2);white-space:nowrap;font-size:14.5px;font-variant-numeric:tabular-nums}
+.set-r small{display:block;color:var(--print2);font-size:13.5px;font-weight:500}
+.set-r b{font-weight:700;color:var(--print);white-space:nowrap;font-size:15px;font-variant-numeric:tabular-nums}
 /* A word that answers a tap (Copy, Copied ✓, Not copied...) keeps the room
    of the widest it can say (data-w), so the row never changes height under
    the finger. */
@@ -88,17 +88,17 @@ button.set-r:active,a.set-r:active{background:var(--key-hi);transform:translateY
 .set-pic .seal{grid-area:1/2;display:grid;place-items:center}
 .set-pic-b{grid-area:1/2;display:flex;justify-content:flex-end;gap:2px;margin-right:-6px}
 .set-pic.has-pic .set-pic-b{grid-area:2/1/3/3;margin-top:2px}
-.set-pic-b button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--text);font-weight:900;font-size:14.5px;white-space:nowrap;
+.set-pic-b button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--print);font-weight:700;font-size:15px;white-space:nowrap;
   transition:transform .12s ease-out}
 .set-pic-b button:active{transform:scale(.97)}
-.set-pic-b #setPicDel{color:var(--dim)}
+.set-pic-b #setPicDel{color:var(--print2)}
 .set-pic-b button:disabled{opacity:.35;transform:none}
 .set-mail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.set-mail input{width:100%;height:46px;padding:0 12px;border:1.5px solid var(--print2);border-radius:0;background:var(--mat);color:var(--print);font-size:16px;font-weight:700;outline:none}
-.set-mail input::placeholder{color:var(--dim);font-weight:500}
+.set-mail input{width:100%;height:46px;padding:0 12px;border:var(--cell);border-radius:0;background:var(--mat);color:var(--print);font-size:16px;font-weight:700;outline:none}
+.set-mail input::placeholder{color:var(--print2);font-weight:500}
 .set-mail input:focus{border-color:var(--print);box-shadow:0 0 0 1px var(--print)}
 .set-mail input:disabled{opacity:.4}
-.set-mail button{height:46px;padding:0 16px;border:0;border-radius:0;background:var(--print);color:var(--stock);font-weight:900;font-size:15px;box-shadow:none;transition:transform .12s ease-out}
+.set-mail button{height:46px;padding:0 16px;border:0;border-radius:0;background:var(--print);color:var(--stock);font-weight:700;font-size:15px;box-shadow:none;transition:transform .12s ease-out}
 .set-mail button:active{transform:translateY(1.5px);box-shadow:none}
 .set-mail button:disabled{opacity:.3;transform:none;box-shadow:none}
 .set .how{margin:0}
@@ -108,7 +108,7 @@ button.set-r:active,a.set-r:active{background:var(--key-hi);transform:translateY
 
 /* Add to Home Screen: the two steps show in the row once it is tapped. */
 .set-steps{display:grid;gap:4px;margin-top:8px}
-.set-steps span{display:block;color:var(--text);font-size:14.5px;font-weight:700;line-height:1.35}
+.set-steps span{display:block;color:var(--print);font-size:15px;font-weight:500;line-height:1.35}
 
 /* An open Days sheet (the hotel card, the all-days list) sits a layer above
    every other sheet, so the shadow a closed sheet casts up from below the
@@ -118,39 +118,39 @@ button.set-r:active,a.set-r:active{background:var(--key-hi);transform:translateY
 .phone.stay-open .ubar,.phone.days-open .ubar,.phone.stop-open .ubar{top:calc(12px + env(safe-area-inset-top, 0px));bottom:auto}
 
 /* ---------- the stop sheet (#stop) ----------
-   A form on a black field with a yellow top edge: each field is a dark well
-   with a yellow outline, its label in yellow above it. It sits on top of the
+   A form on a fleece field under the striped edge: each field is a white well
+   with a fawn outline, its label above it. It sits on top of the
    phone's keyboard (--kb, set by js/views/stopsheet.js while the keyboard is up). */
-.sheet.stop{background:var(--stock);color:var(--print);border-top:3px solid var(--print2);padding-top:14px;
+.sheet.stop{background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);color:var(--print);border-top:0;padding-top:27px;
   bottom:var(--kb, 0px);max-height:calc(min(90%, 100% - 76px - var(--inset-t)) - var(--kb, 0px))}
 .stop .sheet-top button{height:44px}
 .st{display:grid;gap:10px;padding-bottom:4px}
-.st-day{display:flex;align-items:baseline;gap:8px;padding-bottom:9px;border-bottom:2px solid var(--print2);font-size:15px}
-.st-day b{font-weight:900}
-.st-day i{font-size:13px;font-weight:500}
-.st-f{display:grid;gap:4px;font-size:12.5px;font-weight:700}
-.st-f>span{color:var(--print2);font-weight:600;font-size:13px}
-.st-f input,.st-f textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--print2);border-radius:0;background:var(--mat);
-  color:var(--print);font:inherit;font-size:16px;font-weight:700;line-height:1.3;outline:none;-webkit-appearance:none;appearance:none}
+.st-day{display:flex;align-items:baseline;gap:8px;padding-bottom:9px;border-bottom:var(--cell);font-size:15px}
+.st-day b{font-family:var(--serif);font-weight:700;font-size:17px}
+.st-day i{font-size:14px;font-weight:500;color:var(--print2)}
+.st-f{display:grid;gap:4px;font-size:13.5px;font-weight:600}
+.st-f>span{color:var(--print2);font-weight:600;font-size:14px}
+.st-f input,.st-f textarea{width:100%;min-height:46px;padding:10px 12px;border:var(--cell);border-radius:0;background:var(--mat);
+  color:var(--print);font:inherit;font-size:16px;font-weight:600;line-height:1.3;outline:none;-webkit-appearance:none;appearance:none}
 .st-f textarea{resize:none;display:block}
 .st-f input:focus,.st-f textarea:focus{border-color:var(--print);box-shadow:0 0 0 1px var(--print)}
-input[type=time]{color-scheme:dark}
-.st-f #stWhat{font-size:18px;font-weight:900}
+input[type=time]{color-scheme:light}
+.st-f #stWhat{font-family:var(--serif);font-size:18px;font-weight:700}
 .st-time{max-width:12em}
 .st-time input{font-variant-numeric:tabular-nums}
-/* The time can't slip: a switch, its word outlined in yellow. */
-.st-sw{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15px;font-weight:900}
-.st-sw i{border:1.5px solid var(--print2);color:var(--print2);border-radius:0;padding:0 4px 1px;margin-left:8px;font-size:12.5px;font-weight:900}
-.st-sw input{flex:none;position:relative;width:50px;height:30px;margin:0;border:1.5px solid var(--print);border-radius:0;background:var(--mat);
+/* The time can't slip: a switch, its word outlined in ink. */
+.st-sw{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-size:15.5px;font-weight:700}
+.st-sw i{border:1.5px solid var(--print);color:var(--print);border-radius:0;padding:0 4px 1px;margin-left:8px;font-size:13.5px;font-weight:700}
+.st-sw input{flex:none;position:relative;width:50px;height:30px;margin:0;border:var(--cell);border-radius:0;background:var(--mat);
   -webkit-appearance:none;appearance:none;cursor:pointer;transition:background .15s}
-.st-sw input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--print);transition:transform .15s ease-out}
+.st-sw input::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:0;background:var(--print);transition:transform .15s ease-out}
 .st-sw input:checked{background:var(--act);border-color:var(--act)}
 .st-sw input:checked::after{background:var(--act-ink);transform:translateX(20px)}
-.st-msg{margin:0;font-size:14.5px;font-weight:900}
+.st-msg{margin:0;font-size:15px;font-weight:700;color:var(--warn)}
 .st-msg:empty{display:none}
-.st-msg::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;border:1.7px solid var(--warn)}
+.st-msg::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border:1.7px solid var(--warn)}
 .st-btns{display:flex;gap:8px;margin-top:2px}
-.st-btns button{height:52px;border-radius:0;font-weight:900;font-size:16px;transition:transform .12s ease-out}
+.st-btns button{height:52px;border-radius:0;font-weight:700;font-size:17px;transition:transform .12s ease-out}
 .st-btns button:active{transform:scale(.97)}
 .st-btns button:disabled{opacity:.3;transform:none}
 #stSave{flex:1;border:0;background:var(--act);color:var(--act-ink);box-shadow:none}
@@ -164,7 +164,7 @@ input[type=time]{color-scheme:dark}
 
 /* Try another day: the trip's days as a grid of buttons, "Sat 12". */
 .set-days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.set-days button{height:52px;border:0;border-radius:0;background:var(--key);color:var(--text);font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;
+.set-days button{height:52px;border:var(--cell);border-radius:0;background:var(--key);color:var(--print);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;
   box-shadow:var(--key-edge);transition:transform .15s ease-out,background .12s,box-shadow .15s}
 .set-days button:active{background:var(--key-hi);transform:translateY(1.5px);box-shadow:var(--key-down)}
 

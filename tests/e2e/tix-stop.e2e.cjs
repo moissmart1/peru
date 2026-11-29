@@ -63,7 +63,7 @@ for (const size of SIZES) {
       await allKept(page);
       // Used: the stub stays on the line with the time clock's print.
       await expectText(page, row(S.sci) + " .ts-on", "ADMIT2ADMISSION2 ticketsUsed");
-      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .tclock")).color, row(S.sci)), "rgb(243, 235, 221)");
+      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .tclock")).color, row(S.sci)), "rgb(247, 241, 227)");
       // Reference only: the Reserved card, the reference large.
       await expectText(page, row(S.late) + " .ts-on", "ReservedReference onlyCS-5512");
       // The next stop is open: its big stub is Show ticket.

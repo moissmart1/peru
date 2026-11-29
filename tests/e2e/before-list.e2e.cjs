@@ -70,8 +70,8 @@ module.exports = [
       await openBefore(page, await makeBook());
       assert.equal(await text(page, "#bfSpikeH"), "Booked · 2 booked");
       assert.deepEqual(await spikeIds(page), ["7", "8"], "ticked ones newest first, then those booked in the planner");
-      assert.equal(await text(page, "#bfDone [data-id='7'] .tclock"), "BOOKED MAR 11 MO");
-      assert.equal(await text(page, "#bfDone [data-id='8'] .tclock"), "BOOKED · PLANNER");
+      assert.equal(await text(page, "#bfDone [data-id='7'] .tclock"), "Booked Mar 11 · Mo");
+      assert.equal(await text(page, "#bfDone [data-id='8'] .tclock"), "Booked in the planner");
       assert.equal(await page.locator("#bfDone [data-id='7'] .bf-slip").getAttribute("aria-label"), "Made-up river cruise. Booked by Mo, Mar 11.");
       assert.equal(await page.locator("#bfDone [data-id='8'] .bf-slip").getAttribute("aria-label"), "Made-up flights. Booked in the planner.");
       // The planner has not been updated for #7 yet? It has: the fake wrote Booked, so no small line.

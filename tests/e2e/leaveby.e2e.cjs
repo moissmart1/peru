@@ -52,8 +52,9 @@ const cases = [
       // The sign line sits in the name's column, after the name and before the leave line.
       const order = await page.evaluate((sel) => [...document.querySelector(sel + " .r-b").children].map((n) => n.className), ROW);
       assert.deepEqual(order, ["r-n", "r-here", "r-s"]);
-      // The price column's rule is a short tick.
-      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " > .r-j")).height, ROW), "38px");
+      // The price column is not drawn (the time sits in its cell), and the sign line stays inside the cloth.
+      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " > .r-j")).display, ROW), "none");
+      assert.equal(await page.evaluate((sel) => { const h = document.querySelector(sel + " .r-here").getBoundingClientRect(), t = document.querySelector(sel).closest(".tk").getBoundingClientRect(); return h.right <= t.right + 0.5; }, ROW), true);
       await clean(page, backend);
     },
   },
@@ -71,8 +72,8 @@ const cases = [
       await until(async () => (await next(page)).lead === "About 6 min late. Leave now.", "late");
       const got = await next(page);
       assert.equal(got.lvCls, "r-lv is-late");
-      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .r-lv")).color, ROW), "rgb(23, 17, 15)", "black words");
-      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .r-lv")).backgroundColor, ROW), "rgb(233, 179, 32)", "on a yellow flag");
+      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .r-lv")).color, ROW), "rgb(247, 241, 227)", "fleece words");
+      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .r-lv")).backgroundColor, ROW), "rgb(37, 28, 23)", "on an ink flag");
       assert.equal(await page.evaluate(([n, sel]) => n[0] === document.querySelector(sel) && n[1] === document.querySelector(sel + " .r-lv"), [nodes, ROW]), true, "the same row and the same line");
       await advance(page, backend, 10 * MIN); // 14:30: started
       await until(async () => (await next(page)).lead === "Now.", "today's Now. once it has started");

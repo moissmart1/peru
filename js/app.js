@@ -254,7 +254,7 @@ function start() {
   // Ticket pictures kept on this phone (IndexedDB "peru-tickets"): every phone
   // fetches every one after each load with signal, so it opens with none
   // (js/tickets.js), unless the Ticket pictures setting (peru.tixFetch) says
-  // only when one is opened. The screens (look C, "Awayu"): the
+  // only when one is opened. The screens (look "Manta"): the
   // ticket on a stop's line (js/views/ticket.js), the ticket held up
   // (js/views/stub.js) and the Ticket part of a stop's Edit sheet.
   const keep = createKeep();

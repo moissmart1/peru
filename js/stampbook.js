@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The belt (the keepsake, look C "Awayu"), without a screen: the eleven
+// The belt (the keepsake), without a screen: the
 // patterns of its rows, and when each day's pattern is open. Pure: no DOM,
 // safe to import in Node.
 //
@@ -26,9 +26,10 @@ const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct
 
 const has = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 
-// The eleven patterns of the belt, one per day by day number (1-based, round again
-// after eleven): each is a band in css/bands.css (--band-<name>), tested there.
-export const MOTIFS = ["chev", "step", "chk", "zig2", "sun", "chak", "rain", "lake", "dune", "sea", "home"];
+// The patterns of the belt, by day number (1-based, in turn): the two woven
+// bands of the look, the zigzag and the diamond (css/base.css --m-qenqo,
+// --m-dia; drawn in css/stampbook.css as .bk-well.m-<name>).
+export const MOTIFS = ["qenqo", "dia"];
 
 // ---- dates and the trip's time ----
 

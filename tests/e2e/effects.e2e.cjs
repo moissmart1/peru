@@ -1,9 +1,10 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// Small effects, in look C's materials (phase 2): paper lies flat on the
-// counter with a soft shadow, the counter has its dot grid, the current day's
-// square is filled, the register's display has an inset edge, keys have an
-// edge and travel, a stamp that has just landed is wet, checks are ruled, and
-// nothing costs scrolling (no backdrop filter, no CSS filter inside a list).
+// Small effects, in look "Manta"'s materials: cards lie flat with no shadow
+// (--lift keeps its two layers, both transparent), the ornaments frame cards
+// and are never behind a row's words, the current day's cell is crimson, the
+// register's display is a plain white field, keys are flat and travel, a
+// settled mark that has just landed fades in, cloths are ruled, and nothing
+// costs scrolling (no backdrop filter, no CSS filter inside a list).
 // Every item and name here is made up.
 
 const assert = require("node:assert/strict");
@@ -29,6 +30,10 @@ async function moneyReady(page, opts = {}) {
 }
 
 // How many layers a computed box-shadow has: every layer has exactly one colour, and a computed colour is rgb( or rgba(.
+const TRANSPARENT = "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px";
+// The look's ornament variables, as the page computes them.
+const ornament = (page, name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim().slice(0, 200), name);
+const noPattern = (page, sel) => page.evaluate((s) => [...document.querySelectorAll(s)].map((n) => getComputedStyle(n).backgroundImage).filter((b) => b.includes("url(")), sel);
 const layers = (v) => (String(v).match(/rgba?\(/g) || []).length;
 const style = (page, sel, pseudo = null) => page.evaluate(([s, p]) => {
   const c = getComputedStyle(document.querySelector(s), p);
@@ -37,13 +42,16 @@ const style = (page, sel, pseudo = null) => page.evaluate(([s, p]) => {
 
 module.exports = [
   {
-    name: "paper lies flat on the counter: a check has the thin edge and the soft shadow under it, no grain; the day stubs too",
+    name: "cards lie flat: a cloth has no shadow under it, the diamond band frames its head, no grain and no pattern behind a row; the day stubs too",
     async run({ page }) {
       await daysReady(page);
       const tk = await style(page, "#rail .tk");
       assert.equal(layers(tk.shadow), 2, "check: " + tk.shadow);
-      assert.doesNotMatch(tk.bg.replace(/url\("data:image\/svg\+xml[^"]*"\)/g, ""), /url\(/, "no grain on the cloth: its woven bands are the only images");
-      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#rail .tk")).backgroundColor), "rgb(23, 17, 15)");
+      assert.equal(tk.shadow, TRANSPARENT, "no shadow under a card");
+      assert.ok(tk.bg.includes(await ornament(page, "--m-dia")), "the diamond band across its head");
+      assert.doesNotMatch(tk.bg.replace(/url\("data:image\/svg\+xml[^"]*"\)/g, ""), /url\(/, "no grain on the cloth: its bands are the only images");
+      assert.deepEqual(await noPattern(page, "#rail .r"), [], "no pattern behind a stop");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#rail .tk")).backgroundColor), "rgb(247, 241, 227)");
       // The fan motion is gone: nothing moves as the cloths scroll past.
       assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector("#rail .tk")).animationName), "none");
       // The all-days stubs.
@@ -51,20 +59,24 @@ module.exports = [
       await until(() => visible(page, ".ad-row"), "the all-days list shows");
       const ad = await style(page, ".ad-row");
       assert.equal(layers(ad.shadow), 2, "day stub: " + ad.shadow);
+      assert.equal(ad.shadow, TRANSPARENT);
       assert.doesNotMatch(ad.bg, /url\(/);
     },
   },
   {
-    name: "the list and its settling, the History list are black cards under a woven band, lying flat",
+    name: "the list (under the diamond band), its settling (under the striped edge) and the History list are fleece cards lying flat",
     async run({ page }) {
       await moneyReady(page);
       const paper = (sel) => page.evaluate((s) => getComputedStyle(document.querySelector(s)).backgroundColor, sel);
       const slip = await style(page, ".slip");
       assert.equal(layers(slip.shadow), 2, "settling: " + slip.shadow);
-      assert.equal(await paper(".slip"), "rgb(23, 17, 15)");
+      assert.equal(slip.shadow, TRANSPARENT);
+      assert.equal(await paper(".slip"), "rgb(247, 241, 227)");
+      assert.ok(slip.bg.startsWith("linear-gradient") && !slip.bg.includes("url("), "the striped edge, no picture: " + slip.bg.slice(0, 60));
       const rc = await style(page, ".rc");
-      assert.equal(await paper(".rc"), "rgb(23, 17, 15)");
-      assert.ok(rc.bg.includes("data:image/svg+xml"), "the head band: " + rc.bg.slice(0, 60));
+      assert.equal(await paper(".rc"), "rgb(247, 241, 227)");
+      assert.ok(rc.bg.includes(await ornament(page, "--m-dia")), "the diamond band: " + rc.bg.slice(0, 60));
+      assert.deepEqual(await noPattern(page, "#rc .rc-row"), [], "no pattern behind a line");
       // No serrated edges.
       for (const p of ["::before", "::after"]) assert.equal((await style(page, ".rc", p)).content, "none", "no serration " + p);
       // History tape.
@@ -74,11 +86,12 @@ module.exports = [
       await until(() => visible(page, "#tape"), "the tape shows");
       const tape = await style(page, "#tape");
       assert.equal(layers(tape.shadow), 2, "tape: " + tape.shadow);
-      assert.equal(await paper("#tape"), "rgb(23, 17, 15)");
+      assert.equal(await paper("#tape"), "rgb(247, 241, 227)");
+      assert.doesNotMatch(tape.bg, /url\(/, "the tape carries no pattern");
     },
   },
   {
-    name: "the hotel card is an undyed field with its weight",
+    name: "the hotel card is a fleece field under the striped edge, with its weight",
     async run({ page }) {
       await daysReady(page);
       await page.click("#rail .tk-stay");
@@ -87,16 +100,17 @@ module.exports = [
       await until(async () => layers((await style(page, "#stay")).shadow) >= 1, "the hotel card's upward shadow");
       const s = await style(page, "#stay");
       assert.ok(layers(s.shadow) >= 1, "hotel card: " + s.shadow);
-      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("stay")).backgroundColor), "rgb(243, 235, 221)");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("stay")).backgroundColor), "rgb(247, 241, 227)");
+      assert.ok(s.bg.startsWith("linear-gradient") && !s.bg.includes("url("), "the striped edge only: " + s.bg.slice(0, 60));
     },
   },
   {
-    name: "the ground is flat indigo behind the screens, with no dot grid anywhere, and does not scroll",
+    name: "the ground is flat fleece behind the screens, with no dot grid anywhere, and does not scroll",
     async run({ page }) {
       await moneyReady(page);
       const phone = await style(page, "#phone");
       assert.doesNotMatch(phone.bg, /radial-gradient/, "the phone has no dot grid");
-      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("phone")).backgroundColor), "rgb(24, 34, 80)", "the ground is indigo");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("phone")).backgroundColor), "rgb(233, 223, 203)", "the ground is undyed fleece");
       for (const sel of ["#vMoney", "#vDays", ".slip"]) {
         const s = await style(page, sel);
         assert.doesNotMatch(s.bg, /radial-gradient/, sel + " has no dot grid of its own, so it does not scroll");
@@ -107,39 +121,40 @@ module.exports = [
     },
   },
   {
-    name: "the current day's square is pink and larger; a used day's is half yellow; no square has a shadow",
+    name: "each day is a square cell holding its day of the month: today crimson with a fleece figure, a used day darker fleece, the rest plain; no cell has a shadow",
     async run({ page }) {
       await daysReady(page);
-      const sq = await page.evaluate(() => [...document.querySelectorAll("#pager .sq")].map((b) => { const c = getComputedStyle(b, "::before"); return [b.classList.contains("is-cur"), b.classList.contains("is-done"), c.backgroundColor, c.transform, c.boxShadow, getComputedStyle(b).boxShadow]; }));
+      const sq = await page.evaluate(() => [...document.querySelectorAll("#pager .sq")].map((b) => { const c = getComputedStyle(b); const n = getComputedStyle(b, "::before"); const r = b.getBoundingClientRect(); return [b.classList.contains("is-cur"), b.classList.contains("is-done"), c.backgroundColor, n.color, c.boxShadow, n.content, b.dataset.n, Math.round(r.width) === Math.round(r.height)]; }));
       assert.ok(sq.length >= 3);
-      assert.equal(sq.filter((s) => s[0]).length, 1, "one current square");
-      for (const [cur, done, bg, transform, before, own] of sq) {
+      assert.equal(sq.filter((s) => s[0]).length, 1, "one current cell");
+      for (const [cur, done, bg, ink, own, content, n, square] of sq) {
         assert.equal(own, "none");
-        assert.equal(before, "none");
-        if (cur) {
-          assert.equal(bg, "rgb(222, 74, 126)");
-          assert.notEqual(transform, "none", "the current square is larger");
-        } else if (done) assert.equal(bg, "rgba(233, 179, 32, 0.5)");
+        assert.equal(content, '"' + n + '"', "the cell holds its day of the month");
+        assert.ok(square, "a square cell");
+        if (cur) assert.deepEqual([bg, ink], ["rgb(142, 31, 47)", "rgb(247, 241, 227)"]);
+        else if (done) assert.equal(bg, "rgb(220, 207, 180)");
+        else assert.equal(bg, "rgb(247, 241, 227)");
       }
+      assert.deepEqual(sq.slice(0, 3).map((s) => s[6]), ["8", "9", "10"]);
     },
   },
   {
-    name: "the register's display: an undyed field with no inset edge or sheen, and the amount in black Rubik",
+    name: "the register's display: a white field with a fawn line and no sheen, and the amount in ink Source Sans 3",
     async run({ page }) {
       await moneyReady(page);
       await page.click("#ring");
       await until(() => page.evaluate(() => document.getElementById("reg").classList.contains("is-open")), "the register opens");
       const lcd = await style(page, ".lcd");
-      assert.equal(lcd.shadow, "none", "no inset edge: " + lcd.shadow);
+      assert.equal(lcd.shadow, "rgb(122, 102, 82) 0px 0px 0px 1.5px inset", "a fawn line, nothing more: " + lcd.shadow);
       assert.doesNotMatch(lcd.bg, /gradient/, "no sheen");
-      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".lcd")).backgroundColor), "rgb(243, 235, 221)");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".lcd")).backgroundColor), "rgb(255, 255, 255)");
       const amt = await page.evaluate(() => { const c = getComputedStyle(document.getElementById("xAmt")); return [c.textShadow, c.fontFamily]; });
       assert.equal(amt[0], "none", "no shadow on the amount: " + amt[0]);
-      assert.match(amt[1], /^"?Rubik/, amt[1]);
+      assert.match(amt[1], /^"?Source Sans 3/, amt[1]);
     },
   },
   {
-    name: "keys are flat and move down 1.5 px when pressed, without moving their neighbours; the main key is the yellow key",
+    name: "keys are flat and move down 1.5 px when pressed, without moving their neighbours; the main key is the ink key",
     async run({ page }) {
       await moneyReady(page);
       await page.click("#ring");
@@ -151,7 +166,7 @@ module.exports = [
       assert.equal(key.transform, "none");
       const go = await style(page, "#kGo");
       assert.doesNotMatch(go.shadow, /inset/, "main key is flat: " + go.shadow);
-      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("kGo")).backgroundColor), "rgb(233, 179, 32)", "the main key is yellow");
+      assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("kGo")).backgroundColor), "rgb(37, 28, 23)", "the main key is ink");
       const chip = await style(page, "#xQuick .chip");
       assert.doesNotMatch(chip.shadow, /inset/, "chip: " + chip.shadow);
       const before = await rects();
@@ -167,7 +182,7 @@ module.exports = [
     },
   },
   {
-    name: "a settled band that has just landed fades in (nothing moves, nothing is wet); one drawn on load never does",
+    name: "a settled mark that has just landed fades in (nothing moves, nothing is wet); one drawn on load never does",
     async run({ page }) {
       // Money stamp.
       await moneyReady(page);
@@ -188,7 +203,7 @@ module.exports = [
     },
   },
   {
-    name: "under reduced motion a settled band is never wet",
+    name: "under reduced motion a settled mark is never wet",
     async run({ page }) {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await moneyReady(page);
@@ -200,7 +215,7 @@ module.exports = [
     },
   },
   {
-    name: "every cloth is ruled: a yellow rule under its heading, a solid line over its foot, and no half-moon notches",
+    name: "every cloth is ruled: a fawn rule under its heading, a solid line over its foot, and no half-moon notches",
     async run({ page }) {
       await daysReady(page);
       const perfs = await page.$$eval("#rail .tk", (els) => els.map((tk) => {
@@ -209,7 +224,7 @@ module.exports = [
         return [perf.borderTopStyle, perf.borderTopColor, foot.borderTopStyle, getComputedStyle(tk.querySelector(".tk-perf"), "::before").content];
       }));
       assert.ok(perfs.length >= 3, "rules on the checks");
-      for (const p of perfs) assert.deepEqual(p, ["solid", "rgb(233, 179, 32)", "solid", "none"]);
+      for (const p of perfs) assert.deepEqual(p, ["solid", "rgb(122, 102, 82)", "solid", "none"]);
     },
   },
   {

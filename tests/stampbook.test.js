@@ -111,11 +111,13 @@ test("summary: the count, and today's stamp only while it is open and not yet pr
   assert.deepEqual(summary({}, noon5), { total: 0, n: 0, openToday: "" });
 });
 
-test("MOTIFS: eleven belt patterns, one per day number, each a band in css/bands.css", async () => {
+test("MOTIFS: the two woven bands in turn, each drawn as a cell fill in css/stampbook.css from its variable in css/base.css", async () => {
   const fs = await import("node:fs");
-  const css = fs.readFileSync(new URL("../css/bands.css", import.meta.url), "utf8");
-  assert.equal(MOTIFS.length, 11);
-  assert.equal(new Set(MOTIFS).size, 11, "no pattern twice");
-  for (const name of MOTIFS) assert.ok(css.includes("--band-" + name + ":"), name + " has a band");
-  assert.ok(css.includes("--band-dia:"), "the belt's own pattern is the diamond");
+  const base = fs.readFileSync(new URL("../css/base.css", import.meta.url), "utf8");
+  const book = fs.readFileSync(new URL("../css/stampbook.css", import.meta.url), "utf8");
+  assert.deepEqual(MOTIFS, ["qenqo", "dia"]);
+  for (const name of MOTIFS) {
+    assert.ok(base.includes("--m-" + name + ':url("data:image/svg+xml,'), name + " is a band in base.css");
+    assert.ok(book.includes(".bk-well.m-" + name + "{background:var(--m-" + name + ")"), name + " fills a cell");
+  }
 });

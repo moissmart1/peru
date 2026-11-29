@@ -1,8 +1,8 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
 // Add tickets: many ticket files at once (and the list, a CSV, if you have
-// it), opened from You. Look C ("Awayu"): the files go on a black drop card;
+// it), opened from You. Look "Manta": the files go on a fleece drop card;
 // the sure ones come out kept together; the odd ones are held up one at a time
-// asking "Which day?"; the yellow Attach key adds them all. The behaviour is the
+// asking "Which day?"; the ink Attach key adds them all. The behaviour is the
 // Japan app's bulk add (its version 31, with its fixes), the list in the same format.
 //
 // mountBulkAdd(root, store, keep, { onOpenDay(date), onClose() }) -> { open(), close(restoreFocus), isOpen(), isBusy() }
@@ -552,7 +552,7 @@ export function mountBulkAdd(root, store, keep, { onOpenDay = () => {}, onClose 
     m.append(a, b2);
     meter.append(m);
     nodes.push(meter);
-    // The yellow Attach key: adds them all.
+    // The ink Attach key: adds them all.
     const n = sure.length;
     const key = btn("staplek");
     key.id = "bulkPunch";
