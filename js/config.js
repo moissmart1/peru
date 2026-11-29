@@ -5,7 +5,7 @@ export const API_URL = "https://script.google.com/macros/s/AKfycbx6cdpG-L64rt8T0
 // The app's name wherever a person reads it: PERU, a working name until Mo
 // names it. Inside the code the app is "peru" (keys, caches, the folder).
 export const APP_NAME = "PERU";
-export const APP_VERSION = "1";
+export const APP_VERSION = "2";
 // Every key this app keeps in localStorage or sessionStorage starts with
 // this. Another trip's app can be served from the same origin and so shares
 // the same storage: a different prefix keeps their keys, caches and unsent
