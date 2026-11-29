@@ -65,6 +65,36 @@ module.exports = [
     },
   },
   {
+    name: "the row of cells under the title: one per item in number order, a booked one a green ✓; past twelve items, rows of eight; gone with the trip",
+    async run({ page }) {
+      const cells = () => page.evaluate(() => { const r = document.getElementById("bfCells"); return { texts: [...r.children].map((i) => i.textContent), set: r.querySelectorAll("i.is-set").length, many: r.classList.contains("is-many"), hidden: r.getAttribute("aria-hidden"), cols: getComputedStyle(r).gridTemplateColumns.split(" ").length }; });
+      const backend = await makeBook();
+      await openBefore(page, backend);
+      assert.deepEqual(await cells(page), { texts: ["1", "2", "3", "4", "5", "6", "✓", "✓"], set: 2, many: false, hidden: "true", cols: 8 });
+    },
+  },
+  {
+    name: "with thirteen items the cells wrap into rows of eight",
+    async run({ page }) {
+      const rows = [...ROWS, ...[9, 10, 11, 12, 13].map((n) => ({ "#": n, Item: "Made-up extra " + n, Status: "To book" }))];
+      await openBefore(page, await makeBook({ rows }));
+      const r = await page.evaluate(() => { const c = document.getElementById("bfCells"), i = [...c.children]; return { n: i.length, many: c.classList.contains("is-many"), texts: i.map((x) => x.textContent), cols: getComputedStyle(c).gridTemplateColumns.split(" ").length, rows: new Set(i.map((x) => Math.round(x.getBoundingClientRect().top))).size }; });
+      assert.deepEqual(r, { n: 13, many: true, texts: ["1", "2", "3", "4", "5", "6", "✓", "✓", "9", "10", "11", "12", "13"], cols: 8, rows: 2 });
+    },
+  },
+  {
+    name: "a refused key takes the trip off: the row of cells is emptied with the rest",
+    async run({ page }) {
+      const backend = await makeBook();
+      await openBefore(page, backend);
+      assert.equal(await page.evaluate(() => document.getElementById("bfCells").children.length), 8);
+      backend.failWith = "bad_key";
+      await page.evaluate(() => globalThis.__matTest.store.checkRev().catch(() => {}));
+      await until(() => page.evaluate(() => globalThis.__matTest.store.state.status === "nokey"), "the trip is taken off");
+      await until(() => page.evaluate(() => document.getElementById("bfCells").children.length === 0), "the cells go too");
+    },
+  },
+  {
     name: "the spike holds the two booked slips with their prints; the print says who and when",
     async run({ page }) {
       await openBefore(page, await makeBook());
