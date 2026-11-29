@@ -213,7 +213,9 @@ export function mountStub(root, store, keep) {
 
   // The top row of cells: the holder's initials (two letters of the name),
   // the slot's hour and minutes (only when the stop has a time), then the
-  // ticket's number. Drawn for the eye; the band below says the same in words.
+  // ticket's number. Drawn for the eye only (aria-hidden): the band after it
+  // (.f-band, hidden from sight by css/tickets.css but read aloud) says the
+  // kind, the time and the number in words, and the name is read below.
   function cellRow(stop, name, num) {
     const row = el("div", "tq-row");
     row.setAttribute("aria-hidden", "true");
