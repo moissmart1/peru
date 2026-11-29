@@ -1,4 +1,4 @@
-// The board at the top of Days (Awayu: flat blades under a woven band):
+// The board at the top of Days (Manta: the crimson field between two zigzag bands):
 // before the trip the days to go; on a trip day the next stop, its time and
 // when to leave, from the plan's own minutes (stage 1: no position is used).
 // It can be closed for the day and is back the next trip day (only the date it

@@ -126,11 +126,11 @@ Money is kept in integer cents (céntimos for soles). A line is in soles (the tr
 
 ## The look
 
-Look: Awayu, a woven cloth: plain fields for words, pattern bands between them. The bands are made by `node scripts/make-bands.mjs` into `css/bands.css`; the face is Rubik, kept in `fonts/`. The Home Screen icons are drawn by `node scripts/make-icons.cjs` (needs local Chrome); run `npm run stamp` afterwards.
+Look: Manta, a Cusco carrying cloth, light only: undyed fleece for the ground and every card, a plain field wherever words are read, and woven pattern bands only where a card is framed (the zigzag band `--m-qenqo` and the diamond band `--m-dia`, flat SVG tiles inline in `css/base.css`, and the striped edge `--lista`). Crimson means here / next / act on it, green means booked, darker fleece means past. The faces are Source Serif 4 (names and headings) and Source Sans 3, self-hosted in `fonts/`. The Home Screen icons are drawn by `node scripts/make-icons.cjs` (needs local Chrome); run `npm run stamp` afterwards.
 
 ## The belt
 
-A belt of woven patterns that each person weaves in by hand: one row per trip day, and the belt's own pattern. Each day has its own pattern (`MOTIFS` in `js/stampbook.js`, eleven, a band from `css/bands.css`). It opens from the belt pill on the Days top line or from the line on today's cloth. Weaving one in is a History line ("Mo stamped Apr 10") and can be undone from History.
+A belt of woven patterns that each person weaves in by hand: one row per trip day, and the belt's own pattern. A woven day's cell takes one of the look's two bands as its fill, in turn (`MOTIFS` in `js/stampbook.js`), with its day of the month on a fleece square. It opens from the belt pill on the Days top line or from the line on today's cloth. Weaving one in is a History line ("Mo stamped Apr 10") and can be undone from History.
 
 **The definitions are data, not code.** The `StampDefs` tab (made by `setup` or `migrate`) has one row per stamp: `id`, `date` (`YYYY-MM-DD`, or empty for the belt's own pattern), `name_ja` (kept, not printed), `name_en` (printed round the stamp), `place` (the spot's label), `motif` (kept, not drawn: the date is the picture), `ink` (`shu` red, `matsu` green or `ai` blue) and `shape` (`round` or `square`).
 
@@ -218,4 +218,4 @@ Each person opens the app from their own link, `https://<site>/#k=<their key>`. 
 
 ## Credits
 
-Rubik, © The Rubik Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
+Source Serif 4 and Source Sans 3, © Adobe, with Reserved Font Name 'Source', SIL Open Font License 1.1 (fonts/OFL.txt).
