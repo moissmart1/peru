@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Peru icon option 3: Manta diamond</title>
+<rect width="1024" height="1024" fill="#1F3354"/>
+<polygon points="512,108 916,512 512,916 108,512" fill="#D3A234"/>
+<polygon points="512,146 878,512 512,878 146,512" fill="#8E1F2F"/>
+<polygon points="512,194 830,512 512,830 194,512" fill="#F7F1E3"/>
+<clipPath id="dia"><polygon points="512,194 830,512 512,830 194,512"/></clipPath>
+<g clip-path="url(#dia)">
+<path d="M-512,0 L-512,-46 L-330,-92 L-262,-176 L-226,-196 L-196,-170 L-150,-112 L-104,-132 L-34,-330 L4,-420 L30,-448 L58,-440 L84,-396 L150,-236 L206,-146 L300,-84 L512,-40 L512,0 Z" transform="translate(512 590) scale(0.6)" fill="#251C17"/>
+<rect y="590" width="1024" height="300" fill="#251C17"/>
+<rect y="626" width="1024" height="20" fill="#D3A234"/>
+<rect y="682" width="1024" height="20" fill="#D3A234"/>
+</g>
+</svg>

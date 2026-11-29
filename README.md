@@ -126,7 +126,7 @@ Money is kept in integer cents (céntimos for soles). A line is in soles (the tr
 
 ## The look
 
-Look: Manta, a Cusco carrying cloth, light only: undyed fleece for the ground and every card, a plain field wherever words are read, and woven pattern bands only where a card is framed (the zigzag band `--m-qenqo` and the diamond band `--m-dia`, flat SVG tiles inline in `css/base.css`, and the striped edge `--lista`). Crimson means here / next / act on it, green means booked, darker fleece means past. The faces are Source Serif 4 (names and headings) and Source Sans 3, self-hosted in `fonts/`. The Home Screen icons are drawn by `node scripts/make-icons.cjs` (needs local Chrome); run `npm run stamp` afterwards.
+Look: Manta, a Cusco carrying cloth, light only: undyed fleece for the ground and every card, a plain field wherever words are read, and woven pattern bands only where a card is framed (the zigzag band `--m-qenqo` and the diamond band `--m-dia`, flat SVG tiles inline in `css/base.css`, and the striped edge `--lista`). Crimson means here / next / act on it, green means booked, darker fleece means past. The faces are Source Serif 4 (names and headings) and Source Sans 3, self-hosted in `fonts/`. The Home Screen icon is `scripts/icon.svg` (Machu Picchu in a Manta diamond); `node scripts/make-icons.cjs` (needs local Chrome) draws it into `icons/icon-180.png`, `icon-192.png` and `icon-512.png` (opaque, and safe as maskable); run `npm run stamp` afterwards.
 
 ## The belt
 
