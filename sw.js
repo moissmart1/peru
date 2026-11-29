@@ -19,7 +19,7 @@
 //   script.googleusercontent.com), and anything else not listed here.
 // - Only OK answers are ever kept.
 
-const SW_VERSION = "0af99eb9ba";
+const SW_VERSION = "9aa41a2891";
 // Cache Storage is shared by every app on this origin (another trip's app
 // can sit beside this one), so every name this worker makes or deletes
 // starts with this app's own prefix.
@@ -36,7 +36,6 @@ const SHELL = [
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
-  "css/bands.css",
   "css/base.css",
   "css/before.css",
   "css/bulk.css",
@@ -49,8 +48,10 @@ const SHELL = [
   "css/tickets.css",
   "css/tickettab.css",
   "css/where.css",
-  "fonts/rubik-latin-ext-wght-normal.woff2",
-  "fonts/rubik-latin-wght-normal.woff2",
+  "fonts/source-sans-3-latin-ext-wght-normal.woff2",
+  "fonts/source-sans-3-latin-wght-normal.woff2",
+  "fonts/source-serif-4-latin-ext-opsz-normal.woff2",
+  "fonts/source-serif-4-latin-opsz-normal.woff2",
   "js/api.js",
   "js/app.js",
   "js/before.js",
@@ -209,8 +210,8 @@ async function font(event) {
 // Opening the app with nothing kept and no signal: a plain page, not an error.
 function offlinePage() {
   const html = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
-    "<title>PERU</title><body style=\"margin:0;min-height:100vh;display:grid;place-items:center;background:#182250;color:#F3EBDD;" +
-    'font:700 17px/1.4 Rubik,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box"><p style="margin:0;background:#17110F;padding:22px 20px;border-top:3px solid #E9B320;border-bottom:3px solid #E9B320;max-width:300px">No signal. Open again when you have some.</p></body>';
+    "<title>PERU</title><body style=\"margin:0;min-height:100vh;display:grid;place-items:center;background:#E9DFCB;color:#251C17;" +
+    'font:600 17px/1.4 \'Source Sans 3\',system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box"><p style="margin:0;background:linear-gradient(180deg,#8E1F2F 0 3px,#D3A234 3px 5px,#1F3354 5px 8px,#D3A234 8px 10px,#8E1F2F 10px 13px) 0 0/100% 13px no-repeat,#F7F1E3;padding:35px 20px 22px;max-width:300px">No signal. Open again when you have some.</p></body>';
   return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
 }
 

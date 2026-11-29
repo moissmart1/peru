@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The belt (the keepsake, look C "Awayu"): one row a day, each a woven pattern
+// The belt (the keepsake): one row a day, each a woven pattern
 // that each person weaves in by hand. A panel over the app like History: opened
 // from the Days screen (the belt pill on its top line, or the line on today's
 // cloth), closed by Done, the scrim or Escape. The rules for when a pattern can
@@ -7,9 +7,9 @@
 //
 // mountStampBook(root, store, { now, where }) -> { open(), close(restoreFocus), isOpen() }
 // - Each row is the button: Day n, its date, its place, then its altitude (only
-//   when the day has one) and its state. Not yet woven, the row shows bare warp
-//   threads; woven in, its pattern (js/stampbook.js MOTIFS, one per day number,
-//   a band from css/bands.css).
+//   when the day has one) and its state. Not yet woven, the row shows a plain
+//   cell; woven in, its pattern (js/stampbook.js MOTIFS: the zigzag and the
+//   diamond band in turn), the day of the month on it in a fleece square.
 // - In the place: woven in with a usable position (js/where.js) within 1.6 km,
 //   straight line, of that day's place or of one of that day's stops on the
 //   map (js/plan.js inPlace), the press carries here: true and nothing else
@@ -122,6 +122,8 @@ export function mountStampBook(root, store, { now = () => Date.now(), where = nu
     const marked = st === "have" && !!stamp && stamp.here === true && !!d.date;
     b.setAttribute("aria-label", label(d, st, marked));
     const well = el("span", "bk-well" + (st === "have" ? " m-" + motifOf(d, n) : ""));
+    // The day of the month, in a fleece square on the cell (css/stampbook.css).
+    if (d.date) well.dataset.n = String(Number(d.date.slice(8, 10)));
     if (st === "have" && hit && !calm()) well.classList.add("is-new");
     const cap = el("span", "bk-cap");
     const small = d.date ? "Day " + n + " · " + weekdayOf(d.date) + " " + monthDay(d.date) : "The belt’s own";

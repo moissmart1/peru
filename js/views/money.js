@@ -1,6 +1,6 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
 // The Money screen: where you stand, the list of everything paid by day (the
-// black card) and the settlement (js/views/slip.js).
+// fleece card) and the settlement (js/views/slip.js).
 // mountMoney(root, store, { onRing(day), onLine(id), onHistory(), onPlanner() }) draws into
 // root and redraws on every store change. The pill under the sentence ("2
 // planner lines need a look") shows while the planner's payments could not be
@@ -126,7 +126,7 @@ function drawDay(day, lines, ctx) {
 }
 
 function drawReceipt(rc, s, live, ctx) {
-  // The list of everything paid, by day: a black card under its woven band.
+  // The list of everything paid, by day: a fleece card under the diamond band.
   const head = el("div", "rc-h");
   const title = el("div", "gc-t", "Everything paid, by day");
   head.append(title, el("div", "rc-trip", [s.trip.name, tripSpan(s.trip)].filter(Boolean).join(", ")));

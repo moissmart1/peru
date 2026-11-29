@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// One day as a cloth (look C, "Awayu"): a black card with a woven band across
+// One day as a cloth (look "Manta"): a fleece card with a woven band across
 // its head and another across its foot. Under the band: the day's date and
 // city, then one line (the line and route, the day's title, the altitude when
 // the day has one, "day N of M"), the day's stops as rows (time, what, price

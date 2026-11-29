@@ -1,8 +1,8 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The item in your hand (look C): what opens when an item on the Before list is
+// The item in your hand (look "Manta"): what opens when an item on the Before list is
 // tapped. A sheet, like the line sheet (js/views/line.js): the item itself
 // with its note, the link to book it and the claim key, and under it the
-// yellow Booked key. Pressing it is the tick: it marks the item booked at once,
+// ink Booked key. Pressing it is the tick: it marks the item booked at once,
 // the sheet closes by itself after a moment and the item is under Booked. An
 // item already booked opens plain, with its way back.
 //

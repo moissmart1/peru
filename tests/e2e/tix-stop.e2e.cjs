@@ -53,6 +53,11 @@ const DAY29 = Date.parse("2027-04-11T08:00:00-05:00");
 const DAY31 = Date.parse("2027-04-13T12:00:00-05:00");
 
 const cases = [];
+// The ticket's top row of cells (js/views/stub.js cellRow): initials, hour, minutes, then the number.
+const cellsOf = (page) => page.evaluate(() => { const r = document.querySelector("#tix .pp-pg:not([hidden]) .tq-row") || document.querySelector("#tix .tq-row"); return r ? { cells: [...r.querySelectorAll("i")].map((i) => i.textContent), tail: r.querySelector("span").textContent, hidden: r.getAttribute("aria-hidden") } : null; });
+// The kind and number line: hidden from sight, still read aloud (not display:none, not aria-hidden).
+const bandRead = (page) => page.evaluate(() => { const b = document.querySelector("#tix .pp-pg:not([hidden]) .f-band") || document.querySelector("#tix .f-band"); const c = getComputedStyle(b); return [c.display !== "none", c.visibility, b.closest("[aria-hidden=true]") === null, b.getBoundingClientRect().width <= 1]; });
+
 for (const size of SIZES) {
   cases.push({
     name: size.tag + ": stubs stapled to the check (used, next, reserved); one each, mine on top, Alecco’s underneath flips up; Back to the day",
@@ -63,7 +68,7 @@ for (const size of SIZES) {
       await allKept(page);
       // Used: the stub stays on the line with the time clock's print.
       await expectText(page, row(S.sci) + " .ts-on", "ADMIT2ADMISSION2 ticketsUsed");
-      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .tclock")).color, row(S.sci)), "rgb(243, 235, 221)");
+      assert.equal(await page.evaluate((sel) => getComputedStyle(document.querySelector(sel + " .tclock")).color, row(S.sci)), "rgb(247, 241, 227)");
       // Reference only: the Reserved card, the reference large.
       await expectText(page, row(S.late) + " .ts-on", "ReservedReference onlyCS-5512");
       // The next stop is open: its big stub is Show ticket.
@@ -82,6 +87,8 @@ for (const size of SIZES) {
       await expectText(page, "#tix .tb span", "Sat Apr 10 · ticket 1 of 2");
       await expectText(page, "#tix .nx", "Underneath: MO · Sec 112 Row 8 Seat 4");
       await expectText(page, "#tix .pp-pg:not([hidden]) .f-band", "TICKET · 19:30No. 0003");
+      assert.deepEqual(await cellsOf(page), { cells: ["AL", "19", "30"], tail: "Ticket · No. 0003", hidden: "true" });
+      assert.deepEqual(await bandRead(page), [true, "visible", true, true], "the band is read aloud but not seen");
       await expectText(page, "#tix .pp-pg:not([hidden]) .f-ttl", "Blackhawks v. BluesSat Apr 10 · 19:30 · United Center");
       await expectText(page, "#tix .pp-pg:not([hidden]) .f-nm", "ALECCOSEC 112ROW 8SEAT 5");
       await expectText(page, "#tix .pp-pg:not([hidden]) .f-rf", "Booking refZX4K9Q");
@@ -178,6 +185,7 @@ for (const size of SIZES) {
       await showTicket(page, S.late);
       await expectText(page, "#tix .ref-big", "Reserved · reference onlyCS-5512We have a booking for 2 at 22:15 under MO.");
       await expectText(page, "#tix .f-band", "Reserved · 22:15No. 0003");
+      assert.deepEqual(await cellsOf(page), { cells: ["MO", "22", "15"], tail: "Ticket · No. 0003", hidden: "true" });
       await expectText(page, "#tix .f-nm", "MO");
       await expectText(page, "#tix .f-kt", "TEXTText only, always on this phone.");
       assert.equal(await page.evaluate(() => document.querySelectorAll("#tix .stub-code").length), 0);
@@ -610,6 +618,21 @@ cases.push({
     await until(async () => (await keptCount(page)) === 0, "no picture is left on the phone");
     assert.equal(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("peru.")).length), 0);
     assert.equal(await text(page, "#rail"), "");
+  },
+});
+
+cases.push({
+  name: "a ticket on a stop with no time: the top row holds the initials only, and the band says no time",
+  async run({ page }) {
+    const backend = await ticketed({ kinds: ["late"] });
+    const r = await as(backend, "updateStop", { id: S.late, patch: { time: "" } });
+    assert.equal(r.ok, true, r.message);
+    await ready(page, { backend });
+    await openRow(page, S.late);
+    await showTicket(page, S.late);
+    assert.deepEqual(await cellsOf(page), { cells: ["MO"], tail: "Ticket · No. 0003", hidden: "true" });
+    await expectText(page, "#tix .f-band", "ReservedNo. 0003");
+    await noSideways(page);
   },
 });
 

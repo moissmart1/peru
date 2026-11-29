@@ -1,6 +1,6 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The tickets, look C ("Awayu"): each ticket is an undyed field with black
-// words and a woven band down its left edge, on its stop's line on the day's
+// The tickets, look "Manta": each ticket is a fleece field with ink
+// words under the striped edge, on its stop's line on the day's
 // cloth; the kind is the word printed on it (css/tickets.css).
 // Shared by the Days cloth (js/views/ticket.js), the ticket held up
 // (js/views/stub.js), the Tickets tab (js/views/tickettab.js) and bulk add.

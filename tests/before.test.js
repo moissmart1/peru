@@ -24,21 +24,23 @@ test("statusWord: the status trimmed, or To book when blank", () => {
   assert.equal(statusWord(undefined), "To book");
 });
 
-test("printText: the day and the name in capitals, cut to six; PLANNER with no name", () => {
+test("printText: Booked, then the day and the name in title case with a middle dot, the name cut to six; in the planner with no name", () => {
   const day = (ms) => (ms === Date.parse("2027-03-14T19:07:00Z") ? "2027-03-14" : "2027-03-11");
-  assert.deepEqual(printText({ tickedBy: "Alecco", tickedAt: "2027-03-14T19:07:00Z" }, day), { big: "BOOKED", small: "MAR 14 ALECCO" });
-  assert.deepEqual(printText({ tickedBy: "Bartholomew", tickedAt: "2027-03-14T19:07:00Z" }, day), { big: "BOOKED", small: "MAR 14 BARTHO" });
-  assert.deepEqual(printText({ tickedBy: "", tickedAt: "" }, day), { big: "BOOKED", small: "PLANNER" });
-  assert.deepEqual(printText({}, day), { big: "BOOKED", small: "PLANNER" });
-  assert.deepEqual(printText({ tickedBy: "Mo", tickedAt: "not a time" }, day), { big: "BOOKED", small: "MO" });
-  assert.equal(printText({ tickedBy: "Mo", tickedAt: "2027-03-14T19:07:00Z" }, day, "14:07").small, "MAR 14 14:07 MO");
-  assert.equal(printText({ tickedBy: "Mo", tickedAt: "2027-03-11T19:07:00Z" }, day).small, "MAR 11 MO");
+  assert.deepEqual(printText({ tickedBy: "Alecco", tickedAt: "2027-03-14T19:07:00Z" }, day), { big: "Booked", small: "Mar 14 · Alecco" });
+  assert.deepEqual(printText({ tickedBy: "Bartholomew", tickedAt: "2027-03-14T19:07:00Z" }, day), { big: "Booked", small: "Mar 14 · Bartho" });
+  assert.deepEqual(printText({ tickedBy: "MO", tickedAt: "2027-03-14T19:07:00Z" }, day), { big: "Booked", small: "Mar 14 · Mo" });
+  assert.deepEqual(printText({ tickedBy: "", tickedAt: "" }, day), { big: "Booked", small: "in the planner" });
+  assert.deepEqual(printText({}, day), { big: "Booked", small: "in the planner" });
+  assert.deepEqual(printText({ tickedBy: "Mo", tickedAt: "not a time" }, day), { big: "Booked", small: "Mo" });
+  assert.equal(printText({ tickedBy: "Mo", tickedAt: "2027-03-14T19:07:00Z" }, day, "14:07").small, "Mar 14 · 14:07 · Mo");
+  assert.equal(printText({ tickedBy: "Mo", tickedAt: "2027-03-11T19:07:00Z" }, day).small, "Mar 11 · Mo");
+  assert.equal(printText({ tickedBy: "Mo", tickedAt: "2027-03-01T19:07:00Z" }, () => "2027-03-01").small, "Mar 1 · Mo");
 });
 
 test("printText: the day is the phone's own by default", () => {
   const ms = Date.parse("2027-03-14T12:00:00");
   const r = printText({ tickedBy: "Mo", tickedAt: new Date(ms).toISOString() });
-  assert.equal(r.small, "MAR 14 MO");
+  assert.equal(r.small, "Mar 14 · Mo");
 });
 
 test("railWords", () => {

@@ -20,11 +20,13 @@ module.exports = [
       const seen = await page.evaluate(async () => {
         const css = await (await fetch("css/base.css")).text();
         const at = css.indexOf("@media (display-mode: standalone)");
-        return { rule: at < 0 ? "" : css.slice(at, css.indexOf("}", css.indexOf("}", at) + 1) + 1).replace(/\s+/g, " "), html: getComputedStyle(document.documentElement).height, nav: Math.round(document.querySelector(".nav").getBoundingClientRect().bottom) };
+        return { rule: at < 0 ? "" : css.slice(at, css.indexOf("}", css.indexOf("}", at) + 1) + 1).replace(/\s+/g, " "), html: getComputedStyle(document.documentElement).height, nav: Math.round(document.querySelector(".nav").getBoundingClientRect().bottom), strip: getComputedStyle(document.querySelector(".phone"), "::after").backgroundColor };
       });
       assert.equal(seen.rule, "@media (display-mode: standalone){ html{height:100%;height:max(100%, 100lvh)} }");
       assert.equal(seen.html, "878px");
       assert.equal(seen.nav, 878);
+      // The status bar's strip is the bar's dark brown: iOS draws the clock and battery in white over it.
+      assert.equal(seen.strip, "rgb(37, 28, 23)");
     },
   },
 ];

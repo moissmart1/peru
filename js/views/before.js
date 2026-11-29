@@ -1,6 +1,6 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// "Before we go", look C ("Awayu"): the bookings and prep from the
-// planner's Book Now tab. What is still to book is a black card each,
+// "Before we go", look "Manta": the bookings and prep from the
+// planner's Book Now tab. What is still to book is a fleece card each,
 // soonest first, two to a row; what is booked is a plain list under Booked
 // below, newest first. Its own screen (#vBefore), the Before key in the
 // bar (js/app.js).
@@ -95,6 +95,7 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
   section.setAttribute("aria-labelledby", "bfTitle");
   section.innerHTML = `
   <div class="bf-bar"><h2 class="bf-bar-d" id="bfTitle" tabindex="-1"></h2><span class="bf-bar-t" id="bfCount"></span></div>
+  <div class="bf-cells" id="bfCells" aria-hidden="true"></div>
   <div id="bfOpen" role="list" aria-label="Still to book"></div>
   <div class="bf-empty" id="bfEmpty" hidden></div>
   <div class="bf-sp" id="bfSpike" hidden>
@@ -111,6 +112,7 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
   const title = $("bfTitle");
   title.textContent = "Before we go";
   const count = $("bfCount");
+  const cells = $("bfCells");
   const rows = $("bfOpen");
   const empty = $("bfEmpty");
   const spike = $("bfSpike");
@@ -189,7 +191,9 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
     b.dataset.id = t.id;
     const day = shortDay(ms);
     b.setAttribute("aria-label", full(t.item) + " " + (by ? "Booked by " + by + (day ? ", " + day : "") + "." : "Booked in the planner."));
-    const mark = el("span", "tclock", by ? p.big + " " + p.small : p.big + " · " + p.small);
+    // "Booked" in bold, then a plain line: "Mar 11 · Mo", or "in the planner".
+    const mark = el("span", "tclock");
+    mark.append(el("b", "", p.big), " " + p.small);
     mark.setAttribute("aria-hidden", "true");
     b.append(el("s", "", t.item), el("i"), mark);
     if (small) b.append(el("small", "", small));
@@ -299,6 +303,22 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
     if (extra) probs.append(el("div", "", "and " + extra + " more"));
   }
 
+  // The row of cells under the title: one per item in number order, an open
+  // item holding its number, a booked one a green ✓. Drawn for the eye only
+  // (aria-hidden): the count beside the title and the lists say the same.
+  let shownCells = null;
+  function drawCells(open, done) {
+    const all = [
+      ...open.map((t, i) => ({ n: slipNo(t.id, i).slice(1), set: false })),
+      ...done.map((t, i) => ({ n: slipNo(t.id, open.length + i).slice(1), set: true })),
+    ].sort((a, b) => Number(a.n) - Number(b.n));
+    const key = JSON.stringify(all);
+    if (key === shownCells) return;
+    shownCells = key;
+    cells.classList.toggle("is-many", all.length > 12);
+    cells.replaceChildren(...all.map((c) => el("i", c.set ? "is-set" : "", c.set ? "✓" : c.n)));
+  }
+
   function fetchedText(s) {
     const ms = Date.parse(typeof s.todosPulledAt === "string" ? s.todosPulledAt : "");
     return isFinite(ms) ? "Read from the planner " + whenText(ms) : "From the planner";
@@ -313,7 +333,8 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
     if (s.status === "nokey") {
       allOpen = false;
       shownProblems = null;
-      for (const box of [rows, doneBox, probs]) box.replaceChildren();
+      shownCells = null;
+      for (const box of [rows, doneBox, probs, cells]) box.replaceChildren();
       for (const box of [count, spikeH, at, empty]) box.textContent = "";
     }
     const ready = s.status === "ready" && s.plannerLinked === true && todos.length > 0;
@@ -331,6 +352,7 @@ export function mountBefore(root, store, { clock, now = () => Date.now(), onStat
     const done = doneTodos(todos);
 
     count.textContent = railWords(open.length, daysToGo(s.trip, today));
+    drawCells(open, done);
     patchRail(open.map((t, i) => openSlip(t, today, i)));
     const nothing = open.length === 0;
     empty.hidden = !nothing;

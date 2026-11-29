@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-// The Tickets tab (look C, "Awayu"): one black card per day with its tickets
+// The Tickets tab (look "Manta"): one fleece card per day with its tickets
 // on it, each an undyed field. Today's day first, its next ticket as the big
 // ticket with Show ticket under it, then the later days, then the used ones,
 // off their days, with the Used label. From the trip's first day its key is in the bar

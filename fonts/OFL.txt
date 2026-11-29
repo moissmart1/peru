@@ -1,4 +1,7 @@
-Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik) Rubik-Italic[wght].ttf: Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+Source Sans 3 (fonts/source-sans-3-*.woff2): Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source Serif 4 (fonts/source-serif-4-*.woff2): Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Variable woff2 files (latin and latin-ext subsets) from the Fontsource npm packages
+@fontsource-variable/source-sans-3 5.3.1 and @fontsource-variable/source-serif-4 5.3.1.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -78,8 +78,8 @@ const waitSeal = (page, selector, want, message) =>
     const s = await sealOf(page, selector);
     return s && want(s) ? s : null;
   }, message);
-// The yellow ring of a chosen picture (Awayu).
-const SHU = "rgb(233, 179, 32)";
+// The ink square round a chosen picture (Manta).
+const SHU = "rgb(37, 28, 23)";
 const isColour = (s) => s.pic && s.filter === "none" && s.opacity === 1 && s.ring === SHU && s.ringW >= 2;
 const isGrey = (s) => s.pic && /grayscale\(1\)/.test(s.filter) && s.opacity < 0.6 && s.ring !== SHU;
 
@@ -97,7 +97,7 @@ async function checkRegister(page) {
   await page.click("#ring");
   await until(() => page.evaluate(() => document.getElementById("reg").classList.contains("is-open")), "the register opens");
   const on = await waitSeal(page, payer("Mo"), (s) => s.pic && s.on, "Mo's paid seal shows the picture, on");
-  assert.ok(isColour(on), "on: full colour in the yellow ring " + JSON.stringify(on));
+  assert.ok(isColour(on), "on: full colour in the ink square " + JSON.stringify(on));
   assert.equal(on.alt, "");
   assert.equal(await page.getAttribute(payer("Mo"), "aria-label"), "Mo paid");
   const aj = await sealOf(page, payer("Alecco"));

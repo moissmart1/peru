@@ -1,4 +1,4 @@
-// The board at the top of Days (Awayu: flat blades under a woven band):
+// The board at the top of Days (Manta: the crimson field between two zigzag bands):
 // before the trip the days to go; on a trip day the next stop, its time and
 // when to leave, from the plan's own minutes (stage 1: no position is used).
 // It can be closed for the day and is back the next trip day (only the date it
@@ -234,7 +234,11 @@ module.exports = [
       await ready(page, { nowMs: clock("13:52") });
       await until(() => boardUp(page), "the board shows");
       assert.equal(await page.evaluate(() => document.querySelector("#vDays .brd-wrap").inert), false);
+      // Reached from the keyboard, the × shows a fleece ring on the crimson field (an ink ring would be 1.9:1 there).
+      await page.keyboard.press("Tab");
       await page.focus("#vDays .brd-x");
+      const ring = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return [a.matches(":focus-visible"), s.outlineStyle, s.outlineColor]; });
+      assert.deepEqual(ring, [true, "solid", "rgb(247, 241, 227)"]);
       await page.keyboard.press("Enter");
       await until(async () => !(await boardUp(page)), "closed from the keyboard");
       assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), "dayCount");

@@ -1,5 +1,5 @@
 // The counter bell: ringing it is the tick. It rings at the tap, the slip is
-// printed BOOKED, the sheet closes by itself and the slip is on the spike.
+// printed Booked, the sheet closes by itself and the slip is on the spike.
 // Every name, date and note is made up.
 
 const assert = require("node:assert/strict");
@@ -48,7 +48,7 @@ module.exports = [
       await until(() => ticks(backend).length === 1, "one tickTodo was sent");
       assert.deepEqual(ticks(backend)[0].args, { id: "1" });
       // The rung form.
-      assert.equal(await text(page, "#bfHand .bf-print"), "BOOKEDMAR 14 14:07 MO");
+      assert.equal(await text(page, "#bfHand .bf-print"), "BookedMar 14 · 14:07 · Mo");
       assert.equal(await text(page, "#bfSay"), "Done.It’s under Booked.");
       assert.equal(await page.locator("#bfBell").isDisabled(), true);
       assert.match(await page.locator("#bfBell").getAttribute("class"), /\brung\b/);
@@ -68,7 +68,7 @@ module.exports = [
       await until(async () => !(await isOpen(page)), "the sheet closes by itself");
       assert.equal(await focusedIs(page, "#bfSpikeH"), true, "focus goes to the spike's heading");
       assert.equal(await text(page, "#bfSpikeH"), "Booked · 3 booked");
-      assert.equal(await text(page, "#bfDone [data-id='1'] .tclock"), "BOOKED MAR 14 MO");
+      assert.equal(await text(page, "#bfDone [data-id='1'] .tclock"), "Booked Mar 14 · Mo");
       await shot(page, "04-list-after-ring");
       await until(() => statusOf(backend, 1) === "Booked", "the planner's Status cell reads Booked");
       assert.equal(ticks(backend).length, 1, "still one write");

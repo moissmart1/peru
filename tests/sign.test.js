@@ -38,11 +38,10 @@ test("nearestEl: the Nearest flag", () => {
   assert.equal(s.attrs.viewBox, "0 0 96 24");
   assert.equal(s.attrs.class, "g-ow");
   assert.equal(s.textContent, "Nearest");
-  // A yellow rect and the word in field black; no arrow path, no black rect.
+  // A rect and the word, inked by css/where.css from the look's tokens: no colour and no
+  // style attribute here (the CSP allows no inline style); no arrow path.
   const kinds = s.kids.map((k) => k.tag);
   assert.deepEqual(kinds, ["rect", "text"]);
-  assert.equal(s.kids[0].attrs.fill, "#E9B320");
-  assert.equal(s.kids[1].attrs.fill, "#17110F");
-  assert.equal(s.kids[1].attrs["font-family"], "Rubik");
+  for (const k of s.kids) for (const a of ["fill", "style", "font-family"]) assert.equal(k.attrs[a], undefined, k.tag + " " + a);
   assert.equal(s.kids.some((k) => k.tag === "path"), false);
 });

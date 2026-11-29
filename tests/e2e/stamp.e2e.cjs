@@ -65,9 +65,10 @@ module.exports = [
       await expectText(page, "#slip .slip-f", "Settle it the moment you send. What’s left is always what’s shown here.");
       await expectText(page, "#simp .simp-l", "Simplify: fewest payments");
       assert.equal(await page.getAttribute("#simp", "aria-checked"), "true");
-      // Legible: the slip's figures are the body face, never the dot face.
+      // Legible: the slip's figures are the look's text face, never the dot face.
       const font = await page.evaluate(() => getComputedStyle(document.querySelector("#slip .s-amt")).fontFamily);
       assert.ok(!font.includes("DotGothic16"), font);
+      assert.match(font, /^"?Source Sans 3/, font);
       assert.equal(await page.evaluate(() => document.getElementById("slip").scrollWidth <= document.getElementById("slip").clientWidth), true, "no sideways scroll");
     },
   },
@@ -229,7 +230,7 @@ module.exports = [
     },
   },
   {
-    name: "after a reload the settled band is drawn again the same, with no fade",
+    name: "after a reload the settled mark (the zigzag band over a green Settled row) is drawn again the same, with no fade",
     async run({ page }) {
       const backend = await ready(page);
       await waitOpen(page, 2);
@@ -238,12 +239,12 @@ module.exports = [
       await idle(page);
       const look = () => page.evaluate(() => {
         const s = document.querySelector("#slip .s-row.is-paid .stamp");
-        return s ? { text: s.textContent, band: getComputedStyle(s).backgroundImage } : null;
+        return s ? { text: s.textContent, band: getComputedStyle(s).backgroundImage, qenqo: getComputedStyle(document.documentElement).getPropertyValue("--m-qenqo").trim().slice(0, 200) } : null;
       });
       const before = await look();
       const row = saved(backend)[0];
       assert.equal(before.text, "Settled");
-      assert.ok(before.band.includes("data:image/svg+xml"), "the woven band: " + before.band.slice(0, 60));
+      assert.ok(before.band.includes(before.qenqo), "the zigzag band: " + before.band.slice(0, 60));
       assert.equal(typeof row.seed, "number", "the stored seed is kept in the data");
       await page.reload();
       const after = await until(look, "the stamp after the reload");

@@ -61,12 +61,12 @@ module.exports = [
       const cents = exps.reduce((a, e) => a + cadCents(e), 0);
       await expectText(page, "#sayP", "The trip so far is " + dollars(cents) + ", about S/ 2,850.00, across 8 receipts.");
       assert.equal(dollars(cents), "$1,096.15");
-      // Figures in the summary are bold (look C: the words are the same ink, a lighter weight).
+      // Figures in the summary are bold (the words are the same ink, a lighter weight).
       const figs = await page.$$eval("#sayP b", (els) => els.map((b) => [b.textContent, getComputedStyle(b).fontWeight, getComputedStyle(b).color]));
       assert.deepEqual(figs.map((f) => f[0]), ["$1,096.15", "S/\u00A02,850.00", "8"]);
       const textColour = await page.evaluate(() => getComputedStyle(document.body).color);
       for (const [, weight, colour] of figs) {
-        assert.equal(weight, "800");
+        assert.equal(weight, "700");
         assert.equal(colour, textColour);
       }
 
@@ -134,7 +134,9 @@ module.exports = [
       }
       // ...and the bar behind them is solid, so no paper shows through.
       const nav = await page.evaluate(() => ({ bg: getComputedStyle(document.getElementById("nav")).backgroundColor, image: getComputedStyle(document.getElementById("nav")).backgroundImage }));
-      assert.equal(nav.image, "linear-gradient(rgb(23, 17, 15), rgb(23, 17, 15))", "the bottom bar is the opaque black gradient (--bar-top to --bar-foot)");
+      assert.equal(nav.bg, "rgb(37, 28, 23)", "the bottom bar is opaque dark undyed brown");
+      assert.ok(nav.image.startsWith("linear-gradient(rgb(142, 31, 47) 0px"), "under the striped edge: " + nav.image.slice(0, 60));
+      assert.doesNotMatch(nav.image, /url\(/, "no picture in the bar");
     },
   },
   {

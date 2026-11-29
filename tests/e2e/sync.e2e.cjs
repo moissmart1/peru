@@ -21,20 +21,35 @@ const waitOpen = (page) =>
 const waitClosed = (page) => until(() => page.evaluate(() => !document.getElementById("reg").classList.contains("is-open")), "the register closes");
 const rowCount = (page) => page.evaluate(() => document.querySelectorAll("#rc .rc-row").length);
 const waitRows = (page, n) => until(async () => (await rowCount(page)) === n, "expected " + n + " receipt rows");
-const idle = (page) => page.evaluate(() => globalThis.__matTest.store.idle());
+// Every step that waits on the page has its own deadline, well inside the
+// runner's 30 s for the whole case, so a step that stalls fails under its own
+// name (a bare "timed out after 30000 ms" said nothing about where: a
+// fail-then-pass seen once on 2026-11-28 could not be placed).
+const STEP_MS = 8000;
+function within(what, promise, ms = STEP_MS) {
+  let t;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      t = setTimeout(() => reject(new Error("stalled for " + ms / 1000 + " s: " + what)), ms);
+    }),
+  ]).finally(() => clearTimeout(t));
+}
+const idle = (page) => within("the store going idle", page.evaluate(() => globalThis.__matTest.store.idle()));
+const press = (page, sel) => page.click(sel, { timeout: STEP_MS });
 
 async function keys(page, seq) {
-  for (const k of seq.split(" ")) await page.click('#pad .key[data-k="' + k + '"]');
+  for (const k of seq.split(" ")) await press(page, '#pad .key[data-k="' + k + '"]');
 }
 
 // Rings a line up from the register and closes it again.
 async function ringUp(page, title, seq) {
-  await page.click("#ring");
+  await press(page, "#ring");
   await waitOpen(page);
-  await page.fill("#xWhat", title);
+  await page.fill("#xWhat", title, { timeout: STEP_MS });
   await keys(page, seq);
   await until(() => page.evaluate(() => !document.getElementById("kGo").disabled), "#kGo enabled");
-  await page.click("#kGo");
+  await press(page, "#kGo");
 }
 
 const rowOf = (page, title) =>
@@ -63,9 +78,9 @@ async function ready(page, opts = {}) {
 // before NOON10 (so lines rung up now are new to him).
 async function twoPhones(ctx) {
   const a = ctx.page;
-  const backend = await ready(a);
-  const b = await ctx.newPhone();
-  await ready(b, { backend, me: "Alecco", storage: { "peru.seen": String(NOON10 - 60000) } });
+  const backend = await within("phone A loading", ready(a));
+  const b = await within("opening phone B", ctx.newPhone());
+  await within("phone B loading", ready(b, { backend, me: "Alecco", storage: { "peru.seen": String(NOON10 - 60000) } }));
   return { a, b, backend };
 }
 
@@ -79,10 +94,10 @@ module.exports = [
       await idle(a);
       assert.equal(await rowOf(b, "Yakitori"), null, "B has not checked yet");
 
-      await b.clock.fastForward(POLL_MS - 1000);
+      await within("B's clock moving 19 s", b.clock.fastForward(POLL_MS - 1000));
       await idle(b);
       assert.equal(await rowOf(b, "Yakitori"), null, "no check before 20 seconds");
-      await b.clock.fastForward(1000);
+      await within("B's clock moving 1 s", b.clock.fastForward(1000));
       const row = await waitRow(b, "Yakitori", () => true, "on B after 20 seconds");
       assert.ok(row.cls.includes("is-new"), "marked as new on B: " + row.cls);
       const seedRow = await rowOf(b, "Skyliner");
@@ -207,16 +222,24 @@ module.exports = [
       await waitRows(page, 8);
       assert.equal(await page.evaluate(() => !!navigator.serviceWorker.controller), true, "controlled after one reload");
 
-      // The app's own Rubik files are part of the kept shell (no font comes from Google).
+      // The app's own font files (Source Sans 3 and Source Serif 4, latin and latin-ext) are part of the kept shell (no font comes from Google).
       const kept = await page.evaluate(async () => {
         const names = (await caches.keys()).filter((n) => n.startsWith("peru-shell-"));
         const out = [];
         for (const n of names) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname);
         return out.filter((u) => u.endsWith(".woff2"));
       });
-      assert.equal(kept.filter((u) => /rubik-latin(-ext)?-wght-normal\.woff2$/.test(u)).length, 2, "both Rubik files are kept: " + JSON.stringify(kept));
-      const rubik = () => page.evaluate(async () => { await document.fonts.ready; await document.fonts.load('900 17px Rubik'); return document.fonts.check('900 17px Rubik'); });
-      assert.equal(await rubik(), true, "Rubik draws");
+      const FILES = ["source-sans-3-latin-wght-normal.woff2", "source-sans-3-latin-ext-wght-normal.woff2", "source-serif-4-latin-opsz-normal.woff2", "source-serif-4-latin-ext-opsz-normal.woff2"];
+      for (const f of FILES) assert.equal(kept.filter((u) => u.endsWith("/fonts/" + f)).length, 1, f + " is kept: " + JSON.stringify(kept));
+      assert.equal(kept.length, FILES.length, "no other font is kept: " + JSON.stringify(kept));
+      // Each face loads (from the page's own @font-face) and is in use.
+      const faces = () => page.evaluate(async () => {
+        await document.fonts.ready;
+        const sans = await document.fonts.load('700 17px "Source Sans 3"', "Booked");
+        const serif = await document.fonts.load('700 17px "Source Serif 4"', "Machu Picchu");
+        return [sans.length > 0 && sans.every((f) => f.status === "loaded"), serif.length > 0 && serif.every((f) => f.status === "loaded")];
+      });
+      assert.deepEqual(await faces(), [true, true], "Source Sans 3 and Source Serif 4 draw");
 
       // Nothing but the fake api (bridged, not on the network) gets through.
       await context.route("**/*", (route) => route.abort());
@@ -224,7 +247,7 @@ module.exports = [
       await waitRows(page, 8);
       assert.ok(await text(page, "#say"), "the sentence draws");
       assert.equal(await visible(page, "#ring"), true);
-      assert.equal(await rubik(), true, "Rubik still draws with no network");
+      assert.deepEqual(await faces(), [true, true], "both faces still draw with no network");
     },
   },
   {

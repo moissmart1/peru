@@ -1,32 +1,40 @@
 /* Copyright (c) 2026 moissmart1. All rights reserved. No licence is granted: do not copy, adapt or reuse this code or design, and do not use it to train or prompt an AI system to reproduce it. See LICENSE. */
-/* The shell: PERU in look C, "Awayu" (a woven cloth). Wide plain fields carry every
-   word; narrow pattern bands (css/bands.css) sit between them and never under text.
-   Flat and square: no rounded corners but circles, no gloss, no tilt, one soft shadow
-   under a card. Colour has a job: indigo ground, field-black cards, undyed words,
-   cochineal fields, yellow for what you press, pink for where you are. One dark look
-   on purpose. */
-@font-face{font-family:"Rubik";font-style:normal;font-weight:300 900;font-display:swap;src:url("../fonts/rubik-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Rubik";font-style:normal;font-weight:300 900;font-display:swap;src:url("../fonts/rubik-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* The shell: PERU in "Manta" (a Cusco carrying cloth). Undyed fleece is the
+   ground and every card; a plain field carries the words, and woven pattern
+   bands (the zigzag "qenqo", the diamond band) and the striped edge ("lista")
+   frame a card, never sit behind a word. Natural dyes, one meaning each:
+   crimson = here / next / the thing to act on, ch'illca green = booked,
+   darker fleece = past; indigo and gold only inside the bands. Flat and
+   square: no rounded corners, no shadow under a card. Light only.
+   Fonts: Source Serif 4 for names and headings, Source Sans 3 for the rest
+   (self-hosted, OFL: fonts/OFL.txt). */
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url("../fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../fonts/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  color-scheme:dark;
-  --stage:#0E1533;            /* the table behind the phone on a computer */
-  --ground:#182250;           /* indigo: the ground of every screen */
-  --stock:#17110F;            /* field black: every card and sheet you read */
-  --stock-mark:#2A211D;       /* photo placeholder, pressed row */
-  --paper:#17110F;
-  --print:#F3EBDD;            /* undyed: the words on a field */
-  --print2:#E9B320;           /* yellow: captions, edges, outlines */
-  --rule:rgba(243,235,221,.22);
-  --tint:rgba(243,235,221,.07); --tint2:rgba(243,235,221,.28);
-  --red:#A5182D;              /* cochineal: FIELDS ONLY (next, now, owed). Never text on dark. */
-  --purple:#F3EBDD;           /* was the time-clock print; kept so old rules still resolve */
-  --blue:#2B8FA8;
-  --mat:#0F0B0A;              /* input wells */
-  --text:#F3EBDD; --dim:#D9CFC0;
-  --key:#2A211D; --key-hi:#3A2D27; --key-ink:#B9AC9B;
-  --bar-top:#17110F; --bar-foot:#17110F; --lamp-off:transparent;
-  --lcd:#F3EBDD; --lcd-ink:#17110F;
-  --f:"Rubik","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+  --stage:#CDBF9F;            /* the table behind the phone on a computer */
+  --ground:#E9DFCB;           /* undyed fleece: the ground of every screen */
+  --stock:#F7F1E3;            /* the plain field of every card and sheet you read */
+  --stock-mark:#DCCFB4;       /* darker fleece: past, a day's heading row */
+  --paper:#F7F1E3;
+  --print:#251C17; --print2:#5A4A3E; --text:#251C17; --dim:#5A4A3E;
+  --fawn:#7A6652; --rule:rgba(122,102,82,.45); --tint:rgba(37,28,23,.06); --tint2:rgba(37,28,23,.2);
+  --crimson:#8E1F2F;          /* here / next / act on this; words on it are always --stock */
+  --indigo:#1F3354; --gold:#D3A234;   /* only inside the bands */
+  --chillca:#4F5A30;          /* green: booked */
+  --cochineal:#8E1F2F; --qolle:#8E1F2F; --here:#8E1F2F; --red:#8E1F2F;
+  --purple:#251C17; --blue:#2F6F6A; --mat:#FFFFFF;
+  --key:#F6F2EA; --key-hi:#F7F1E3; --key-ink:#5A4A3E;
+  --bar-top:#E9DFCB; --bar-foot:#E9DFCB; --lamp-off:transparent;
+  --lcd:#F6F2EA; --lcd-ink:#251C17;
+  --act:#251C17; --act-hi:#3A2D25; --act-ink:#F6F2EA;   /* the key you press to do the main thing */
+  --warn:#8E1F2F; --soft:#251C17;
+  --scrim:rgba(37,28,23,.5);
+  --cell:1.5px solid var(--fawn);
+  --f:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
   --reg:var(--f); --slab:var(--f);
   --sheet:cubic-bezier(.32,.72,0,1);
   --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
@@ -34,15 +42,18 @@
   --inset-l:env(safe-area-inset-left, 0px); --inset-r:env(safe-area-inset-right, 0px);
   --inset-t:env(safe-area-inset-top, 0px);
   --dots:none; --grain:none;
-  --lift:0 1px 0 rgba(0,0,0,.5), 0 14px 22px -14px rgba(0,0,0,.8);   /* two layers on purpose: a test counts them */
+  --lift:0 0 0 0 transparent, 0 0 0 0 transparent;   /* no shadow under a card; two layers on purpose: a test counts them */
   --glass:none;
   --key-edge:0 0 0 0 transparent; --key-down:0 0 0 0 transparent;     /* never the keyword none: these sit inside shadow lists */
   --paper-edge:0 0 0 0 transparent; --paper-down:0 0 0 0 transparent;
-  --act:#E9B320; --act-hi:#F2C544; --act-ink:#17110F;   /* the key you press to do the main thing */
-  --here:#DE4A7E;                                        /* pink: where you are (today, current tab) */
-  --warn:#F58CA8;                                        /* late / failed / refused, as TEXT on black or indigo */
-  --soft:#F6CFD3;                                        /* small captions on a cochineal field */
-  --scrim:rgba(9,12,30,.62);
+  --open-shadow:0 -24px 40px -10px rgba(0,0,0,.25);   /* the one upward shadow of an open sheet */
+  /* The ornaments: flat SVG tiles, 24x24, inline so they draw with the first paint and
+     offline (tests/ornaments.test.js reads them: a viewBox, no <image>, no <text>). The
+     zigzag band (qenqo) and the diamond band; the striped edge (lista) is a gradient.
+     Pattern, not symbols: they frame a card and never sit behind a word. */
+  --m-qenqo:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%238E1F2F%22%2F%3E%3Crect%20width%3D%2224%22%20height%3D%223%22%20fill%3D%22%231F3354%22%2F%3E%3Crect%20y%3D%223%22%20width%3D%2224%22%20height%3D%221.5%22%20fill%3D%22%23D3A234%22%2F%3E%3Crect%20y%3D%2221%22%20width%3D%2224%22%20height%3D%223%22%20fill%3D%22%231F3354%22%2F%3E%3Crect%20y%3D%2219.5%22%20width%3D%2224%22%20height%3D%221.5%22%20fill%3D%22%23D3A234%22%2F%3E%3Cpath%20d%3D%22M-3%2016.5%20L3%2010.5%20L9%2016.5%20L15%2010.5%20L21%2016.5%20L27%2010.5%22%20fill%3D%22none%22%20stroke%3D%22%23D3A234%22%20stroke-width%3D%222.6%22%2F%3E%3Cpath%20d%3D%22M-3%2012.2%20L3%206.2%20L9%2012.2%20L15%206.2%20L21%2012.2%20L27%206.2%22%20fill%3D%22none%22%20stroke%3D%22%23F7F1E3%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fsvg%3E");
+  --m-dia:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%231F3354%22%2F%3E%3Crect%20width%3D%2224%22%20height%3D%222.5%22%20fill%3D%22%238E1F2F%22%2F%3E%3Crect%20y%3D%2221.5%22%20width%3D%2224%22%20height%3D%222.5%22%20fill%3D%22%238E1F2F%22%2F%3E%3Cpolygon%20points%3D%2212%2C4.5%2019.5%2C12%2012%2C19.5%204.5%2C12%22%20fill%3D%22%23D3A234%22%2F%3E%3Cpolygon%20points%3D%2212%2C8%2016%2C12%2012%2C16%208%2C12%22%20fill%3D%22%238E1F2F%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23F7F1E3%22%2F%3E%3Cpolygon%20points%3D%220%2C9.5%202.5%2C12%200%2C14.5%22%20fill%3D%22%23F7F1E3%22%2F%3E%3Cpolygon%20points%3D%2224%2C9.5%2021.5%2C12%2024%2C14.5%22%20fill%3D%22%23F7F1E3%22%2F%3E%3C%2Fsvg%3E");
+  --lista:linear-gradient(180deg,#8E1F2F 0 3px,#D3A234 3px 5px,#1F3354 5px 8px,#D3A234 8px 10px,#8E1F2F 10px 13px);
 }
 html,body{height:100%;margin:0}
 /* A Home Screen app on an iPhone: "100%" of the page comes out short by the
@@ -55,7 +66,8 @@ html,body{height:100%;margin:0}
   html{height:100%;height:max(100%, 100lvh)}
 }
 *{box-sizing:border-box}
-body{background:var(--stage);color:var(--text);font-family:var(--f);font-size:15px;line-height:1.35;font-weight:500;
+html,body{background:var(--ground)}
+body{color:var(--text);font-family:var(--f);font-size:16px;line-height:1.35;font-weight:500;font-variant-numeric:tabular-nums;
   display:grid;place-items:center;overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 button{-webkit-tap-highlight-color:transparent;cursor:pointer}
@@ -65,15 +77,12 @@ i{font-style:normal}
 
 /* clip, not hidden: a closed sheet waiting below must never make the phone scrollable. */
 .phone{position:relative;width:min(100%,400px);height:min(100%,860px);background:var(--ground);overflow:hidden;overflow:clip;
-  border-radius:38px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 40px 90px -30px rgba(0,0,0,.6);isolation:isolate}
-/* The status bar's strip, in the ground's indigo: a Home Screen app's clock and
-   battery are drawn in white over the top inset. Above every sheet and panel; nothing is drawn there. */
-.phone::after{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--ground);pointer-events:none}
+  border-radius:38px;box-shadow:0 0 0 1px var(--tint2),0 40px 90px -30px var(--tint2);isolation:isolate}
+/* The status bar's strip, in the bar's dark undyed brown: a Home Screen app's clock and
+   battery are drawn in white over the top inset (black-translucent), so the strip must be dark.
+   Above every sheet and panel; nothing is drawn there. */
+.phone::after{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--print);pointer-events:none}
 @media (max-width:480px){ .phone{width:100%;height:100%;border-radius:0;box-shadow:none} }
-/* On a phone the app fills the screen, so the page behind it is the app's own
-   ground, not the darker table: iPhone Safari colours the strip behind its
-   toolbar from this, and a darker strip made the bottom bar look swallowed. */
-@media (max-width:480px), (orientation:landscape) and (max-height:520px){ html,body{background:var(--ground)} }
 ::selection{background:var(--tint2)}
 .views{position:absolute;inset:0}
 .view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:96px;
@@ -84,13 +93,14 @@ i{font-style:normal}
 .note{padding:0 var(--gr) 0 var(--gl);color:var(--dim);font-size:12px}
 
 /* ---------- no signal (#net) ---------- */
-/* An undyed strip with black words across the top, under the status bar: the
-   screens move down by its height (--net-h, set by js/views/net.js), so it
-   never covers the sentence; every sheet and the undo bar pass over it. */
+/* A plain fleece strip with ink words across the top, under the status bar,
+   closed by a 2px ink line (never red): the screens move down by its height
+   (--net-h, set by js/views/net.js), so it never covers the sentence; every
+   sheet and the undo bar pass over it. */
 .net{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;gap:9px;min-height:40px;
-  padding:calc(8px + env(safe-area-inset-top, 0px)) var(--gr) 8px var(--gl);background:var(--print);border-bottom:2px solid var(--print2);
-  color:var(--stock);font-weight:700;font-size:13.5px;line-height:1.35}
-.net::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:1.7px solid var(--stock)}
+  padding:calc(8px + env(safe-area-inset-top, 0px)) var(--gr) 8px var(--gl);background:var(--stock);border-bottom:2px solid var(--print);
+  color:var(--print);font-weight:700;font-size:13.5px;line-height:1.35}
+.net::before{content:"";flex:none;width:9px;height:9px;border:1.7px solid var(--print)}
 .net span:empty{display:none}
 .net b{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
 
@@ -99,33 +109,33 @@ i{font-style:normal}
    the sheet (.ubar, z-index 30): a sheet stops short of it, so the notice
    never covers the sheet's Done, also under a notch. */
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:24;max-height:min(90%, calc(100% - 76px - var(--inset-t)));overflow-y:auto;overscroll-behavior:contain;
-  padding:12px var(--gr) calc(18px + env(safe-area-inset-bottom, 0px)) var(--gl);background:var(--ground);border-top:3px solid var(--print2);
+  padding:25px var(--gr) calc(18px + env(safe-area-inset-bottom, 0px)) var(--gl);background:var(--lista) 0 0/100% 13px no-repeat, var(--ground);border-top:0;
   border-radius:0;transform:translateY(104%);transition:transform .5s var(--sheet),box-shadow .5s var(--sheet);scrollbar-width:none}
 .sheet::-webkit-scrollbar{display:none}
 /* The shadow belongs to an open panel only: parked below the screen it leaked a dark fade over the bottom bar. */
-.sheet.is-open{transform:none;box-shadow:0 -24px 40px -10px rgba(0,0,0,.6)}
-.sheet-top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px;margin-bottom:8px}
-.sheet-top i{color:var(--text);opacity:.75;font-weight:700;font-size:14px;margin-left:6px}
-/* Done: an undyed block with black words, 44 px tall to the finger, 34 px drawn. */
-.sheet-top button,.hist-top button,.reg-top button,.un-top button{border:0;color:var(--stock);font-weight:800;font-size:13.5px;height:44px;padding:0 13px;border-radius:0;
+.sheet.is-open{transform:none;box-shadow:var(--open-shadow)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-weight:700;font-size:21px;margin-bottom:8px}
+.sheet-top i{color:var(--print2);font-family:var(--f);font-weight:600;font-size:14px;margin-left:6px}
+/* Done: an ink block with fleece words, 44 px tall to the finger, 34 px drawn. */
+.sheet-top button,.hist-top button,.reg-top button,.un-top button{border:0;color:var(--stock);font-family:var(--f);font-weight:700;font-size:15px;height:44px;padding:0 13px;border-radius:0;
   background:linear-gradient(var(--print),var(--print)) center/100% 34px no-repeat}
 
 /* ---------- payer seals (also the register's) ---------- */
-.seal{width:38px;height:38px;border-radius:50%;border:1.6px solid var(--print2);background:none;color:var(--print2);font-weight:900;font-size:12px;padding:0;
+.seal{width:38px;height:38px;border-radius:0;border:var(--cell);background:none;color:var(--print);font-weight:700;font-size:12.5px;padding:0;
   transition:background .12s,color .12s,border-color .12s,transform .12s ease-out}
 .seal:active{transform:scale(.97)}
 .seal.is-on{background:var(--act);border-color:var(--act);color:var(--act-ink)}
 /* A person's picture in place of the initials (js/picture.js fillSeal). On:
-   full colour in a yellow ring. Off: grey and faint in the dim ring, so
+   full colour in an ink square. Off: grey and faint in the fawn square, so
    the two can never be mistaken for each other. */
 .seal.has-pic,.mini.has-pic{overflow:hidden;background:none}
 .seal.has-pic{position:relative}
-.seal img,.mini img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
-.seal.has-pic{border:2px solid var(--dim)}
-.seal.has-pic img{filter:grayscale(1);opacity:.4;transition:filter .12s,opacity .12s}
+.seal img,.mini img{display:block;width:100%;height:100%;border-radius:0;object-fit:cover;pointer-events:none;-webkit-user-select:none;user-select:none}
+.seal.has-pic{border:2px solid var(--fawn)}
+.seal.has-pic img{filter:grayscale(1);opacity:.55;transition:filter .12s,opacity .12s}
 .seal.has-pic.is-on{border:2.5px solid var(--act);background:none}
 .seal.has-pic.is-on img{filter:none;opacity:1}
-.mini.has-pic{border-width:2px}
+.mini.has-pic{border:2px solid var(--print)}
 
 /* ---------- first open: the gate, which one are you, how this works ---------- */
 /* A dimmed table under the sheet: nothing behind can be tapped until you choose. */
@@ -135,30 +145,30 @@ i{font-style:normal}
 .who-pick{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 2px}
 .who-pick>button{flex:0 0 calc((100% - 12px) / 3);min-width:0}
 .who-pick button{height:96px;border:0;border-radius:0;background:var(--key);display:grid;justify-items:center;align-content:center;gap:8px;
-  font-weight:900;font-size:15.5px;box-shadow:var(--key-edge);transition:transform .15s ease-out,background .12s,box-shadow .15s}
+  font-weight:700;font-size:15.5px;border:var(--cell);box-shadow:var(--key-edge);transition:transform .15s ease-out,background .12s,box-shadow .15s}
 .who-pick button:active{transform:translateY(1.5px);background:var(--key-hi);box-shadow:var(--key-down)}
 .who-pick .seal{display:grid;place-items:center;pointer-events:none;width:44px;height:44px;border-color:var(--act);color:var(--act);font-size:13px}
 /* Choosing who you are: every picture is a choice, so all are in colour. */
 .who-pick .seal.has-pic{border:2.5px solid var(--act)}
 .who-pick .seal.has-pic img{filter:none;opacity:1}
-.how{background:var(--top-dia), var(--stock);color:var(--print);padding:28px 14px 6px;border-radius:0;box-shadow:var(--lift);counter-reset:how}
+.how{background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);color:var(--print);padding:19px 14px 6px;border-radius:0;box-shadow:var(--lift);counter-reset:how}
 .how-l{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:11px;align-items:center;min-height:56px;
-  font-weight:700;font-size:16px;line-height:1.3;border-bottom:1px solid var(--rule);counter-increment:how}
+  font-weight:600;font-size:16px;line-height:1.3;border-bottom:1px solid var(--rule);counter-increment:how}
 .how-l:last-of-type{border-bottom:0}
 /* Under the three lines, in Safari only: the same words, dimmer, unnumbered. */
-.how-x{margin:0;padding:10px 0 9px 41px;border-top:1px solid var(--rule);font-weight:700;font-size:14.5px;line-height:1.35;opacity:1;color:var(--dim)}
-.how-l::before{content:counter(how);width:28px;height:28px;border-radius:50%;background:var(--print2);color:var(--stock);
-  display:grid;place-items:center;font-weight:900;font-size:13px}
+.how-x{margin:0;padding:10px 0 9px 41px;border-top:1px solid var(--rule);font-weight:500;font-size:14.5px;line-height:1.35;opacity:1;color:var(--dim)}
+.how-l::before{content:counter(how);width:28px;height:28px;border-radius:0;border:var(--cell);color:var(--print);
+  display:grid;place-items:center;font-weight:700;font-size:14px}
 .go-btn{display:block;width:100%;height:52px;margin-top:10px;border:0;border-radius:0;background:var(--act);color:var(--act-ink);
-  font-weight:900;font-size:16px;box-shadow:var(--paper-edge);transition:transform .15s ease-out,box-shadow .15s}
+  font-weight:700;font-size:17px;box-shadow:var(--paper-edge);transition:transform .15s ease-out,box-shadow .15s}
 .go-btn:active{transform:translateY(1.5px);box-shadow:var(--paper-down)}
 
 .gate{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:24px var(--gr) 24px var(--gl);background:var(--ground)}
-/* The gate's sentence on a black card with the head band. */
-.gate p{margin:0;max-width:300px;padding:40px 16px 18px;background:var(--top-dia), var(--stock);color:var(--print);border-radius:0;box-shadow:var(--lift);border-top:0;
-  font-weight:700;font-size:17px;line-height:1.4;text-align:center}
+/* The gate's sentence on a plain card under the striped edge. */
+.gate p{margin:0;max-width:300px;padding:31px 16px 18px;background:var(--lista) 0 0/100% 13px no-repeat, var(--stock);color:var(--print);border-radius:0;box-shadow:var(--lift);border-top:0;
+  font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.4;text-align:center}
 
-/* A settled band and a woven pattern arrive with a fade: nothing moves. */
+/* A settled mark and a woven pattern arrive with a fade: nothing moves. */
 @keyframes settle{from{opacity:0}}
 
 @media (prefers-reduced-motion: reduce){
@@ -169,11 +179,11 @@ i{font-style:normal}
 .gate{align-content:center;gap:14px}
 .gate-key{width:100%;max-width:300px;display:grid;gap:8px}
 .gate-key-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.gate-key input{width:100%;height:48px;padding:0 12px;border:1.5px solid var(--print2);border-radius:0;background:var(--mat);color:var(--print);
+.gate-key input{width:100%;height:48px;padding:0 12px;border:var(--cell);border-radius:0;background:var(--mat);color:var(--print);
   font-size:16px;font-weight:700;outline:none}
 .gate-key input::placeholder{color:var(--dim);font-weight:500}
 .gate-key input:focus{border-color:var(--print);box-shadow:0 0 0 1px var(--print)}
-.gate-key button{height:48px;padding:0 18px;border:0;border-radius:0;background:var(--act);color:var(--act-ink);font-weight:900;font-size:15.5px;box-shadow:var(--paper-edge);transition:transform .15s ease-out,box-shadow .15s}
+.gate-key button{height:48px;padding:0 18px;border:0;border-radius:0;background:var(--act);color:var(--act-ink);font-weight:700;font-size:15.5px;box-shadow:var(--paper-edge);transition:transform .15s ease-out,box-shadow .15s}
 .gate-key button:active{transform:translateY(1.5px);box-shadow:var(--paper-down)}
 .gate-key-m{min-height:1.35em;color:var(--print);font-weight:700;font-size:14px}
 .gate-key-m:empty{min-height:0}
@@ -191,7 +201,6 @@ i{font-style:normal}
   .phone{width:min(calc(100% - 2 * max(var(--inset-l), var(--inset-r))), calc(560px + var(--rail)));height:100%;
     border-radius:0;box-shadow:none;--gl:16px;--gr:16px}
   /* The ground belongs to the whole screen here, not to the column: on the page (a column of its own would show its edge). */
-  html{background:var(--ground)}
   body,.phone{background:none}
   .views{right:var(--rail)}
   .view{padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px))}
@@ -222,7 +231,7 @@ i{font-style:normal}
    most 1120 px: the day's cloth (Days) on the left, the money on
    the right, both in use at once, and the bar as a rail on the right edge
    (css/money.css) holding what is not a pane. Each pane is half of what the
-   rail leaves, at most 500 px, with a yellow line between them. Every sheet
+   rail leaves, at most 500 px, with a fawn line between them. Every sheet
    opens inside its own pane: the Days sheets over the cloth, the Money ones
    (the register, a line, History, You) over the money. Notices span both panes, never the rail. */
 @media (min-width:1000px) and (min-height:521px){
@@ -232,8 +241,8 @@ i{font-style:normal}
   .view{padding-bottom:28px}
   #vDays,#vTickets{right:50%}
   #vMoney{left:50%}
-  /* A yellow line between the two panes. */
-  .views::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid var(--print2);opacity:.6;pointer-events:none}
+  /* A fawn line between the two panes. */
+  .views::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:var(--cell);pointer-events:none}
   /* The panes, for what stands on the block itself (the sheets and their scrims). */
   #stay,#stayScrim,#allDays,#allDaysScrim,#stop,#stopScrim,#book,#bookScrim{left:0;right:calc(50% + var(--rail) / 2)}
   #reg,#line,#lineScrim,#hist,#histScrim,#you,#youScrim{left:calc(50% - var(--rail) / 2);right:var(--rail)}

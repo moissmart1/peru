@@ -265,20 +265,20 @@ for (const size of [BIG, LAPTOP]) {
             const a = document.activeElement;
             if (!a || a === document.body) return null;
             const s = getComputedStyle(a);
-            // Awayu: the undyed ring on black and indigo, black inside an undyed field.
-            const ink = ["rgb(243, 235, 221)", "rgb(23, 17, 15)"];
-            return { tag: a.tagName, id: a.id, ok: a.matches(":focus-visible") && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && ink.includes(s.outlineColor), color: s.outlineColor };
+            // Manta: the ink ring on fleece; a fleece ring on the dark bar and on the crimson next-stop field.
+            const want = a.closest(".brd, .nav") ? "rgb(247, 241, 227)" : "rgb(37, 28, 23)";
+            return { tag: a.tagName, id: a.id, cls: a.className, ok: a.matches(":focus-visible") && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && s.outlineColor === want, color: s.outlineColor, want };
           });
           if (f) seen.push(f);
         }
         assert.ok(seen.length >= 20, "Tab reaches the controls: " + seen.length);
         const bad = seen.filter((f) => !f.ok);
         assert.deepEqual(bad, [], "every focused control shows a ring in the app's ink");
-        // On the ground, the ring is undyed.
+        // On the ground, the ring is ink.
         await page.focus("#histBtn");
         await page.keyboard.press("Shift+Tab");
         await page.keyboard.press("Tab");
-        assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineColor), "rgb(243, 235, 221)");
+        assert.equal(await page.evaluate(() => getComputedStyle(document.activeElement).outlineColor), "rgb(37, 28, 23)");
         // Hover: a key on the rail changes under the mouse.
         const bg = () => page.evaluate(() => getComputedStyle(document.getElementById("youBtn")).backgroundColor);
         const plain = await bg();
@@ -516,7 +516,7 @@ cases.push(
 
 // The two phone shapes compute what they did before this task.
 for (const [size, want] of [
-  [PHONE, { phone: [0, 0, 390, 844], radius: "0px", shadow: "none", views: [0, 0, 390, 844], nav: [0, 762, 390, 82], pad: "96px" }],
+  [PHONE, { phone: [0, 0, 390, 844], radius: "0px", shadow: "none", views: [0, 0, 390, 844], nav: [0, 756, 390, 88], pad: "96px" }],
   [SIDEWAYS, { phone: [90, 0, 664, 390], radius: "0px", shadow: "none", views: [90, 0, 560, 390], nav: [650, 0, 104, 390], pad: "24px" }],
 ]) {
   cases.push({
