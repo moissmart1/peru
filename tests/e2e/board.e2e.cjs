@@ -234,7 +234,11 @@ module.exports = [
       await ready(page, { nowMs: clock("13:52") });
       await until(() => boardUp(page), "the board shows");
       assert.equal(await page.evaluate(() => document.querySelector("#vDays .brd-wrap").inert), false);
+      // Reached from the keyboard, the × shows a fleece ring on the crimson field (an ink ring would be 1.9:1 there).
+      await page.keyboard.press("Tab");
       await page.focus("#vDays .brd-x");
+      const ring = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return [a.matches(":focus-visible"), s.outlineStyle, s.outlineColor]; });
+      assert.deepEqual(ring, [true, "solid", "rgb(247, 241, 227)"]);
       await page.keyboard.press("Enter");
       await until(async () => !(await boardUp(page)), "closed from the keyboard");
       assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), "dayCount");

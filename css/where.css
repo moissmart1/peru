@@ -50,6 +50,8 @@
   background:var(--m-qenqo) 0 0/24px 24px repeat-x, var(--m-qenqo) 0 100%/24px 24px repeat-x, var(--crimson)}
 .g-nm b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}   /* a long name: two lines, then cut */
 .g-lv>div[hidden],.g-no[hidden],.g-lv[hidden],.g-pl[hidden]{display:none}
+/* On the crimson field the focus ring is fleece (an ink ring would be 1.9:1 there). */
+.brd :focus-visible{outline-color:var(--stock)}
 .brd-x{position:static;flex:none;margin-left:auto;width:44px;height:44px;border:0;padding:0 0 2px;border-radius:0;color:var(--stock);font-weight:800;font-size:17px;line-height:1;background:none}   /* a plain x, 44px to the finger */
 @media (prefers-reduced-motion: reduce){ .brd-wrap{transition:none !important} }
 

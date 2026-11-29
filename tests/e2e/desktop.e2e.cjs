@@ -265,9 +265,9 @@ for (const size of [BIG, LAPTOP]) {
             const a = document.activeElement;
             if (!a || a === document.body) return null;
             const s = getComputedStyle(a);
-            // Manta: the ink ring on fleece, a fleece ring on the dark bar.
-            const ink = ["rgb(37, 28, 23)", "rgb(247, 241, 227)"];
-            return { tag: a.tagName, id: a.id, ok: a.matches(":focus-visible") && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && ink.includes(s.outlineColor), color: s.outlineColor };
+            // Manta: the ink ring on fleece; a fleece ring on the dark bar and on the crimson next-stop field.
+            const want = a.closest(".brd, .nav") ? "rgb(247, 241, 227)" : "rgb(37, 28, 23)";
+            return { tag: a.tagName, id: a.id, cls: a.className, ok: a.matches(":focus-visible") && s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2 && s.outlineColor === want, color: s.outlineColor, want };
           });
           if (f) seen.push(f);
         }
