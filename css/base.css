@@ -78,9 +78,10 @@ i{font-style:normal}
 /* clip, not hidden: a closed sheet waiting below must never make the phone scrollable. */
 .phone{position:relative;width:min(100%,400px);height:min(100%,860px);background:var(--ground);overflow:hidden;overflow:clip;
   border-radius:38px;box-shadow:0 0 0 1px var(--tint2),0 40px 90px -30px var(--tint2);isolation:isolate}
-/* The status bar's strip, in the ground's fleece: a Home Screen app's clock and
-   battery are drawn in white over the top inset. Above every sheet and panel; nothing is drawn there. */
-.phone::after{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--ground);pointer-events:none}
+/* The status bar's strip, in the bar's dark undyed brown: a Home Screen app's clock and
+   battery are drawn in white over the top inset (black-translucent), so the strip must be dark.
+   Above every sheet and panel; nothing is drawn there. */
+.phone::after{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top, 0px);z-index:60;background:var(--print);pointer-events:none}
 @media (max-width:480px){ .phone{width:100%;height:100%;border-radius:0;box-shadow:none} }
 ::selection{background:var(--tint2)}
 .views{position:absolute;inset:0}
